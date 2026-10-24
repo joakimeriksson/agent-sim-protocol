@@ -111,3 +111,57 @@ def test_artifact_manifest_is_deterministic_and_hashed():
     assert first["format"] == "agent-sim-artifacts/1"
     assert all(len(entry["sha256"]) == 64 and entry["bytes"] >= 0 for entry in first["artifacts"])
     assert json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
+
+
+def _copy_vector(tmp_path, name="m1-chain-4node-sky"):
+    dst = tmp_path / name
+    shutil.copytree(VECTORS / "cooja-ng" / name, dst)
+    return dst
+
+
+def _rewrite_events(run_dir, fn):
+    path = run_dir / "events.ndjson"
+    events = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+    events = fn(events)
+    path.write_text("".join(json.dumps(e) + "\n" for e in events))
+
+
+def _set_result(run_dir, **fields):
+    path = run_dir / "result.json"
+    res = json.loads(path.read_text())
+    res.update(fields)
+    path.write_text(json.dumps(res, indent=2))
+
+
+def test_undeclared_time_regression_is_e1(tmp_path):
+    """A step backwards in t within a node that result.json does not declare trips E1."""
+    run_dir = _copy_vector(tmp_path)
+    def step_back(events):
+        # the third event of node 1 moves to just before the second (t stays >= 0)
+        idx = [i for i, e in enumerate(events) if e["node"] == 1]
+        events[idx[2]]["t"] = events[idx[1]]["t"] - 1
+        return events
+    _rewrite_events(run_dir, step_back)
+    rep = check.Report("e1")
+    check.check_run_dir(run_dir, rep)
+    assert "E1" in rep.rules(), rep.errors
+
+
+def test_declared_time_regression_is_allowed_and_must_be_exact(tmp_path):
+    """Declaring the step in event_time_regressions satisfies E1; declaring more than the
+    file has is R12."""
+    run_dir = _copy_vector(tmp_path)
+    def step_back(events):
+        # the third event of node 1 moves to just before the second (t stays >= 0)
+        idx = [i for i, e in enumerate(events) if e["node"] == 1]
+        events[idx[2]]["t"] = events[idx[1]]["t"] - 1
+        return events
+    _rewrite_events(run_dir, step_back)
+    _set_result(run_dir, event_time_regressions=1)
+    rep = check.Report("declared")
+    check.check_run_dir(run_dir, rep)
+    assert "E1" not in rep.rules() and "R12" not in rep.rules(), rep.errors
+    _set_result(run_dir, event_time_regressions=2)
+    rep = check.Report("over-declared")
+    check.check_run_dir(run_dir, rep)
+    assert "R12" in rep.rules(), rep.errors

@@ -273,6 +273,15 @@ run reports the experiment seed.
 
 ### M4 — Metrics and multi-seed in Cooja-NG (M)
 
+Status 2026-10-24: the state timeline is implemented on csim `feat/agent-m4-state-timing`
+(stacked on the rebased M1 branch): exact radio callbacks on CC2420, CC2538, nRF52840 and
+nRF54L15; CPU transitions with the LPM level; `radio_time_in_state`, `cpu_time_in_state` and
+`radio_duty_cycle` per node in `result.json`; `cpu` events with `--cpu-events`; the energest
+agreement test on CC2538 (`tools/check-energest-agreement.py`, radio within 1.4 rtimer ticks per
+10 s period); `tools/energy.py` here. Still open in M4: the log-convention metrics (application
+sequence, PDR, latency, route churn), the `seeds:` loop with the aggregate `result.json`, and
+the Sky half of the agreement test (needs msp430-gcc).
+
 Directly after Cooja-NG's M1, before M2: this is the research payoff and the part a coding agent
 cannot approximate with grep. csim only. First the state timeline (see "State timing" in
 `COOJA_NG_AGENT_PLAN.md` Phase 4): a cycle-stamped state callback in the CC2420 and Nordic

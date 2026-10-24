@@ -179,17 +179,28 @@ transition with an exact timestamp, and time in each state per node. Energy conv
 script over that data and leaves the simulator. Two requirements: the transitions are
 timestamped accurately, and they can be collected.
 
-Timing accuracy today, per platform (csim a09e798, 2026-09-20, from the code):
+Timing accuracy, per platform, before (csim a09e798, 2026-09-20, from the code) and after the
+M4 state-timing branch (`feat/agent-m4-state-timing`, 2026-10-24, measured):
 
-| platform | how radio state reaches the observer | accuracy |
+| platform | before | after |
 | --- | --- | --- |
-| CC2538 | `cc2538_rfcore.c` has one `set_state` funnel with `state_callback`; the runner (`mixed_rf_state_handler`) stamps it from the CPU cycle counter (`arm_elf_mote_now_ns`) | exact |
-| MSP430 + CC2420 (Sky, Z1) | polled: `update_radio_state()` once per outer-loop iteration reads `cc2420.state` through the `ui_radio_state` op and stamps it with `sim_runtime_now_ns` | quantised to the loop cadence (the mote's next timer event, milliseconds); a state shorter than one iteration is never seen |
-| nRF52840, nRF54L15 | `nrf_radio_common.c` has no state callback and the ARM mote's `ui_radio_state` op is NULL | not tracked at all |
-| CPU (all) | `lpm_ns` accrues cycle-exactly at each LPM fast-forward (`msp430_cpu.c`), active = elapsed − lpm; read once through `cpu_power_ns` at the end of the run (`emit_cpu_state_obs`) | totals exact; no transitions, LPM0–4 lumped, nothing mid-run |
-| gating | `sim_runtime_radio_state_tracking` is on only when the energest plugin or the UI is attached | otherwise no transitions are emitted |
+| CC2538 | `set_state` funnel with `state_callback`, stamped from raw cycles | same funnel; stamp is the slice-anchored core clock (the raw one lagged a sleep gap, up to a tick); UI timeline and state stream agree |
+| MSP430 + CC2420 (Sky, Z1) | polled once per outer-loop iteration, slice time | `cc2420.c` `set_state` callback, stamped by `msp430_cpu_now_ns()`: within 33 µs of the polled stamps on the chain run (median 0), exact by construction; the poll is skipped for these motes |
+| nRF52840, nRF54L15 | not tracked | every `state` write funnelled through `nrf_radio_note_state()` / `nrf54l_radio_note_state()` with a callback; the register says RX while listening, so these report `on`, never `rx` |
+| CPU (all) | totals only, LPM levels lumped, nothing mid-run | transitions at the SR write / RETI / interrupt entry (MSP430, with the LPM level) and WFI / WFE / exception entry / reset (ARM); summed into `result.json` always, written as `cpu` events with `--cpu-events` |
+| gating | tracking only with the energest plugin or the UI | also whenever a run directory is requested (M1); plain runs byte-identical (`check-baseline.sh` on nine workloads) |
+
+Measured agreement (details in csim `docs/design/agent-plan.md` §M4): CC2538 radio `tx` and
+`on+rx` against the firmware's own energest within 1.4 rtimer ticks per 10 s period (mean 0.3);
+CPU differs by a constant 331 cycles per wake, which is where Contiki's `lpm.c` places its
+`ENERGEST_SWITCH` calls, not a timing error. CPU sums against the cores' own `lpm_ns`: Sky
+within 0.01 %; nRF52840 0.1 % high because a slice overshoot wound back at the horizon
+(cooja-ng issue #76) is credited to low power by the core. The Sky half of the energest test
+needs msp430-gcc.
 
 Work, in order:
+
+Items 1–5 below landed on `feat/agent-m4-state-timing` (2026-10-24); 5 on CC2538 only.
 
 1. **State callback in the CC2420 and Nordic models.** `cc2420.c` has a single `set_state`
    funnel like the CC2538's; add the same callback there and in `nrf_radio_common.c`, stamped

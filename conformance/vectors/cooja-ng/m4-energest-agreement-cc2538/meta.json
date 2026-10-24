@@ -1,0 +1,9 @@
+{
+  "source": "recorded",
+  "spec": "agent-sim/0.3",
+  "simulator": "cooja-ng",
+  "commit": "a499452 (branch feat/agent-m4-state-timing, on feat/agent-m1-evidence f21c325, on cooja-ng c8bcc0c)",
+  "recorded": "2026-10-24",
+  "host": "macOS/arm64",
+  "note": "`test_runner test configs/energest-agreement-cc2538dk.yaml --run-dir ...`: two CC2538DK nodes running rpl-udp built with os/services/simple-energest, 125 s, both validators met; recorded without --cpu-events. cooja-ng tools/check-energest-agreement.py on this directory: simulator tx and on+rx within 1.37 rtimer ticks (30.5 us) of the firmware's own Radio Tx / Radio Rx tick counts per 10 s period, mean 0.3 tick. event_time_regressions 196: the cc2538's bus `tx` end is 351 us after the chip's own TX-to-RX change, and an ARM overrun wound back at its slice horizon (cooja-ng #76) steps the node's clock back"
+}

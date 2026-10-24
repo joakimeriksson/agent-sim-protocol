@@ -1,5 +1,5 @@
-# effective configuration of this run, written by cooja-ng 0.2.3
-# from: /tmp/m1-fail.95866.yaml
+# effective configuration of this run, written by cooja-ng 0.3.0
+# from: /private/tmp/claude-503/-Users-joakimeriksson-work-agent-sim-protocol/e557baed-4d9c-4ac4-8c7e-b736f14268a8/scratchpad/rec/csim-agent-evidence.37285/fail.yaml
 
 version: 2
 title: "4-node chain RPL-UDP: Sky (MSP430 + CC2420 2.4 GHz)"

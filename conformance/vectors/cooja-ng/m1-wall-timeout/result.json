@@ -1,8 +1,8 @@
 {
   "protocol": "agent-sim/0.3",
   "simulator": "cooja-ng",
-  "version": "0.2.3",
-  "commit": "1045b07",
+  "version": "0.3.0",
+  "commit": "a499452",
   "run_dir": "out/m1-wall-timeout",
   "verdict": "inconclusive",
   "termination_reason": "timeout_wall",
@@ -10,8 +10,8 @@
   "error": "timeout",
   "seed": 42,
   "deterministic": true,
-  "simulation_time_ns": 56755131588,
-  "wall_ms": 259.1,
+  "simulation_time_ns": 65640907588,
+  "wall_ms": 258.3,
   "nodes": 4,
   "firmware": [
     { "path": "firmware/sky/udp-server.sky", "sha256": "819c73849854d9bda35301d206dd4a24b0b366616cdac6dcd6f83ac723fd9a44", "type": "sky-server", "node": 1 },
@@ -21,7 +21,47 @@
     { "kind": "expect", "condition": {"log_contains": {"node": 1, "text": "Received request", "count": 1}}, "ok": true, "t": 19019314588, "seq": 171 },
     { "kind": "expect", "condition": {"log_contains": {"node": 4, "text": "Received response", "count": 1}}, "ok": true, "t": 45093641588, "seq": 716 }
   ],
-  "metrics": {},
+  "metrics": {
+    "radio_time_in_state": {
+      "unit": "ns",
+      "definition": "per node, nanoseconds in each radio state, summed from this run's radio events (events.ndjson type radio: off/on/tx/rx); the open state at the end is closed at simulation_time_ns; interfered is the receiver's time in frames it could not decode",
+      "value": {
+        "1": { "off": 894643516, "on": 64622577184, "tx": 53580888, "rx": 70106000, "interfered": 0 },
+        "2": { "off": 1132552263, "on": 64325279571, "tx": 91278754, "rx": 91797000, "interfered": 0 },
+        "3": { "off": 623106239, "on": 64853916804, "tx": 65666545, "rx": 98218000, "interfered": 0 },
+        "4": { "off": 672994951, "on": 64882206844, "tx": 33237793, "rx": 52468000, "interfered": 0 }
+      }
+    },
+    "radio_duty_cycle": {
+      "unit": "ratio",
+      "definition": "per node, (on+tx+rx+interfered)/(off+on+tx+rx+interfered) from radio_time_in_state",
+      "value": {
+        "1": 0.986371,
+        "2": 0.982746,
+        "3": 0.990507,
+        "4": 0.989747
+      }
+    },
+    "cpu_time_in_state": {
+      "unit": "ns",
+      "definition": "per node, nanoseconds in each CPU power mode, summed from this run's cpu transitions (written to events.ndjson as type cpu with --cpu-events); active = executing, lpm0..lpm4 = MSP430 low-power modes, sleep = Cortex-M WFI/WFE; the open mode at the end is closed at simulation_time_ns",
+      "value": {
+        "1": { "active": 1794386516, "lpm0": 63846521072 },
+        "2": { "active": 2421323911, "lpm0": 63219583677 },
+        "3": { "active": 1682166607, "lpm0": 63958740981 },
+        "4": { "active": 1503854047, "lpm0": 64137053541 }
+      },
+      "inputs": {
+        "core_totals": {
+          "1": { "active": 1800561774, "low_power": 63837433814 },
+          "2": { "active": 2427837586, "low_power": 63212970002 },
+          "3": { "active": 1688745442, "low_power": 63948874146 },
+          "4": { "active": 1510453541, "low_power": 64130454047 }
+        },
+        "core_totals_definition": "the core's own cumulative active and low-power nanoseconds at the end of the run (lpm_ns accrued at each fast-forward), the cross-check for the sums above; they differ by the startup delay before the node booted and, on ARM cores, by the slice overshoot a wind-back at the horizon credits to low power (issue #76), 0.1% on nRF52840 RPL"
+      }
+    }
+  },
   "artifacts": {
     "events": "events.ndjson",
     "replay": "scenario.replay.yaml",

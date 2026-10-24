@@ -160,9 +160,11 @@
         ],
         "properties": {
           "value": {
+            "description": "a number, null when the metric could not be computed, or an object keyed by node id (as a string) when the metric is per node; a per-node value is itself a number or an object of named numbers",
             "type": [
               "number",
-              "null"
+              "null",
+              "object"
             ]
           },
           "definition": {
@@ -173,7 +175,8 @@
           },
           "inputs": {}
         }
-      }
+      },
+      "description": "name -> metric; every metric states its definition; time in state and duty cycle are per node"
     },
     "limitations_active": {
       "type": "object",
@@ -198,6 +201,11 @@
       "additionalProperties": {
         "$ref": "envelope.json#/$defs/relative_path"
       }
+    },
+    "event_time_regressions": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "how many events in events.ndjson carry a t earlier than the node's previous event; the checker's E1 rule allows exactly this many steps backwards and fails on more (a simulator whose per-node clock can step back, such as an ARM core wound back to its slice horizon, writes stamps as they are and declares it here)"
     }
   },
   "if": {

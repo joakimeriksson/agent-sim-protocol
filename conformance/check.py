@@ -190,10 +190,24 @@ def check_result(doc: Any, rep: Report) -> None:
         rep.error("R10", "a metric expect entry is followed by a non-metric one; metrics are trailing")
 
 
-def check_events(lines: Iterable[str], rep: Report) -> list:
+def _count_regressions(events: list) -> int:
+    """Steps backwards in t within a node, the way event_time_regressions counts them."""
+    last_t: dict = {}
+    n = 0
+    for ev in events:
+        node = ev["node"]
+        if node in last_t and ev["t"] < last_t[node]:
+            n += 1
+        else:
+            last_t[node] = ev["t"]
+    return n
+
+
+def check_events(lines: Iterable[str], rep: Report, declared_regressions: int = 0) -> list:
     events = []
     last_t: dict = {}
     last_seq = -1
+    regressions = 0
     for n, line in enumerate(lines, 1):
         line = line.strip()
         if not line:
@@ -206,11 +220,17 @@ def check_events(lines: Iterable[str], rep: Report) -> list:
         if not _schema_errors("events", ev, rep, "S-EVT", where=f"line {n} "):
             continue
         events.append(ev)
-        # E1: t non-decreasing per node
+        # E1: t non-decreasing per node.  A simulator may declare steps backwards in
+        # result.json (event_time_regressions); up to that many are allowed, undeclared
+        # ones are errors.  The count is checked against the declaration by check_run_dir.
         node = ev["node"]
         if node in last_t and ev["t"] < last_t[node]:
-            rep.error("E1", f"line {n}: t={ev['t']} goes backwards for node {node} (previous {last_t[node]})")
-        last_t[node] = ev["t"]
+            regressions += 1
+            if regressions > declared_regressions:
+                rep.error("E1", f"line {n}: t={ev['t']} goes backwards for node {node} (previous {last_t[node]}); "
+                                f"{declared_regressions} declared in result.json")
+        else:
+            last_t[node] = ev["t"]
         # E2: seq strictly increasing across the whole stream
         if ev["seq"] <= last_seq:
             rep.error("E2", f"line {n}: seq={ev['seq']} not greater than previous {last_seq}")
@@ -282,9 +302,15 @@ def check_run_dir(run_dir: Path, rep: Report) -> None:
     events_rel = result["artifacts"]["events"]
     replay_rel = result["artifacts"]["replay"]
     events = []
+    declared = int(result.get("event_time_regressions", 0) or 0)
     if (run_dir / events_rel).exists():
         with open(run_dir / events_rel, encoding="utf-8") as f:
-            events = check_events(f, rep)
+            events = check_events(f, rep, declared)
+        # R12: the declaration is exact — a result must not claim more steps backwards
+        # than the file has either
+        actual = _count_regressions(events)
+        if actual != declared:
+            rep.error("R12", f"result.json declares {declared} event_time_regressions, events.ndjson has {actual}")
     replay = _read(run_dir / replay_rel, rep) if (run_dir / replay_rel).exists() else None
     if replay is not None:
         check_replay(replay, rep)

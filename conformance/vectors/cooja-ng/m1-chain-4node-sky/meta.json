@@ -2,8 +2,8 @@
   "source": "recorded",
   "spec": "agent-sim/0.3",
   "simulator": "cooja-ng",
-  "commit": "1045b07 (branch feat/agent-m1-evidence, on cooja-ng a7317f2)",
-  "recorded": "2026-09-20",
+  "commit": "a499452 (branch feat/agent-m4-state-timing, on feat/agent-m1-evidence f21c325, on cooja-ng c8bcc0c)",
+  "recorded": "2026-10-24",
   "host": "macOS/arm64",
-  "note": "`test_runner test configs/chain-4node-sky.yaml --run-dir out/m1-chain-4node-sky`: both validators met, run to its 180 s horizon"
+  "note": "`test_runner test configs/chain-4node-sky.yaml --run-dir ...`: both validators met, run to its 180 s horizon; re-recorded with M4 state timing (exact CC2420 and CPU stamps, time-in-state metrics)"
 }

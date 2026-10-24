@@ -163,6 +163,34 @@
       "if": {
         "properties": {
           "type": {
+            "const": "cpu"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "description": "the CPU power mode entered: active = executing; lpm0..lpm4 = MSP430 low-power modes; sleep = a Cortex-M WFI/WFE sleep",
+            "enum": [
+              "active",
+              "lpm0",
+              "lpm1",
+              "lpm2",
+              "lpm3",
+              "lpm4",
+              "sleep"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
             "const": "led"
           }
         }
@@ -341,6 +369,7 @@
         "tx",
         "rx",
         "radio",
+        "cpu",
         "led",
         "exception",
         "unimplemented_access",

@@ -23,6 +23,8 @@ diagnostics, over NDJSON and a batch CLI.
 | [clients/python/agentsim](clients/python/agentsim/__init__.py) | minimal batch client: `capabilities`, `run`, read a run directory |
 | [examples/](examples/) | one scenario per simulator in the shared spelling |
 | [tools/rundir2ui.py](tools/rundir2ui.py) | fold a run directory into a Cooja-NG web-UI replay file, playable from static files (`index.html?replay=…`) |
+| [tools/events2tef.py](tools/events2tef.py) | convert `events.ndjson` to Trace Event Format: radio, frames, log, LED and CPU tracks per node for Perfetto, Speedscope or the Zephelin viewer |
+| [tools/energy.py](tools/energy.py) | energy from a run's time-in-state metrics and a current table the user supplies; energy is a script, not a protocol concept |
 
 ```sh
 uv sync --group dev

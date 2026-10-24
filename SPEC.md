@@ -10,11 +10,12 @@ when both do. Until then the schemas under `schema/` are the intended shape, not
 | --- | --- | --- |
 | `capabilities` | provisional (batch: `capabilities --json`) | none |
 | `result.json` | provisional | none |
-| `events.ndjson` | provisional (`log`, `tx`, `radio`, `led`, `action`, `mote_added`; no `rx` yet) | none |
+| `events.ndjson` | provisional (`log`, `tx`, `radio`, `cpu`, `led`, `action`, `mote_added`; no `rx` yet) | none |
 | `scenario.replay.yaml` | provisional (written; not yet loaded back by `run`) | none |
 | `expect` / `invariants` | provisional (`expect` recorded; no recorded invariant yet) | none |
 | conditions, closed set | provisional (`log_contains`) | none |
-| metrics | none | none |
+| metrics | provisional (`radio_time_in_state`, `cpu_time_in_state`, `radio_duty_cycle`, per node; branch `feat/agent-m4-state-timing`) | none |
+| state timing accuracy | provisional (CC2538 radio within 1.4 rtimer ticks of the firmware's energest per 10 s; CC2420 and Nordic exact at the chip's state change) | none |
 | session (`hello` … `terminate`) | none | none |
 | `cancel`, `wall_ms` | none | none |
 
@@ -263,9 +264,34 @@ which it supports:
 
 Time in state is the first shared metric family. A simulator that tracks radio or CPU state
 reports, per node, nanoseconds in each state computed from its own transition events, with the
-definition naming the event type it summed. The transitions themselves are the time series.
+definition naming the event type it summed. The transitions themselves are the time series:
+`radio` events carry `state` in `off`, `on`, `rx`, `tx`; `cpu` events carry `state` in `active`,
+`lpm0`..`lpm4` (MSP430 low-power modes) and `sleep` (a Cortex-M WFI/WFE). A `cpu` stream is
+dense (about a thousand lines per node-second on a Contiki tick), so a simulator may make
+writing it opt-in while still summing it; Cooja-NG does (`--cpu-events`).
+
+A per-node metric puts an object keyed by node id in `value`:
+
+```json
+"metrics": {
+  "radio_time_in_state": { "unit": "ns", "definition": "per node, nanoseconds in each radio state, summed from this run's radio events ...",
+    "value": { "1": { "off": 19278150, "on": 178931239776, "tx": 160967539, "rx": 209999722, "interfered": 0 } } },
+  "radio_duty_cycle": { "unit": "ratio", "definition": "per node, (on+tx+rx+interfered)/(off+on+tx+rx+interfered) from radio_time_in_state", "value": { "1": 0.999892 } },
+  "cpu_time_in_state": { "unit": "ns", "definition": "...", "value": { "1": { "active": 3520144900, "lpm0": 176690945899 } },
+    "inputs": { "core_totals": { "1": { "active": 3537174129, "low_power": 176671134459 } }, "core_totals_definition": "..." } }
+}
+```
+
+`inputs` is where a metric shows its working: here the core's own cumulative accounting, which
+the sums must agree with up to stated effects (Cooja-NG: the startup delay before boot, and on
+ARM cores a slice overshoot credited to low power). The fidelity claim is made against the
+firmware, not the simulator: Cooja-NG's energest agreement test compares the simulator's `tx`
+and `on+rx` per 10 s with the firmware's own energest tick counts on CC2538 (within 1.4 rtimer
+ticks, one tick being 30.5 µs), and reports the CPU rows with the constant per-wake offset
+that the firmware's own bookkeeping placement explains.
+
 Energy is not a protocol concept: it is a script over time in state and a current table the
-user supplies.
+user supplies (`tools/energy.py` here).
 
 Simulator-specific conditions are advertised alongside (esp32sim: `probe_reached`,
 `memory_value`).
@@ -273,7 +299,16 @@ Simulator-specific conditions are advertised alongside (esp32sim: `probe_reached
 ### Evaluation windows
 
 Every event carries `seq`, its position in the run's event stream, strictly increasing across
-the run. Windows are defined by `seq`, not by `t`, because many events share a `t`.
+the run. Windows are defined by `seq`, not by `t`, because many events share a `t`. Within one
+node `t` does not decrease (checker rule E1), with one escape: a simulator whose clock for a
+node can step backwards writes the stamps as they are and declares how many steps backwards
+the file contains in `result.json` as `event_time_regressions`; the checker allows that many
+and fails on any more. Cooja-NG's ARM cores do this: a core that overruns its slice horizon is
+wound back to it (cooja-ng issue #76), so every later stamp for that node, log lines included,
+is earlier than the ones produced during the overrun; and a cc2538 frame's `tx` end from the
+bus is 351 µs after the chip's own transition out of TX. Its MSP430 nodes declare none. An
+agent ordering events should use `seq`, and treat `t` differences across a declared step with
+care.
 
 | rule | |
 | --- | --- |

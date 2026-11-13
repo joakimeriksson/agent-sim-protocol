@@ -278,9 +278,13 @@ Status 2026-10-24: the state timeline is implemented on csim `feat/agent-m4-stat
 nRF54L15; CPU transitions with the LPM level; `radio_time_in_state`, `cpu_time_in_state` and
 `radio_duty_cycle` per node in `result.json`; `cpu` events with `--cpu-events`; the energest
 agreement test on CC2538 (`tools/check-energest-agreement.py`, radio within 1.4 rtimer ticks per
-10 s period); `tools/energy.py` here. Still open in M4: the log-convention metrics (application
-sequence, PDR, latency, route churn), the `seeds:` loop with the aggregate `result.json`, and
-the Sky half of the agreement test (needs msp430-gcc).
+10 s period); `tools/energy.py` here. 2026-11-13: the log-convention metrics (`sequence` with
+received/lost/max_seq/last_gap_seq/pdr and `latency` with p50/p95, per receiver and sender,
+sources resolved to nodes from the addresses they print) and the `--seeds` loop with
+`aggregate.json` (per-seed verdicts, verdict and exit code that follow every seed, every
+numeric metric leaf as mean/min/max/per_seed) are on the same branch. Still open in M4: route
+churn and convergence time over the RPL log lines, and the Sky half of the agreement test
+(needs msp430-gcc).
 
 Directly after Cooja-NG's M1, before M2: this is the research payoff and the part a coding agent
 cannot approximate with grep. csim only. First the state timeline (see "State timing" in

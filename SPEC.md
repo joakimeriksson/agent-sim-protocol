@@ -14,7 +14,8 @@ when both do. Until then the schemas under `schema/` are the intended shape, not
 | `scenario.replay.yaml` | provisional (written; not yet loaded back by `run`) | none |
 | `expect` / `invariants` | provisional (`expect` recorded; no recorded invariant yet) | none |
 | conditions, closed set | provisional (`log_contains`) | none |
-| metrics | provisional (`radio_time_in_state`, `cpu_time_in_state`, `radio_duty_cycle`, per node; branch `feat/agent-m4-state-timing`) | none |
+| metrics | provisional (`radio_time_in_state`, `cpu_time_in_state`, `radio_duty_cycle`, per node; scenario `sequence` and `latency` over console lines; branch `feat/agent-m4-state-timing`) | none |
+| several seeds, `aggregate.json` | provisional (`--seeds`, recorded over the chain scenario) | none |
 | state timing accuracy | provisional (CC2538 radio within 1.4 rtimer ticks of the firmware's energest per 10 s; CC2420 and Nordic exact at the chip's state change) | none |
 | session (`hello` … `terminate`) | none | none |
 | `cancel`, `wall_ms` | none | none |
@@ -292,6 +293,36 @@ that the firmware's own bookkeeping placement explains.
 
 Energy is not a protocol concept: it is a script over time in state and a current table the
 user supplies (`tools/energy.py` here).
+
+The second metric family is defined over console lines, because that is how the upstream
+Contiki-NG tests judge a network: a scenario names the lines and the captures, the simulator
+counts. Two kinds, both reported per receiving node:
+
+- `sequence`: a regex whose first capture is a sequence number and whose optional second
+  capture is the source the receiver printed. Per source: `received`, `lost` (a number above
+  the last seen plus one adds the gap), `last_gap_seq` (the number at which the last gap was
+  seen, −1 if none), `max_seq`, `reordered` (a number at or below the last seen) and
+  `pdr = received / (received + lost)`. A loss after the last delivery is invisible, exactly as
+  in the upstream scripts; ten upstream RPL tests are thresholds on `max_seq` and
+  `last_gap_seq`.
+- `latency`: a receive regex as above and a send regex whose first capture is the sequence
+  number; a receive is paired with the sender's most recent unmatched send of that number. Per
+  (receiver, sender): `matched`, `sent`, `pdr = matched / sent`, and `min`, `p50`, `p95`,
+  `max`, `mean` of receive-line time minus send-line time in nanoseconds, plus
+  `unmatched_receives` and `ambiguous_receives` for the metric.
+
+A source string is resolved to a node by an `identity` regex over each node's own lines; the
+Cooja-NG default captures the interface identifier of the link-local address Contiki-NG prints
+at boot. The metric names are the scenario's; `capabilities.metrics` advertises the kinds. A
+regex that does not compile is a `configuration_error` before the run starts.
+
+**Several seeds.** A simulator that is `seedable` may run one scenario over a list of seeds,
+each in its own run directory under the requested one, and write `aggregate.json` beside them
+(`schema/aggregate.json`): the per-seed verdicts, reasons and exit codes; a verdict that is
+`pass` only when every seed passed; the first failing seed's exit code; and every metric all
+seeds reported with each numeric leaf of its value aggregated to `mean`, `min`, `max` and
+`per_seed`. The per-seed `result.json` files remain the evidence; the aggregate never averages a
+failed seed away. Cooja-NG: `--seeds 1,2,3` or `--seeds 1-5`.
 
 Simulator-specific conditions are advertised alongside (esp32sim: `probe_reached`,
 `memory_value`).

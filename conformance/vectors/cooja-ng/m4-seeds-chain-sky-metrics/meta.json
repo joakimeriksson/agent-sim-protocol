@@ -1,0 +1,9 @@
+{
+  "source": "recorded",
+  "spec": "agent-sim/0.3",
+  "simulator": "cooja-ng",
+  "commit": "3ed79a3 (branch feat/agent-m4-state-timing, on a499452 and feat/agent-m1-evidence f21c325, on cooja-ng c8bcc0c)",
+  "recorded": "2026-11-13",
+  "host": "macOS/arm64",
+  "note": "`test_runner test configs/chain-4node-sky-metrics.yaml --seeds 1,2 --run-dir ...`: two seeds, one run directory each (seed-1, seed-2) and aggregate.json with the per-seed verdicts, a verdict and exit code that follow every seed, and every numeric metric leaf as mean/min/max/per_seed; the children's console.log files are not kept"
+}

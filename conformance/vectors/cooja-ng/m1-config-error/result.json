@@ -1,8 +1,8 @@
 {
   "protocol": "agent-sim/0.3",
   "simulator": "cooja-ng",
-  "version": "0.3.0",
-  "commit": "a499452",
+  "version": "0.5.0",
+  "commit": "b99ef3e",
   "run_dir": "out/m1-config-error",
   "verdict": "inconclusive",
   "termination_reason": "configuration_error",
@@ -12,7 +12,7 @@
   "seed": 0,
   "deterministic": true,
   "simulation_time_ns": 0,
-  "wall_ms": 8.3,
+  "wall_ms": 9.1,
   "firmware": [],
   "conditions": [],
   "metrics": {
@@ -20,10 +20,10 @@
       "unit": "ns",
       "definition": "per node, nanoseconds in each radio state, summed from this run's radio events (events.ndjson type radio: off/on/tx/rx); the open state at the end is closed at simulation_time_ns; interfered is the receiver's time in frames it could not decode",
       "value": {
-        "1": { "off": 0, "on": 0, "tx": 0, "rx": 0, "interfered": 0 },
-        "2": { "off": 0, "on": 0, "tx": 0, "rx": 0, "interfered": 0 },
-        "3": { "off": 0, "on": 0, "tx": 0, "rx": 0, "interfered": 0 },
-        "4": { "off": 0, "on": 0, "tx": 0, "rx": 0, "interfered": 0 }
+        "1": { "off": 1123090799, "on": 0, "tx": 0, "rx": 0, "interfered": 0 },
+        "2": { "off": 1123090799, "on": 0, "tx": 0, "rx": 0, "interfered": 0 },
+        "3": { "off": 1123090799, "on": 0, "tx": 0, "rx": 0, "interfered": 0 },
+        "4": { "off": 1123090799, "on": 0, "tx": 0, "rx": 0, "interfered": 0 }
       }
     },
     "radio_duty_cycle": {
@@ -38,12 +38,12 @@
     },
     "cpu_time_in_state": {
       "unit": "ns",
-      "definition": "per node, nanoseconds in each CPU power mode, summed from this run's cpu transitions (written to events.ndjson as type cpu with --cpu-events); active = executing, lpm0..lpm4 = MSP430 low-power modes, sleep = Cortex-M WFI/WFE; the open mode at the end is closed at simulation_time_ns",
+      "definition": "per node, nanoseconds in each CPU power mode, summed from this run's cpu transitions (written to events.ndjson as type cpu with --cpu-events); active = executing, lpm0..lpm4 = MSP430 low-power modes, sleep = Cortex-M WFI/WFE, pm1..pm3 = CC2538 deep sleep; the open mode at the end is closed at simulation_time_ns",
       "value": {
-        "1": { "active": 0 },
-        "2": { "active": 0 },
-        "3": { "active": 0 },
-        "4": { "active": 0 }
+        "1": { "active": 1123090799 },
+        "2": { "active": 1123090799 },
+        "3": { "active": 1123090799 },
+        "4": { "active": 1123090799 }
       },
       "inputs": {
         "core_totals": {

@@ -1,12 +1,12 @@
-# written by cooja-ng 0.3.0 at the end of the run: the effective configuration plus every action that was scheduled or fired
+# written by cooja-ng 0.5.0 at the end of the run: the effective configuration plus every action that was scheduled or fired
 protocol: agent-sim/0.3
 simulator: cooja-ng
-version: 0.3.0
-commit: a499452
+version: 0.5.0
+commit: b99ef3e
 seed: 42
 firmware:
-  - { path: "firmware/cc2538dk/udp-server-energest.cc2538dk", sha256: 769af4551bc2b1d2c83fd9baf176a990e8d53d53e1a2369ef270d1c4ca1bdc11 }
-  - { path: "firmware/cc2538dk/udp-client-energest.cc2538dk", sha256: 72e6190b2b9cf284d60481211c9edf53a647d3f77a985caacdc634557f444799 }
+  - { path: "/Users/joakimeriksson/work/csim-agent-m4/firmware/cc2538dk/udp-server-energest.cc2538dk", sha256: 769af4551bc2b1d2c83fd9baf176a990e8d53d53e1a2369ef270d1c4ca1bdc11 }
+  - { path: "/Users/joakimeriksson/work/csim-agent-m4/firmware/cc2538dk/udp-client-energest.cc2538dk", sha256: 72e6190b2b9cf284d60481211c9edf53a647d3f77a985caacdc634557f444799 }
 config:
   version: 2
   title: "Energest agreement: CC2538DK rpl-udp with simple-energest"
@@ -21,9 +21,15 @@ config:
     success_ratio_tx: 1.0
     success_ratio_rx: 1.0
 
+  plugins:
+    - energest
+
+  energest:
+    trace: energest-trace.csv
+
   mote_types:
-    - { name: server, kind: emulated-elf, cpu: arm, soc: cc2538, board: cc2538dk, firmware: firmware/cc2538dk/udp-server-energest.cc2538dk }
-    - { name: client, kind: emulated-elf, cpu: arm, soc: cc2538, board: cc2538dk, firmware: firmware/cc2538dk/udp-client-energest.cc2538dk }
+    - { name: server, kind: emulated-elf, cpu: arm, soc: cc2538, board: cc2538dk, firmware: /Users/joakimeriksson/work/csim-agent-m4/firmware/cc2538dk/udp-server-energest.cc2538dk }
+    - { name: client, kind: emulated-elf, cpu: arm, soc: cc2538, board: cc2538dk, firmware: /Users/joakimeriksson/work/csim-agent-m4/firmware/cc2538dk/udp-client-energest.cc2538dk }
 
   nodes:
     - { type: server, id: 1, x: 0.0, y: 0.0 }

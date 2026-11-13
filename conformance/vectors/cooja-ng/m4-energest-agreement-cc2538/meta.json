@@ -2,8 +2,8 @@
   "source": "recorded",
   "spec": "agent-sim/0.3",
   "simulator": "cooja-ng",
-  "commit": "a499452 (branch feat/agent-m4-state-timing, on feat/agent-m1-evidence f21c325, on cooja-ng c8bcc0c)",
-  "recorded": "2026-10-24",
+  "commit": "b99ef3e (branch feat/agent-m4-state-timing: 74a165c M1, b73ddfa, b99ef3e; on cooja-ng main 41b96ac)",
+  "recorded": "2026-11-13",
   "host": "macOS/arm64",
-  "note": "`test_runner test configs/energest-agreement-cc2538dk.yaml --run-dir ...`: two CC2538DK nodes running rpl-udp built with os/services/simple-energest, 125 s, both validators met; recorded without --cpu-events. cooja-ng tools/check-energest-agreement.py on this directory: simulator tx and on+rx within 1.37 rtimer ticks (30.5 us) of the firmware's own Radio Tx / Radio Rx tick counts per 10 s period, mean 0.3 tick. event_time_regressions 196: the cc2538's bus `tx` end is 351 us after the chip's own TX-to-RX change, and an ARM overrun wound back at its slice horizon (cooja-ng #76) steps the node's clock back"
+  "note": "`test_runner test configs/energest-agreement-cc2538dk.yaml --run-dir ...`: two CC2538DK nodes running rpl-udp built with os/services/simple-energest (cooja-ng main's config and firmware), recorded without --cpu-events. The agreement with the firmware's own Energest is cooja-ng's tools/check-energest.sh (tx and listen within 2 rtimer ticks per 10 s on CC2538, nRF52840 and Sky), which passes on this build; the time-in-state metrics here are summed from the same stamps. event_time_regressions declares the steps backwards an ARM node's clock takes (cooja-ng #76) and the cc2538 bus tx end after the chip's own TX-to-RX change"
 }

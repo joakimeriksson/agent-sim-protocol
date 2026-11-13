@@ -200,7 +200,11 @@ needs msp430-gcc.
 
 Work, in order:
 
-Items 1–5 below landed on `feat/agent-m4-state-timing` (2026-10-24); 5 on CC2538 only.
+Items 1–5 below are on cooja-ng main since 2026-11 (#102, #103, #106: the energest plugin's
+exact time in state per node and component, `docs/energest.md`, `tools/check-energest.sh` with the
+agreement against the firmware's own Energest on CC2538, nRF52840 and Sky). What the agent
+branches add on top is the evidence side: time in state in `result.json`, `cpu` events, the
+log-convention metrics and the seeds aggregate.
 
 1. **State callback in the CC2420 and Nordic models.** `cc2420.c` has a single `set_state`
    funnel like the CC2538's; add the same callback there and in `nrf_radio_common.c`, stamped

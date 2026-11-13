@@ -1,9 +1,9 @@
 {
   "protocol": "agent-sim/0.3",
   "simulator": "cooja-ng",
-  "version": "0.3.0",
-  "commit": "3ed79a3",
-  "targets": ["sky", "z1", "esb", "wismote", "exp5438", "fr5969", "cc2538dk", "zoul-firefly", "nrf52840-dongle", "nrf52840-dk", "nrf54l15-dk", "nrf54l15-xiao", "cc1352r1-launchpad", "cooja", "js", "py", "renode"],
+  "version": "0.5.0",
+  "commit": "b99ef3e",
+  "targets": ["sky", "z1", "fr5969", "cc2538dk", "zoul-firefly", "nrf52840-dongle", "nrf52840-dk", "nrf54l15-dk", "nrf54l15-xiao", "cc1352r1-launchpad", "cc1312r7-launchpad", "cooja", "js", "py", "renode"],
   "operations": ["capabilities"],
   "actions": {
     "move": {
@@ -38,7 +38,7 @@
   },
   "seeds": { "flag": "--seeds 1,2,3 | 1-5", "aggregate": "aggregate.json", "definition": "one run per seed in its own process and run directory under --run-dir; the aggregate's verdict is pass only when every seed passed, its exit code the first failing seed's, and every numeric metric leaf becomes mean/min/max/per_seed" },
   "media": ["udgm", "none"],
-  "services": ["timeline", "pcap", "progress", "json-test", "json-export", "metrics", "js-test", "gdb", "energest", "renode", "shell"],
+  "services": ["timeline", "pcap", "progress", "json-test", "json-export", "metrics", "js-test", "gdb", "energest", "rpl", "rpl-packets", "thread", "thread-packets", "renode", "shell"],
   "determinism": {
     "deterministic": true,
     "seedable": true,

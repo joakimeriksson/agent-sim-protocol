@@ -4534,37 +4534,37 @@
 {"type":"led","t":1129630125,"node":1,"seq":4533,"leds":[0,0,0]}
 {"type":"led","t":1129769875,"node":2,"seq":4534,"leds":[0,1,0]}
 {"type":"led","t":1129796875,"node":2,"seq":4535,"leds":[0,0,0]}
-{"type":"radio","t":1130014250,"node":1,"seq":4536,"state":"on"}
+{"type":"radio","t":1130013125,"node":1,"seq":4536,"state":"on"}
 {"type":"led","t":1130057875,"node":2,"seq":4537,"leds":[0,1,0]}
 {"type":"led","t":1130084875,"node":2,"seq":4538,"leds":[0,0,0]}
-{"type":"log","t":1130232125,"node":1,"seq":4539,"line":"[INFO: Main      ] Starting Contiki-NG-develop/v5.2-39-g52f1b1e7d-dirty"}
+{"type":"log","t":1130231437,"node":1,"seq":4539,"line":"[INFO: Main      ] Starting Contiki-NG-develop/v5.2-39-g52f1b1e7d-dirty"}
 {"type":"led","t":1130340875,"node":2,"seq":4540,"leds":[0,1,0]}
 {"type":"led","t":1130366875,"node":2,"seq":4541,"leds":[0,0,0]}
-{"type":"log","t":1130388125,"node":1,"seq":4542,"line":"[INFO: Main      ] - Routing: RPL Lite"}
-{"type":"log","t":1130540125,"node":1,"seq":4543,"line":"[INFO: Main      ] - Net: sicslowpan"}
+{"type":"log","t":1130387187,"node":1,"seq":4542,"line":"[INFO: Main      ] - Routing: RPL Lite"}
+{"type":"log","t":1130539437,"node":1,"seq":4543,"line":"[INFO: Main      ] - Net: sicslowpan"}
 {"type":"led","t":1130623875,"node":2,"seq":4544,"leds":[0,1,0]}
 {"type":"led","t":1130649875,"node":2,"seq":4545,"leds":[0,0,0]}
-{"type":"log","t":1130676875,"node":1,"seq":4546,"line":"[INFO: Main      ] - MAC: CSMA"}
-{"type":"log","t":1130856125,"node":1,"seq":4547,"line":"[INFO: Main      ] - 802.15.4 PANID: 0xabcd"}
+{"type":"log","t":1130675937,"node":1,"seq":4546,"line":"[INFO: Main      ] - MAC: CSMA"}
+{"type":"log","t":1130855187,"node":1,"seq":4547,"line":"[INFO: Main      ] - 802.15.4 PANID: 0xabcd"}
 {"type":"led","t":1130907875,"node":2,"seq":4548,"leds":[0,1,0]}
 {"type":"led","t":1130931875,"node":2,"seq":4549,"leds":[0,0,0]}
-{"type":"log","t":1131051125,"node":1,"seq":4550,"line":"[INFO: Main      ] - 802.15.4 Default channel: 26"}
+{"type":"log","t":1131050500,"node":1,"seq":4550,"line":"[INFO: Main      ] - 802.15.4 Default channel: 26"}
 {"type":"led","t":1131190875,"node":2,"seq":4551,"leds":[0,1,0]}
-{"type":"log","t":1131191125,"node":1,"seq":4552,"line":"[INFO: Main      ] Node ID: 1"}
+{"type":"log","t":1131190625,"node":1,"seq":4552,"line":"[INFO: Main      ] Node ID: 1"}
 {"type":"led","t":1131214875,"node":2,"seq":4553,"leds":[0,0,0]}
 {"type":"led","t":1131473875,"node":2,"seq":4554,"leds":[0,1,0]}
 {"type":"led","t":1131496875,"node":2,"seq":4555,"leds":[0,0,0]}
-{"type":"log","t":1131549125,"node":1,"seq":4556,"line":"[INFO: Main      ] Link-layer address: 0001.0001.0001.0001"}
+{"type":"log","t":1131548500,"node":1,"seq":4556,"line":"[INFO: Main      ] Link-layer address: 0001.0001.0001.0001"}
 {"type":"led","t":1131756875,"node":2,"seq":4557,"leds":[0,1,0]}
 {"type":"led","t":1131779875,"node":2,"seq":4558,"leds":[0,0,0]}
 {"type":"led","t":1132039875,"node":2,"seq":4559,"leds":[0,1,0]}
 {"type":"led","t":1132061875,"node":2,"seq":4560,"leds":[0,0,0]}
-{"type":"log","t":1132247875,"node":1,"seq":4561,"line":"[INFO: Main      ] Tentative link-local IPv6 address: fe80::201:1:1:1"}
+{"type":"log","t":1132246937,"node":1,"seq":4561,"line":"[INFO: Main      ] Tentative link-local IPv6 address: fe80::201:1:1:1"}
 {"type":"led","t":1132323875,"node":2,"seq":4562,"leds":[0,1,0]}
 {"type":"led","t":1132344875,"node":2,"seq":4563,"leds":[0,0,0]}
-{"type":"log","t":1132395937,"node":1,"seq":4564,"line":"[INFO: CC2538DK  ] TI SmartRF06 + cc2538EM"}
-{"type":"radio","t":1132408312,"node":1,"seq":4565,"state":"off"}
-{"type":"radio","t":1132412937,"node":1,"seq":4566,"state":"on"}
+{"type":"log","t":1132395000,"node":1,"seq":4564,"line":"[INFO: CC2538DK  ] TI SmartRF06 + cc2538EM"}
+{"type":"radio","t":1132407187,"node":1,"seq":4565,"state":"off"}
+{"type":"radio","t":1132411750,"node":1,"seq":4566,"state":"on"}
 {"type":"led","t":1132606875,"node":2,"seq":4567,"leds":[0,1,0]}
 {"type":"led","t":1132626875,"node":2,"seq":4568,"leds":[0,0,0]}
 {"type":"led","t":1132889875,"node":2,"seq":4569,"leds":[0,1,0]}
@@ -6213,525 +6213,553 @@
 {"type":"led","t":1366349875,"node":2,"seq":6212,"leds":[0,0,0]}
 {"type":"led","t":1366627875,"node":2,"seq":6213,"leds":[0,0,1]}
 {"type":"led","t":1366632875,"node":2,"seq":6214,"leds":[0,0,0]}
-{"type":"radio","t":1367016750,"node":2,"seq":6215,"state":"on"}
-{"type":"log","t":1367234875,"node":2,"seq":6216,"line":"[INFO: Main      ] Starting Contiki-NG-develop/v5.2-39-g52f1b1e7d-dirty"}
-{"type":"log","t":1367390625,"node":2,"seq":6217,"line":"[INFO: Main      ] - Routing: RPL Lite"}
-{"type":"log","t":1367542875,"node":2,"seq":6218,"line":"[INFO: Main      ] - Net: sicslowpan"}
-{"type":"log","t":1367678875,"node":2,"seq":6219,"line":"[INFO: Main      ] - MAC: CSMA"}
-{"type":"log","t":1367858687,"node":2,"seq":6220,"line":"[INFO: Main      ] - 802.15.4 PANID: 0xabcd"}
-{"type":"log","t":1368053875,"node":2,"seq":6221,"line":"[INFO: Main      ] - 802.15.4 Default channel: 26"}
-{"type":"log","t":1368193875,"node":2,"seq":6222,"line":"[INFO: Main      ] Node ID: 2"}
-{"type":"log","t":1368551875,"node":2,"seq":6223,"line":"[INFO: Main      ] Link-layer address: 0002.0002.0002.0002"}
-{"type":"log","t":1369249875,"node":2,"seq":6224,"line":"[INFO: Main      ] Tentative link-local IPv6 address: fe80::202:2:2:2"}
-{"type":"log","t":1369398562,"node":2,"seq":6225,"line":"[INFO: CC2538DK  ] TI SmartRF06 + cc2538EM"}
-{"type":"radio","t":1369410812,"node":2,"seq":6226,"state":"off"}
-{"type":"radio","t":1369415437,"node":2,"seq":6227,"state":"on"}
-{"type":"log","t":1725400250,"node":2,"seq":6228,"line":"[INFO: App       ] Not reachable yet"}
-{"type":"radio","t":3434109437,"node":1,"seq":6229,"state":"tx"}
-{"type":"tx","t":3437192125,"node":1,"seq":6230,"start":3433896125,"ch":26,"len":97,"frame":"41d880cdabffff01000100010001007a3b3a1a9b01012100f0008008f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000008c0a"}
-{"type":"radio","t":3434024875,"node":2,"seq":6231,"state":"rx"}
-{"type":"radio","t":3437161625,"node":2,"seq":6232,"state":"on"}
-{"type":"radio","t":3437405500,"node":1,"seq":6233,"state":"on"}
-{"type":"radio","t":3460158625,"node":2,"seq":6234,"state":"tx"}
-{"type":"tx","t":3463398125,"node":2,"seq":6235,"start":3459942125,"ch":26,"len":102,"frame":"61dc00cdab010001000100010002000200020002007a333a9b01003500f0ffff08f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000c356"}
-{"type":"radio","t":3460070125,"node":1,"seq":6236,"state":"rx"}
-{"type":"tx","t":3463718125,"node":1,"seq":6237,"start":3463366125,"ch":26,"len":5,"frame":"020000b8b5"}
-{"type":"radio","t":3463366875,"node":1,"seq":6238,"state":"on"}
-{"type":"radio","t":3463614687,"node":2,"seq":6239,"state":"on"}
-{"type":"radio","t":3463614687,"node":2,"seq":6240,"state":"rx"}
-{"type":"radio","t":3463687625,"node":2,"seq":6241,"state":"on"}
-{"type":"radio","t":3499224875,"node":2,"seq":6242,"state":"tx"}
-{"type":"tx","t":3502464125,"node":2,"seq":6243,"start":3499008125,"ch":26,"len":102,"frame":"61dc01cdab010001000100010002000200020002007a333a9b01003500f0ffff08f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000b820"}
-{"type":"radio","t":3499136125,"node":1,"seq":6244,"state":"rx"}
-{"type":"tx","t":3502784125,"node":1,"seq":6245,"start":3502432125,"ch":26,"len":5,"frame":"02000131a4"}
-{"type":"radio","t":3502432875,"node":1,"seq":6246,"state":"on"}
-{"type":"radio","t":3502680937,"node":2,"seq":6247,"state":"on"}
-{"type":"radio","t":3502680937,"node":2,"seq":6248,"state":"rx"}
-{"type":"radio","t":3502753625,"node":2,"seq":6249,"state":"on"}
-{"type":"radio","t":6038531125,"node":2,"seq":6250,"state":"tx"}
-{"type":"tx","t":6041770125,"node":2,"seq":6251,"start":6038314125,"ch":26,"len":102,"frame":"61dc02cdab010001000100010002000200020002007a333a9b01003500f0ffff08f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd00000000000000000000000000000035ba"}
-{"type":"radio","t":6038442125,"node":1,"seq":6252,"state":"rx"}
-{"type":"tx","t":6042090125,"node":1,"seq":6253,"start":6041738125,"ch":26,"len":5,"frame":"020002aa96"}
-{"type":"radio","t":6041738875,"node":1,"seq":6254,"state":"on"}
-{"type":"radio","t":6041987187,"node":2,"seq":6255,"state":"on"}
-{"type":"radio","t":6041987187,"node":2,"seq":6256,"state":"rx"}
-{"type":"radio","t":6042059625,"node":2,"seq":6257,"state":"on"}
-{"type":"radio","t":8890367375,"node":2,"seq":6258,"state":"tx"}
-{"type":"tx","t":8893606125,"node":2,"seq":6259,"start":8890150125,"ch":26,"len":102,"frame":"61dc03cdab010001000100010002000200020002007a333a9b01003500f0ffff08f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000004ecc"}
-{"type":"radio","t":8890278125,"node":1,"seq":6260,"state":"rx"}
-{"type":"tx","t":8893926125,"node":1,"seq":6261,"start":8893574125,"ch":26,"len":5,"frame":"0200032387"}
-{"type":"radio","t":8893574875,"node":1,"seq":6262,"state":"on"}
-{"type":"radio","t":8893823437,"node":2,"seq":6263,"state":"on"}
-{"type":"radio","t":8893823437,"node":2,"seq":6264,"state":"rx"}
-{"type":"radio","t":8893895625,"node":2,"seq":6265,"state":"on"}
-{"type":"radio","t":9551884187,"node":1,"seq":6266,"state":"tx"}
-{"type":"tx","t":9554967125,"node":1,"seq":6267,"start":9551671125,"ch":26,"len":97,"frame":"41d881cdabffff01000100010001007a3b3a1a9b01012100f0008008f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000005f1d"}
-{"type":"radio","t":9551799875,"node":2,"seq":6268,"state":"rx"}
-{"type":"radio","t":9554936625,"node":2,"seq":6269,"state":"on"}
-{"type":"radio","t":9555180250,"node":1,"seq":6270,"state":"on"}
-{"type":"log","t":10788769500,"node":2,"seq":6271,"line":"[INFO: App       ] Not reachable yet"}
-{"type":"radio","t":11249957750,"node":2,"seq":6272,"state":"tx"}
-{"type":"tx","t":11252664125,"node":2,"seq":6273,"start":11249752125,"ch":26,"len":85,"frame":"61dc04cdab010001000100010002000200020002007ef700e03a066304000001619b025b40008000f105120080fd00000000000000020200020002000206140000001efd000000000000000201000100010001faef"}
-{"type":"radio","t":11249880125,"node":1,"seq":6274,"state":"rx"}
-{"type":"tx","t":11252984125,"node":1,"seq":6275,"start":11252632125,"ch":26,"len":5,"frame":"0200049cf3"}
-{"type":"radio","t":11252632875,"node":1,"seq":6276,"state":"on"}
-{"type":"radio","t":11252869812,"node":2,"seq":6277,"state":"on"}
-{"type":"radio","t":11252869812,"node":2,"seq":6278,"state":"rx"}
-{"type":"radio","t":11252953625,"node":2,"seq":6279,"state":"on"}
-{"type":"radio","t":11294196437,"node":1,"seq":6280,"state":"tx"}
-{"type":"tx","t":11295594125,"node":1,"seq":6281,"start":11294026125,"ch":26,"len":43,"frame":"61dc82cdab020002000200020001000100010001007ef700e23a060300ff0000009b0375ab0000f1009cd0"}
-{"type":"radio","t":11294154875,"node":2,"seq":6282,"state":"rx"}
-{"type":"tx","t":11295914125,"node":2,"seq":6283,"start":11295562125,"ch":26,"len":5,"frame":"020082a212"}
-{"type":"radio","t":11295563625,"node":2,"seq":6284,"state":"on"}
-{"type":"radio","t":11295764500,"node":1,"seq":6285,"state":"on"}
-{"type":"radio","t":11295764500,"node":1,"seq":6286,"state":"rx"}
-{"type":"radio","t":11295882875,"node":1,"seq":6287,"state":"on"}
-{"type":"log","t":11364344375,"node":1,"seq":6288,"line":"[INFO: Energest  ] --- Period summary #0 (9 seconds)"}
-{"type":"log","t":11364344375,"node":1,"seq":6289,"line":"[INFO: Energest  ] Total time  :     327595"}
-{"type":"log","t":11364344375,"node":1,"seq":6290,"line":"[INFO: Energest  ] CPU         :       1762/    327595 (5 permil)"}
-{"type":"log","t":11357642125,"node":1,"seq":6291,"line":"[INFO: Energest  ] LPM         :     325833/    327595 (994 permil)"}
-{"type":"log","t":11357942937,"node":1,"seq":6292,"line":"[INFO: Energest  ] Deep LPM    :          0/    327595 (0 permil)"}
-{"type":"log","t":11358248125,"node":1,"seq":6293,"line":"[INFO: Energest  ] Radio Tx    :        267/    327595 (0 permil)"}
-{"type":"log","t":11358569812,"node":1,"seq":6294,"line":"[INFO: Energest  ] Radio Rx    :     327329/    327595 (999 permil)"}
-{"type":"log","t":11358897125,"node":1,"seq":6295,"line":"[INFO: Energest  ] Radio total :     327596/    327595 (1000 permil)"}
-{"type":"log","t":11601347500,"node":2,"seq":6296,"line":"[INFO: Energest  ] --- Period summary #0 (9 seconds)"}
-{"type":"log","t":11601347500,"node":2,"seq":6297,"line":"[INFO: Energest  ] Total time  :     327596"}
-{"type":"log","t":11601347500,"node":2,"seq":6298,"line":"[INFO: Energest  ] CPU         :       2373/    327596 (7 permil)"}
-{"type":"log","t":11594663125,"node":2,"seq":6299,"line":"[INFO: Energest  ] LPM         :     325223/    327596 (992 permil)"}
-{"type":"log","t":11594964125,"node":2,"seq":6300,"line":"[INFO: Energest  ] Deep LPM    :          0/    327596 (0 permil)"}
-{"type":"log","t":11595271125,"node":2,"seq":6301,"line":"[INFO: Energest  ] Radio Tx    :        548/    327596 (1 permil)"}
-{"type":"log","t":11595593562,"node":2,"seq":6302,"line":"[INFO: Energest  ] Radio Rx    :     327048/    327596 (998 permil)"}
-{"type":"log","t":11595920125,"node":2,"seq":6303,"line":"[INFO: Energest  ] Radio total :     327596/    327596 (1000 permil)"}
-{"type":"radio","t":15336306375,"node":2,"seq":6304,"state":"tx"}
-{"type":"tx","t":15339378125,"node":2,"seq":6305,"start":15336082125,"ch":26,"len":97,"frame":"41d805cdabffff02000200020002007a3b3a1a9b01004600f0015708f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000004170"}
-{"type":"radio","t":15336210125,"node":1,"seq":6306,"state":"rx"}
-{"type":"radio","t":15339346875,"node":1,"seq":6307,"state":"on"}
-{"type":"radio","t":15339602437,"node":2,"seq":6308,"state":"on"}
-{"type":"log","t":19953711750,"node":2,"seq":6309,"line":"[INFO: App       ] Tx/Rx/MissedTx: 0/0/0"}
-{"type":"log","t":19953711750,"node":2,"seq":6310,"line":"[INFO: App       ] Sending request 0 to fd00::201:1:1:1"}
-{"type":"radio","t":19992962687,"node":2,"seq":6311,"state":"tx"}
-{"type":"tx","t":19994507125,"node":2,"seq":6312,"start":19992779125,"ch":26,"len":48,"frame":"61dc06cdab010001000100010002000200020002007ef700e106630400000157f0223d162e556568656c6c6f2030cc8b"}
-{"type":"radio","t":19992907125,"node":1,"seq":6313,"state":"rx"}
-{"type":"tx","t":19994827125,"node":1,"seq":6314,"start":19994475125,"ch":26,"len":5,"frame":"0200068ed0"}
-{"type":"radio","t":19994475875,"node":1,"seq":6315,"state":"on"}
-{"type":"radio","t":19994690750,"node":2,"seq":6316,"state":"on"}
-{"type":"radio","t":19994690750,"node":2,"seq":6317,"state":"rx"}
-{"type":"radio","t":19994796687,"node":2,"seq":6318,"state":"on"}
-{"type":"log","t":19995155125,"node":1,"seq":6319,"line":"[INFO: App       ] Received request 'hello 0' from fd00::202:2:2:2"}
-{"type":"log","t":19995285812,"node":1,"seq":6320,"line":"[INFO: App       ] Sending response."}
-{"type":"radio","t":20029409750,"node":1,"seq":6321,"state":"tx"}
-{"type":"tx","t":20030967125,"node":1,"seq":6322,"start":20029239125,"ch":26,"len":48,"frame":"61dc83cdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d556568656c6c6f20305eb7"}
-{"type":"radio","t":20029367875,"node":2,"seq":6323,"state":"rx"}
-{"type":"tx","t":20031287125,"node":2,"seq":6324,"start":20030935125,"ch":26,"len":5,"frame":"0200832b03"}
-{"type":"radio","t":20030936625,"node":2,"seq":6325,"state":"on"}
-{"type":"radio","t":20031137812,"node":1,"seq":6326,"state":"on"}
-{"type":"radio","t":20031137812,"node":1,"seq":6327,"state":"rx"}
-{"type":"radio","t":20031255875,"node":1,"seq":6328,"state":"on"}
-{"type":"log","t":20031599562,"node":2,"seq":6329,"line":"[INFO: App       ] Received response 'hello 0' from fd00::201:1:1:1"}
-{"type":"radio","t":20610246312,"node":2,"seq":6330,"state":"tx"}
-{"type":"tx","t":20613321125,"node":2,"seq":6331,"start":20610025125,"ch":26,"len":97,"frame":"41d807cdabffff02000200020002007a3b3a1a9b01004f00f0014e08f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000ec5a"}
-{"type":"radio","t":20610153125,"node":1,"seq":6332,"state":"rx"}
-{"type":"radio","t":20613289875,"node":1,"seq":6333,"state":"on"}
-{"type":"radio","t":20613542375,"node":2,"seq":6334,"state":"on"}
-{"type":"log","t":21365304375,"node":1,"seq":6335,"line":"[INFO: Energest  ] --- Period summary #1 (10 seconds)"}
-{"type":"log","t":21365304375,"node":1,"seq":6336,"line":"[INFO: Energest  ] Total time  :     327712"}
-{"type":"log","t":21365304375,"node":1,"seq":6337,"line":"[INFO: Energest  ] CPU         :       1516/    327712 (4 permil)"}
-{"type":"log","t":21358604125,"node":1,"seq":6338,"line":"[INFO: Energest  ] LPM         :     326196/    327712 (995 permil)"}
-{"type":"log","t":21358904812,"node":1,"seq":6339,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
-{"type":"log","t":21359208125,"node":1,"seq":6340,"line":"[INFO: Energest  ] Radio Tx    :         57/    327712 (0 permil)"}
-{"type":"log","t":21359529125,"node":1,"seq":6341,"line":"[INFO: Energest  ] Radio Rx    :     327654/    327712 (999 permil)"}
-{"type":"log","t":21359852125,"node":1,"seq":6342,"line":"[INFO: Energest  ] Radio total :     327711/    327712 (999 permil)"}
-{"type":"log","t":21594495250,"node":2,"seq":6343,"line":"[INFO: Energest  ] --- Period summary #1 (9 seconds)"}
-{"type":"log","t":21594495250,"node":2,"seq":6344,"line":"[INFO: Energest  ] Total time  :     327455"}
-{"type":"log","t":21594495250,"node":2,"seq":6345,"line":"[INFO: Energest  ] CPU         :       2060/    327455 (6 permil)"}
-{"type":"log","t":21587802125,"node":2,"seq":6346,"line":"[INFO: Energest  ] LPM         :     325395/    327455 (993 permil)"}
-{"type":"log","t":21588103125,"node":2,"seq":6347,"line":"[INFO: Energest  ] Deep LPM    :          0/    327455 (0 permil)"}
-{"type":"log","t":21588409625,"node":2,"seq":6348,"line":"[INFO: Energest  ] Radio Tx    :        274/    327455 (0 permil)"}
-{"type":"log","t":21588730125,"node":2,"seq":6349,"line":"[INFO: Energest  ] Radio Rx    :     327181/    327455 (999 permil)"}
-{"type":"log","t":21589057125,"node":2,"seq":6350,"line":"[INFO: Energest  ] Radio total :     327455/    327455 (1000 permil)"}
-{"type":"radio","t":24748651625,"node":1,"seq":6351,"state":"tx"}
-{"type":"tx","t":24751738125,"node":1,"seq":6352,"start":24748442125,"ch":26,"len":97,"frame":"41d884cdabffff01000100010001007a3b3a1a9b01012100f0008008f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000c055"}
-{"type":"radio","t":24748570875,"node":2,"seq":6353,"state":"rx"}
-{"type":"radio","t":24751707625,"node":2,"seq":6354,"state":"on"}
-{"type":"radio","t":24751947687,"node":1,"seq":6355,"state":"on"}
-{"type":"log","t":29485876750,"node":2,"seq":6356,"line":"[INFO: App       ] Sending request 1 to fd00::201:1:1:1"}
-{"type":"radio","t":29517314437,"node":2,"seq":6357,"state":"tx"}
-{"type":"tx","t":29518858125,"node":2,"seq":6358,"start":29517130125,"ch":26,"len":48,"frame":"61dc08cdab010001000100010002000200020002007ef700e10663040000014ef0223d162e546568656c6c6f2031d957"}
-{"type":"radio","t":29517258125,"node":1,"seq":6359,"state":"rx"}
-{"type":"tx","t":29519178125,"node":1,"seq":6360,"start":29518826125,"ch":26,"len":5,"frame":"020008f039"}
-{"type":"radio","t":29518826875,"node":1,"seq":6361,"state":"on"}
-{"type":"radio","t":29519042500,"node":2,"seq":6362,"state":"on"}
-{"type":"radio","t":29519042500,"node":2,"seq":6363,"state":"rx"}
-{"type":"radio","t":29519147687,"node":2,"seq":6364,"state":"on"}
-{"type":"log","t":29519506125,"node":1,"seq":6365,"line":"[INFO: App       ] Received request 'hello 1' from fd00::202:2:2:2"}
-{"type":"log","t":29519636812,"node":1,"seq":6366,"line":"[INFO: App       ] Sending response."}
-{"type":"radio","t":29538135000,"node":1,"seq":6367,"state":"tx"}
-{"type":"tx","t":29539693125,"node":1,"seq":6368,"start":29537965125,"ch":26,"len":48,"frame":"61dc85cdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d546568656c6c6f20318bf2"}
-{"type":"radio","t":29538093875,"node":2,"seq":6369,"state":"rx"}
-{"type":"tx","t":29540013125,"node":2,"seq":6370,"start":29539661125,"ch":26,"len":5,"frame":"0200851d66"}
-{"type":"radio","t":29539662625,"node":2,"seq":6371,"state":"on"}
-{"type":"radio","t":29539863062,"node":1,"seq":6372,"state":"on"}
-{"type":"radio","t":29539863062,"node":1,"seq":6373,"state":"rx"}
-{"type":"radio","t":29539981875,"node":1,"seq":6374,"state":"on"}
-{"type":"log","t":29540325562,"node":2,"seq":6375,"line":"[INFO: App       ] Received response 'hello 1' from fd00::201:1:1:1"}
-{"type":"log","t":31366264375,"node":1,"seq":6376,"line":"[INFO: Energest  ] --- Period summary #2 (10 seconds)"}
-{"type":"log","t":31366264375,"node":1,"seq":6377,"line":"[INFO: Energest  ] Total time  :     327711"}
-{"type":"log","t":31366264375,"node":1,"seq":6378,"line":"[INFO: Energest  ] CPU         :       1574/    327711 (4 permil)"}
-{"type":"log","t":31359564125,"node":1,"seq":6379,"line":"[INFO: Energest  ] LPM         :     326137/    327711 (995 permil)"}
-{"type":"log","t":31359864812,"node":1,"seq":6380,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
-{"type":"log","t":31360170125,"node":1,"seq":6381,"line":"[INFO: Energest  ] Radio Tx    :        165/    327711 (0 permil)"}
-{"type":"log","t":31360491125,"node":1,"seq":6382,"line":"[INFO: Energest  ] Radio Rx    :     327546/    327711 (999 permil)"}
-{"type":"log","t":31360818812,"node":1,"seq":6383,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
-{"type":"log","t":31595455250,"node":2,"seq":6384,"line":"[INFO: Energest  ] --- Period summary #2 (10 seconds)"}
-{"type":"log","t":31595455250,"node":2,"seq":6385,"line":"[INFO: Energest  ] Total time  :     327712"}
-{"type":"log","t":31595455250,"node":2,"seq":6386,"line":"[INFO: Energest  ] CPU         :       1769/    327712 (5 permil)"}
-{"type":"log","t":31588767125,"node":2,"seq":6387,"line":"[INFO: Energest  ] LPM         :     325943/    327712 (994 permil)"}
-{"type":"log","t":31589068125,"node":2,"seq":6388,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
-{"type":"log","t":31589372125,"node":2,"seq":6389,"line":"[INFO: Energest  ] Radio Tx    :         57/    327712 (0 permil)"}
-{"type":"log","t":31589694562,"node":2,"seq":6390,"line":"[INFO: Energest  ] Radio Rx    :     327655/    327712 (999 permil)"}
-{"type":"log","t":31590021125,"node":2,"seq":6391,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
-{"type":"radio","t":31908205812,"node":2,"seq":6392,"state":"tx"}
-{"type":"tx","t":31911281125,"node":2,"seq":6393,"start":31907985125,"ch":26,"len":97,"frame":"41d809cdabffff02000200020002007a3b3a1a9b01005700f0014608f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000005dcf"}
-{"type":"radio","t":31908113125,"node":1,"seq":6394,"state":"rx"}
-{"type":"radio","t":31911249875,"node":1,"seq":6395,"state":"on"}
-{"type":"radio","t":31911501875,"node":2,"seq":6396,"state":"on"}
-{"type":"log","t":38643005750,"node":2,"seq":6397,"line":"[INFO: App       ] Sending request 2 to fd00::201:1:1:1"}
-{"type":"radio","t":38674443437,"node":2,"seq":6398,"state":"tx"}
-{"type":"tx","t":38675987125,"node":2,"seq":6399,"start":38674259125,"ch":26,"len":48,"frame":"61dc0acdab010001000100010002000200020002007ef700e106630400000146f0223d162e536568656c6c6f20324dd5"}
-{"type":"radio","t":38674387125,"node":1,"seq":6400,"state":"rx"}
-{"type":"tx","t":38676307125,"node":1,"seq":6401,"start":38675955125,"ch":26,"len":5,"frame":"02000ae21a"}
-{"type":"radio","t":38675955875,"node":1,"seq":6402,"state":"on"}
-{"type":"radio","t":38676171500,"node":2,"seq":6403,"state":"on"}
-{"type":"radio","t":38676171500,"node":2,"seq":6404,"state":"rx"}
-{"type":"radio","t":38676276687,"node":2,"seq":6405,"state":"on"}
-{"type":"log","t":38676635125,"node":1,"seq":6406,"line":"[INFO: App       ] Received request 'hello 2' from fd00::202:2:2:2"}
-{"type":"log","t":38676765812,"node":1,"seq":6407,"line":"[INFO: App       ] Sending response."}
-{"type":"radio","t":38718703750,"node":1,"seq":6408,"state":"tx"}
-{"type":"tx","t":38720261125,"node":1,"seq":6409,"start":38718533125,"ch":26,"len":48,"frame":"61dc86cdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d536568656c6c6f20322aa1"}
-{"type":"radio","t":38718661875,"node":2,"seq":6410,"state":"rx"}
-{"type":"tx","t":38720581125,"node":2,"seq":6411,"start":38720229125,"ch":26,"len":5,"frame":"0200868654"}
-{"type":"radio","t":38720230625,"node":2,"seq":6412,"state":"on"}
-{"type":"radio","t":38720431812,"node":1,"seq":6413,"state":"on"}
-{"type":"radio","t":38720431812,"node":1,"seq":6414,"state":"rx"}
-{"type":"radio","t":38720549875,"node":1,"seq":6415,"state":"on"}
-{"type":"log","t":38720893562,"node":2,"seq":6416,"line":"[INFO: App       ] Received response 'hello 2' from fd00::201:1:1:1"}
-{"type":"log","t":41359412125,"node":1,"seq":6417,"line":"[INFO: Energest  ] --- Period summary #3 (9 seconds)"}
-{"type":"log","t":41359412125,"node":1,"seq":6418,"line":"[INFO: Energest  ] Total time  :     327456"}
-{"type":"log","t":41359412125,"node":1,"seq":6419,"line":"[INFO: Energest  ] CPU         :       1460/    327456 (4 permil)"}
-{"type":"log","t":41352704125,"node":1,"seq":6420,"line":"[INFO: Energest  ] LPM         :     325996/    327456 (995 permil)"}
-{"type":"log","t":41353005125,"node":1,"seq":6421,"line":"[INFO: Energest  ] Deep LPM    :          0/    327456 (0 permil)"}
-{"type":"log","t":41353308875,"node":1,"seq":6422,"line":"[INFO: Energest  ] Radio Tx    :         57/    327456 (0 permil)"}
-{"type":"log","t":41353630125,"node":1,"seq":6423,"line":"[INFO: Energest  ] Radio Rx    :     327399/    327456 (999 permil)"}
-{"type":"log","t":41353957125,"node":1,"seq":6424,"line":"[INFO: Energest  ] Radio total :     327456/    327456 (1000 permil)"}
-{"type":"log","t":41596415250,"node":2,"seq":6425,"line":"[INFO: Energest  ] --- Period summary #3 (10 seconds)"}
-{"type":"log","t":41596415250,"node":2,"seq":6426,"line":"[INFO: Energest  ] Total time  :     327711"}
-{"type":"log","t":41596415250,"node":2,"seq":6427,"line":"[INFO: Energest  ] CPU         :       1873/    327711 (5 permil)"}
-{"type":"log","t":41589727125,"node":2,"seq":6428,"line":"[INFO: Energest  ] LPM         :     325838/    327711 (994 permil)"}
-{"type":"log","t":41590028125,"node":2,"seq":6429,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
-{"type":"log","t":41590334125,"node":2,"seq":6430,"line":"[INFO: Energest  ] Radio Tx    :        165/    327711 (0 permil)"}
-{"type":"log","t":41590656562,"node":2,"seq":6431,"line":"[INFO: Energest  ] Radio Rx    :     327546/    327711 (999 permil)"}
-{"type":"log","t":41590983125,"node":2,"seq":6432,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
-{"type":"radio","t":46782016625,"node":1,"seq":6433,"state":"tx"}
-{"type":"tx","t":46785103125,"node":1,"seq":6434,"start":46781807125,"ch":26,"len":97,"frame":"41d887cdabffff01000100010001007a3b3a1a9b01012100f0008008f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000b56d"}
-{"type":"radio","t":46781935875,"node":2,"seq":6435,"state":"rx"}
-{"type":"radio","t":46785072625,"node":2,"seq":6436,"state":"on"}
-{"type":"radio","t":46785312687,"node":1,"seq":6437,"state":"on"}
-{"type":"log","t":48409569250,"node":2,"seq":6438,"line":"[INFO: App       ] Sending request 3 to fd00::201:1:1:1"}
-{"type":"radio","t":48425379437,"node":2,"seq":6439,"state":"tx"}
-{"type":"tx","t":48426923125,"node":2,"seq":6440,"start":48425195125,"ch":26,"len":48,"frame":"61dc0bcdab010001000100010002000200020002007ef700e10663040000013ff0223d162e526568656c6c6f2033a964"}
-{"type":"radio","t":48425323125,"node":1,"seq":6441,"state":"rx"}
-{"type":"tx","t":48427243125,"node":1,"seq":6442,"start":48426891125,"ch":26,"len":5,"frame":"02000b6b0b"}
-{"type":"radio","t":48426891875,"node":1,"seq":6443,"state":"on"}
-{"type":"radio","t":48427107500,"node":2,"seq":6444,"state":"on"}
-{"type":"radio","t":48427107500,"node":2,"seq":6445,"state":"rx"}
-{"type":"radio","t":48427212687,"node":2,"seq":6446,"state":"on"}
-{"type":"log","t":48427571125,"node":1,"seq":6447,"line":"[INFO: App       ] Received request 'hello 3' from fd00::202:2:2:2"}
-{"type":"log","t":48427701812,"node":1,"seq":6448,"line":"[INFO: App       ] Sending response."}
-{"type":"radio","t":48461826500,"node":1,"seq":6449,"state":"tx"}
-{"type":"tx","t":48463384125,"node":1,"seq":6450,"start":48461656125,"ch":26,"len":48,"frame":"61dc88cdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d526568656c6c6f203383c6"}
-{"type":"radio","t":48461784875,"node":2,"seq":6451,"state":"rx"}
-{"type":"tx","t":48463704125,"node":2,"seq":6452,"start":48463352125,"ch":26,"len":5,"frame":"020088f8bd"}
-{"type":"radio","t":48463353625,"node":2,"seq":6453,"state":"on"}
-{"type":"radio","t":48463554562,"node":1,"seq":6454,"state":"on"}
-{"type":"radio","t":48463554562,"node":1,"seq":6455,"state":"rx"}
-{"type":"radio","t":48463672875,"node":1,"seq":6456,"state":"on"}
-{"type":"log","t":48464016562,"node":2,"seq":6457,"line":"[INFO: App       ] Received response 'hello 3' from fd00::201:1:1:1"}
-{"type":"log","t":51360372125,"node":1,"seq":6458,"line":"[INFO: Energest  ] --- Period summary #4 (10 seconds)"}
-{"type":"log","t":51360372125,"node":1,"seq":6459,"line":"[INFO: Energest  ] Total time  :     327711"}
-{"type":"log","t":51360372125,"node":1,"seq":6460,"line":"[INFO: Energest  ] CPU         :       1573/    327711 (4 permil)"}
-{"type":"log","t":51353670937,"node":1,"seq":6461,"line":"[INFO: Energest  ] LPM         :     326138/    327711 (995 permil)"}
-{"type":"log","t":51353971125,"node":1,"seq":6462,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
-{"type":"log","t":51354277125,"node":1,"seq":6463,"line":"[INFO: Energest  ] Radio Tx    :        164/    327711 (0 permil)"}
-{"type":"log","t":51354598125,"node":1,"seq":6464,"line":"[INFO: Energest  ] Radio Rx    :     327547/    327711 (999 permil)"}
-{"type":"log","t":51354925125,"node":1,"seq":6465,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
-{"type":"log","t":51597375250,"node":2,"seq":6466,"line":"[INFO: Energest  ] --- Period summary #4 (10 seconds)"}
-{"type":"log","t":51597375250,"node":2,"seq":6467,"line":"[INFO: Energest  ] Total time  :     327712"}
-{"type":"log","t":51597375250,"node":2,"seq":6468,"line":"[INFO: Energest  ] CPU         :       1764/    327712 (5 permil)"}
-{"type":"log","t":51590685125,"node":2,"seq":6469,"line":"[INFO: Energest  ] LPM         :     325948/    327712 (994 permil)"}
-{"type":"log","t":51590986125,"node":2,"seq":6470,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
-{"type":"log","t":51591290125,"node":2,"seq":6471,"line":"[INFO: Energest  ] Radio Tx    :         57/    327712 (0 permil)"}
-{"type":"log","t":51591612562,"node":2,"seq":6472,"line":"[INFO: Energest  ] Radio Rx    :     327655/    327712 (999 permil)"}
-{"type":"log","t":51591939125,"node":2,"seq":6473,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
-{"type":"log","t":59254360250,"node":2,"seq":6474,"line":"[INFO: App       ] Sending request 4 to fd00::201:1:1:1"}
-{"type":"radio","t":59247517687,"node":2,"seq":6475,"state":"tx"}
-{"type":"tx","t":59249244125,"node":2,"seq":6476,"start":59247516125,"ch":26,"len":48,"frame":"61dc0ccdab010001000100010002000200020002007ef700e106630400000138f0223d162e516568656c6c6f203430af"}
-{"type":"radio","t":59247644125,"node":1,"seq":6477,"state":"rx"}
-{"type":"tx","t":59249564125,"node":1,"seq":6478,"start":59249212125,"ch":26,"len":5,"frame":"02000cd47f"}
-{"type":"radio","t":59249212875,"node":1,"seq":6479,"state":"on"}
-{"type":"radio","t":59249245750,"node":2,"seq":6480,"state":"on"}
-{"type":"radio","t":59249340937,"node":2,"seq":6481,"state":"rx"}
-{"type":"radio","t":59249533687,"node":2,"seq":6482,"state":"on"}
-{"type":"log","t":59249892125,"node":1,"seq":6483,"line":"[INFO: App       ] Received request 'hello 4' from fd00::202:2:2:2"}
-{"type":"log","t":59250022812,"node":1,"seq":6484,"line":"[INFO: App       ] Sending response."}
-{"type":"radio","t":59290991000,"node":1,"seq":6485,"state":"tx"}
-{"type":"tx","t":59292549125,"node":1,"seq":6486,"start":59290821125,"ch":26,"len":48,"frame":"61dc89cdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d516568656c6c6f20347ce4"}
-{"type":"radio","t":59290949875,"node":2,"seq":6487,"state":"rx"}
-{"type":"tx","t":59292869125,"node":2,"seq":6488,"start":59292517125,"ch":26,"len":5,"frame":"02008971ac"}
-{"type":"radio","t":59292518625,"node":2,"seq":6489,"state":"on"}
-{"type":"radio","t":59292719062,"node":1,"seq":6490,"state":"on"}
-{"type":"radio","t":59292719062,"node":1,"seq":6491,"state":"rx"}
-{"type":"radio","t":59292837875,"node":1,"seq":6492,"state":"on"}
-{"type":"log","t":59293181562,"node":2,"seq":6493,"line":"[INFO: App       ] Received response 'hello 4' from fd00::201:1:1:1"}
-{"type":"log","t":61361332125,"node":1,"seq":6494,"line":"[INFO: Energest  ] --- Period summary #5 (10 seconds)"}
-{"type":"log","t":61361332125,"node":1,"seq":6495,"line":"[INFO: Energest  ] Total time  :     327712"}
-{"type":"log","t":61361332125,"node":1,"seq":6496,"line":"[INFO: Energest  ] CPU         :       1457/    327712 (4 permil)"}
-{"type":"log","t":61354638125,"node":1,"seq":6497,"line":"[INFO: Energest  ] LPM         :     326255/    327712 (995 permil)"}
-{"type":"log","t":61354939125,"node":1,"seq":6498,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
-{"type":"log","t":61355242812,"node":1,"seq":6499,"line":"[INFO: Energest  ] Radio Tx    :         56/    327712 (0 permil)"}
-{"type":"log","t":61355563937,"node":1,"seq":6500,"line":"[INFO: Energest  ] Radio Rx    :     327656/    327712 (999 permil)"}
-{"type":"log","t":61355891125,"node":1,"seq":6501,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
-{"type":"log","t":61598335250,"node":2,"seq":6502,"line":"[INFO: Energest  ] --- Period summary #5 (10 seconds)"}
-{"type":"log","t":61598335250,"node":2,"seq":6503,"line":"[INFO: Energest  ] Total time  :     327711"}
-{"type":"log","t":61598335250,"node":2,"seq":6504,"line":"[INFO: Energest  ] CPU         :       1762/    327711 (5 permil)"}
-{"type":"log","t":61591652562,"node":2,"seq":6505,"line":"[INFO: Energest  ] LPM         :     325949/    327711 (994 permil)"}
-{"type":"log","t":61591952125,"node":2,"seq":6506,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
-{"type":"log","t":61592256125,"node":2,"seq":6507,"line":"[INFO: Energest  ] Radio Tx    :         57/    327711 (0 permil)"}
-{"type":"log","t":61592578687,"node":2,"seq":6508,"line":"[INFO: Energest  ] Radio Rx    :     327654/    327711 (999 permil)"}
-{"type":"log","t":61592905125,"node":2,"seq":6509,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
-{"type":"radio","t":62489266312,"node":2,"seq":6510,"state":"tx"}
-{"type":"tx","t":62492341125,"node":2,"seq":6511,"start":62489045125,"ch":26,"len":97,"frame":"41d80dcdabffff02000200020002007a3b3a1a9b01006b00f0013208f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000007460"}
-{"type":"radio","t":62489173125,"node":1,"seq":6512,"state":"rx"}
-{"type":"radio","t":62492309875,"node":1,"seq":6513,"state":"on"}
-{"type":"radio","t":62492562375,"node":2,"seq":6514,"state":"on"}
-{"type":"log","t":69989764750,"node":2,"seq":6515,"line":"[INFO: App       ] Sending request 5 to fd00::201:1:1:1"}
-{"type":"radio","t":69997762687,"node":2,"seq":6516,"state":"tx"}
-{"type":"tx","t":69999307125,"node":2,"seq":6517,"start":69997579125,"ch":26,"len":48,"frame":"61dc0ecdab010001000100010002000200020002007ef700e106630400000132f0223d162e506568656c6c6f2035fd3a"}
-{"type":"radio","t":69997707125,"node":1,"seq":6518,"state":"rx"}
-{"type":"tx","t":69999627125,"node":1,"seq":6519,"start":69999275125,"ch":26,"len":5,"frame":"02000ec65c"}
-{"type":"radio","t":69999275875,"node":1,"seq":6520,"state":"on"}
-{"type":"radio","t":69999490750,"node":2,"seq":6521,"state":"on"}
-{"type":"radio","t":69999490750,"node":2,"seq":6522,"state":"rx"}
-{"type":"radio","t":69999596687,"node":2,"seq":6523,"state":"on"}
-{"type":"log","t":69999955125,"node":1,"seq":6524,"line":"[INFO: App       ] Received request 'hello 5' from fd00::202:2:2:2"}
-{"type":"log","t":70000085812,"node":1,"seq":6525,"line":"[INFO: App       ] Sending response."}
-{"type":"radio","t":70000622562,"node":1,"seq":6526,"state":"tx"}
-{"type":"tx","t":70002350125,"node":1,"seq":6527,"start":70000622125,"ch":26,"len":48,"frame":"61dc8acdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d506568656c6c6f2035d030"}
-{"type":"radio","t":70000750875,"node":2,"seq":6528,"state":"rx"}
-{"type":"tx","t":70002670125,"node":2,"seq":6529,"start":70002318125,"ch":26,"len":5,"frame":"02008aea9e"}
-{"type":"radio","t":70002319625,"node":2,"seq":6530,"state":"on"}
-{"type":"radio","t":70002350625,"node":1,"seq":6531,"state":"on"}
-{"type":"radio","t":70002446125,"node":1,"seq":6532,"state":"rx"}
-{"type":"radio","t":70002638875,"node":1,"seq":6533,"state":"on"}
-{"type":"log","t":70002982562,"node":2,"seq":6534,"line":"[INFO: App       ] Received response 'hello 5' from fd00::201:1:1:1"}
-{"type":"log","t":71362292125,"node":1,"seq":6535,"line":"[INFO: Energest  ] --- Period summary #6 (10 seconds)"}
-{"type":"log","t":71362292125,"node":1,"seq":6536,"line":"[INFO: Energest  ] Total time  :     327711"}
-{"type":"log","t":71362292125,"node":1,"seq":6537,"line":"[INFO: Energest  ] CPU         :       1555/    327711 (4 permil)"}
-{"type":"log","t":71355594125,"node":1,"seq":6538,"line":"[INFO: Energest  ] LPM         :     326156/    327711 (995 permil)"}
-{"type":"log","t":71355894937,"node":1,"seq":6539,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
-{"type":"log","t":71356198125,"node":1,"seq":6540,"line":"[INFO: Energest  ] Radio Tx    :         57/    327711 (0 permil)"}
-{"type":"log","t":71356519812,"node":1,"seq":6541,"line":"[INFO: Energest  ] Radio Rx    :     327654/    327711 (999 permil)"}
-{"type":"log","t":71356847125,"node":1,"seq":6542,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
-{"type":"log","t":71599295250,"node":2,"seq":6543,"line":"[INFO: Energest  ] --- Period summary #6 (10 seconds)"}
-{"type":"log","t":71599295250,"node":2,"seq":6544,"line":"[INFO: Energest  ] Total time  :     327712"}
-{"type":"log","t":71599295250,"node":2,"seq":6545,"line":"[INFO: Energest  ] CPU         :       1878/    327712 (5 permil)"}
-{"type":"log","t":71592607125,"node":2,"seq":6546,"line":"[INFO: Energest  ] LPM         :     325834/    327712 (994 permil)"}
-{"type":"log","t":71592908125,"node":2,"seq":6547,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
-{"type":"log","t":71593214125,"node":2,"seq":6548,"line":"[INFO: Energest  ] Radio Tx    :        165/    327712 (0 permil)"}
-{"type":"log","t":71593536562,"node":2,"seq":6549,"line":"[INFO: Energest  ] Radio Rx    :     327547/    327712 (999 permil)"}
-{"type":"log","t":71593863125,"node":2,"seq":6550,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
-{"type":"log","t":79701634500,"node":2,"seq":6551,"line":"[INFO: App       ] Sending request 6 to fd00::201:1:1:1"}
-{"type":"radio","t":79725258937,"node":2,"seq":6552,"state":"tx"}
-{"type":"tx","t":79726803125,"node":2,"seq":6553,"start":79725075125,"ch":26,"len":48,"frame":"61dc0fcdab010001000100010002000200020002007ef700e10663040000012df0223d162e4f6568656c6c6f2036cce2"}
-{"type":"radio","t":79725203125,"node":1,"seq":6554,"state":"rx"}
-{"type":"tx","t":79727123125,"node":1,"seq":6555,"start":79726771125,"ch":26,"len":5,"frame":"02000f4f4d"}
-{"type":"radio","t":79726771875,"node":1,"seq":6556,"state":"on"}
-{"type":"radio","t":79726987000,"node":2,"seq":6557,"state":"on"}
-{"type":"radio","t":79726987000,"node":2,"seq":6558,"state":"rx"}
-{"type":"radio","t":79727092687,"node":2,"seq":6559,"state":"on"}
-{"type":"log","t":79727451125,"node":1,"seq":6560,"line":"[INFO: App       ] Received request 'hello 6' from fd00::202:2:2:2"}
-{"type":"log","t":79727581812,"node":1,"seq":6561,"line":"[INFO: App       ] Sending response."}
-{"type":"radio","t":79730453000,"node":1,"seq":6562,"state":"tx"}
-{"type":"tx","t":79732011125,"node":1,"seq":6563,"start":79730283125,"ch":26,"len":48,"frame":"61dc8bcdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d4f6568656c6c6f2036b0eb"}
-{"type":"radio","t":79730411875,"node":2,"seq":6564,"state":"rx"}
-{"type":"tx","t":79732331125,"node":2,"seq":6565,"start":79731979125,"ch":26,"len":5,"frame":"02008b638f"}
-{"type":"radio","t":79731980625,"node":2,"seq":6566,"state":"on"}
-{"type":"radio","t":79732181062,"node":1,"seq":6567,"state":"on"}
-{"type":"radio","t":79732181062,"node":1,"seq":6568,"state":"rx"}
-{"type":"radio","t":79732299875,"node":1,"seq":6569,"state":"on"}
-{"type":"log","t":79732643562,"node":2,"seq":6570,"line":"[INFO: App       ] Received response 'hello 6' from fd00::201:1:1:1"}
-{"type":"log","t":81363252125,"node":1,"seq":6571,"line":"[INFO: Energest  ] --- Period summary #7 (10 seconds)"}
-{"type":"log","t":81363252125,"node":1,"seq":6572,"line":"[INFO: Energest  ] Total time  :     327711"}
-{"type":"log","t":81363252125,"node":1,"seq":6573,"line":"[INFO: Energest  ] CPU         :       1490/    327711 (4 permil)"}
-{"type":"log","t":81356548875,"node":1,"seq":6574,"line":"[INFO: Energest  ] LPM         :     326221/    327711 (995 permil)"}
-{"type":"log","t":81356849125,"node":1,"seq":6575,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
-{"type":"log","t":81357153125,"node":1,"seq":6576,"line":"[INFO: Energest  ] Radio Tx    :         57/    327711 (0 permil)"}
-{"type":"log","t":81357474125,"node":1,"seq":6577,"line":"[INFO: Energest  ] Radio Rx    :     327655/    327711 (999 permil)"}
-{"type":"log","t":81357801125,"node":1,"seq":6578,"line":"[INFO: Energest  ] Radio total :     327712/    327711 (1000 permil)"}
-{"type":"log","t":81600255250,"node":2,"seq":6579,"line":"[INFO: Energest  ] --- Period summary #7 (10 seconds)"}
-{"type":"log","t":81600255250,"node":2,"seq":6580,"line":"[INFO: Energest  ] Total time  :     327711"}
-{"type":"log","t":81600255250,"node":2,"seq":6581,"line":"[INFO: Energest  ] CPU         :       1742/    327711 (5 permil)"}
-{"type":"log","t":81593567125,"node":2,"seq":6582,"line":"[INFO: Energest  ] LPM         :     325969/    327711 (994 permil)"}
-{"type":"log","t":81593868125,"node":2,"seq":6583,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
-{"type":"log","t":81594172125,"node":2,"seq":6584,"line":"[INFO: Energest  ] Radio Tx    :         56/    327711 (0 permil)"}
-{"type":"log","t":81594494562,"node":2,"seq":6585,"line":"[INFO: Energest  ] Radio Rx    :     327655/    327711 (999 permil)"}
-{"type":"log","t":81594821125,"node":2,"seq":6586,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
-{"type":"log","t":89538517250,"node":2,"seq":6587,"line":"[INFO: App       ] Sending request 7 to fd00::201:1:1:1"}
-{"type":"radio","t":89531672625,"node":2,"seq":6588,"state":"tx"}
-{"type":"tx","t":89533399125,"node":2,"seq":6589,"start":89531671125,"ch":26,"len":48,"frame":"61dc10cdab010001000100010002000200020002007ef700e106630400000128f0223d162e4e6568656c6c6f20374921"}
-{"type":"radio","t":89531799125,"node":1,"seq":6590,"state":"rx"}
-{"type":"tx","t":89533719125,"node":1,"seq":6591,"start":89533367125,"ch":26,"len":5,"frame":"02001039a5"}
-{"type":"radio","t":89533367875,"node":1,"seq":6592,"state":"on"}
-{"type":"radio","t":89533400687,"node":2,"seq":6593,"state":"on"}
-{"type":"radio","t":89533495875,"node":2,"seq":6594,"state":"rx"}
-{"type":"radio","t":89533688625,"node":2,"seq":6595,"state":"on"}
-{"type":"log","t":89534047125,"node":1,"seq":6596,"line":"[INFO: App       ] Received request 'hello 7' from fd00::202:2:2:2"}
-{"type":"log","t":89534177812,"node":1,"seq":6597,"line":"[INFO: App       ] Sending response."}
-{"type":"radio","t":89543895000,"node":1,"seq":6598,"state":"tx"}
-{"type":"tx","t":89545453125,"node":1,"seq":6599,"start":89543725125,"ch":26,"len":48,"frame":"61dc8ccdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d4e6568656c6c6f2037222e"}
-{"type":"radio","t":89543853875,"node":2,"seq":6600,"state":"rx"}
-{"type":"tx","t":89545773125,"node":2,"seq":6601,"start":89545421125,"ch":26,"len":5,"frame":"02008cdcfb"}
-{"type":"radio","t":89545422625,"node":2,"seq":6602,"state":"on"}
-{"type":"radio","t":89545623062,"node":1,"seq":6603,"state":"on"}
-{"type":"radio","t":89545623062,"node":1,"seq":6604,"state":"rx"}
-{"type":"radio","t":89545741875,"node":1,"seq":6605,"state":"on"}
-{"type":"log","t":89546085562,"node":2,"seq":6606,"line":"[INFO: App       ] Received response 'hello 7' from fd00::201:1:1:1"}
-{"type":"log","t":91364212125,"node":1,"seq":6607,"line":"[INFO: Energest  ] --- Period summary #8 (10 seconds)"}
-{"type":"log","t":91364212125,"node":1,"seq":6608,"line":"[INFO: Energest  ] Total time  :     327712"}
-{"type":"log","t":91364212125,"node":1,"seq":6609,"line":"[INFO: Energest  ] CPU         :       1449/    327712 (4 permil)"}
-{"type":"log","t":91357508875,"node":1,"seq":6610,"line":"[INFO: Energest  ] LPM         :     326263/    327712 (995 permil)"}
-{"type":"log","t":91357809125,"node":1,"seq":6611,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
-{"type":"log","t":91358113125,"node":1,"seq":6612,"line":"[INFO: Energest  ] Radio Tx    :         57/    327712 (0 permil)"}
-{"type":"log","t":91358434125,"node":1,"seq":6613,"line":"[INFO: Energest  ] Radio Rx    :     327654/    327712 (999 permil)"}
-{"type":"log","t":91358757125,"node":1,"seq":6614,"line":"[INFO: Energest  ] Radio total :     327711/    327712 (999 permil)"}
-{"type":"log","t":91601215250,"node":2,"seq":6615,"line":"[INFO: Energest  ] --- Period summary #8 (10 seconds)"}
-{"type":"log","t":91601215250,"node":2,"seq":6616,"line":"[INFO: Energest  ] Total time  :     327712"}
-{"type":"log","t":91601215250,"node":2,"seq":6617,"line":"[INFO: Energest  ] CPU         :       1746/    327712 (5 permil)"}
-{"type":"log","t":91594525125,"node":2,"seq":6618,"line":"[INFO: Energest  ] LPM         :     325966/    327712 (994 permil)"}
-{"type":"log","t":91594826125,"node":2,"seq":6619,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
-{"type":"log","t":91595130125,"node":2,"seq":6620,"line":"[INFO: Energest  ] Radio Tx    :         57/    327712 (0 permil)"}
-{"type":"log","t":91595452562,"node":2,"seq":6621,"line":"[INFO: Energest  ] Radio Rx    :     327655/    327712 (999 permil)"}
-{"type":"log","t":91595779125,"node":2,"seq":6622,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
-{"type":"log","t":99234759500,"node":2,"seq":6623,"line":"[INFO: App       ] Sending request 8 to fd00::201:1:1:1"}
-{"type":"radio","t":99234944187,"node":2,"seq":6624,"state":"tx"}
-{"type":"tx","t":99236488125,"node":2,"seq":6625,"start":99234760125,"ch":26,"len":48,"frame":"61dc11cdab010001000100010002000200020002007ef700e106630400000124f0223d162e4d6568656c6c6f203835f6"}
-{"type":"radio","t":99234888125,"node":1,"seq":6626,"state":"rx"}
-{"type":"tx","t":99236808125,"node":1,"seq":6627,"start":99236456125,"ch":26,"len":5,"frame":"020011b0b4"}
-{"type":"radio","t":99236456875,"node":1,"seq":6628,"state":"on"}
-{"type":"radio","t":99236672250,"node":2,"seq":6629,"state":"on"}
-{"type":"radio","t":99236672250,"node":2,"seq":6630,"state":"rx"}
-{"type":"radio","t":99236777625,"node":2,"seq":6631,"state":"on"}
-{"type":"log","t":99237136125,"node":1,"seq":6632,"line":"[INFO: App       ] Received request 'hello 8' from fd00::202:2:2:2"}
-{"type":"log","t":99237266812,"node":1,"seq":6633,"line":"[INFO: App       ] Sending response."}
-{"type":"radio","t":99240138250,"node":1,"seq":6634,"state":"tx"}
-{"type":"tx","t":99241696125,"node":1,"seq":6635,"start":99239968125,"ch":26,"len":48,"frame":"61dc8dcdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d4d6568656c6c6f20389580"}
-{"type":"radio","t":99240096875,"node":2,"seq":6636,"state":"rx"}
-{"type":"tx","t":99242016125,"node":2,"seq":6637,"start":99241664125,"ch":26,"len":5,"frame":"02008d55ea"}
-{"type":"radio","t":99241665625,"node":2,"seq":6638,"state":"on"}
-{"type":"radio","t":99241866312,"node":1,"seq":6639,"state":"on"}
-{"type":"radio","t":99241866312,"node":1,"seq":6640,"state":"rx"}
-{"type":"radio","t":99241984875,"node":1,"seq":6641,"state":"on"}
-{"type":"log","t":99242328562,"node":2,"seq":6642,"line":"[INFO: App       ] Received response 'hello 8' from fd00::201:1:1:1"}
-{"type":"log","t":101365172125,"node":1,"seq":6643,"line":"[INFO: Energest  ] --- Period summary #9 (10 seconds)"}
-{"type":"log","t":101365172125,"node":1,"seq":6644,"line":"[INFO: Energest  ] Total time  :     327711"}
-{"type":"log","t":101365172125,"node":1,"seq":6645,"line":"[INFO: Energest  ] CPU         :       1445/    327711 (4 permil)"}
-{"type":"log","t":101358468875,"node":1,"seq":6646,"line":"[INFO: Energest  ] LPM         :     326266/    327711 (995 permil)"}
-{"type":"log","t":101358769125,"node":1,"seq":6647,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
-{"type":"log","t":101359073125,"node":1,"seq":6648,"line":"[INFO: Energest  ] Radio Tx    :         57/    327711 (0 permil)"}
-{"type":"log","t":101359394125,"node":1,"seq":6649,"line":"[INFO: Energest  ] Radio Rx    :     327655/    327711 (999 permil)"}
-{"type":"log","t":101359721125,"node":1,"seq":6650,"line":"[INFO: Energest  ] Radio total :     327712/    327711 (1000 permil)"}
-{"type":"log","t":101594361000,"node":2,"seq":6651,"line":"[INFO: Energest  ] --- Period summary #9 (9 seconds)"}
-{"type":"log","t":101594361000,"node":2,"seq":6652,"line":"[INFO: Energest  ] Total time  :     327455"}
-{"type":"log","t":101594361000,"node":2,"seq":6653,"line":"[INFO: Energest  ] CPU         :       1740/    327455 (5 permil)"}
-{"type":"log","t":101587668125,"node":2,"seq":6654,"line":"[INFO: Energest  ] LPM         :     325715/    327455 (994 permil)"}
-{"type":"log","t":101587969562,"node":2,"seq":6655,"line":"[INFO: Energest  ] Deep LPM    :          0/    327455 (0 permil)"}
-{"type":"log","t":101588273562,"node":2,"seq":6656,"line":"[INFO: Energest  ] Radio Tx    :         57/    327455 (0 permil)"}
-{"type":"log","t":101588594125,"node":2,"seq":6657,"line":"[INFO: Energest  ] Radio Rx    :     327398/    327455 (999 permil)"}
-{"type":"log","t":101588922562,"node":2,"seq":6658,"line":"[INFO: Energest  ] Radio total :     327455/    327455 (1000 permil)"}
-{"type":"log","t":108407515000,"node":2,"seq":6659,"line":"[INFO: App       ] Sending request 9 to fd00::201:1:1:1"}
-{"type":"radio","t":108438952687,"node":2,"seq":6660,"state":"tx"}
-{"type":"tx","t":108440497125,"node":2,"seq":6661,"start":108438769125,"ch":26,"len":48,"frame":"61dc12cdab010001000100010002000200020002007ef700e106630400000120f0223d162e4c6568656c6c6f2039200a"}
-{"type":"radio","t":108438897125,"node":1,"seq":6662,"state":"rx"}
-{"type":"tx","t":108440817125,"node":1,"seq":6663,"start":108440465125,"ch":26,"len":5,"frame":"0200122b86"}
-{"type":"radio","t":108440465875,"node":1,"seq":6664,"state":"on"}
-{"type":"radio","t":108440680750,"node":2,"seq":6665,"state":"on"}
-{"type":"radio","t":108440680750,"node":2,"seq":6666,"state":"rx"}
-{"type":"radio","t":108440786687,"node":2,"seq":6667,"state":"on"}
-{"type":"log","t":108441145125,"node":1,"seq":6668,"line":"[INFO: App       ] Received request 'hello 9' from fd00::202:2:2:2"}
-{"type":"log","t":108441275812,"node":1,"seq":6669,"line":"[INFO: App       ] Sending response."}
-{"type":"radio","t":108459773250,"node":1,"seq":6670,"state":"tx"}
-{"type":"tx","t":108461331125,"node":1,"seq":6671,"start":108459603125,"ch":26,"len":48,"frame":"61dc8ecdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d4c6568656c6c6f20393954"}
-{"type":"radio","t":108459731875,"node":2,"seq":6672,"state":"rx"}
-{"type":"tx","t":108461651125,"node":2,"seq":6673,"start":108461299125,"ch":26,"len":5,"frame":"02008eced8"}
-{"type":"radio","t":108461300625,"node":2,"seq":6674,"state":"on"}
-{"type":"radio","t":108461501312,"node":1,"seq":6675,"state":"on"}
-{"type":"radio","t":108461501312,"node":1,"seq":6676,"state":"rx"}
-{"type":"radio","t":108461619875,"node":1,"seq":6677,"state":"on"}
-{"type":"log","t":108461963562,"node":2,"seq":6678,"line":"[INFO: App       ] Received response 'hello 9' from fd00::201:1:1:1"}
-{"type":"log","t":111366132125,"node":1,"seq":6679,"line":"[INFO: Energest  ] --- Period summary #10 (10 seconds)"}
-{"type":"log","t":111366132125,"node":1,"seq":6680,"line":"[INFO: Energest  ] Total time  :     327712"}
-{"type":"log","t":111366132125,"node":1,"seq":6681,"line":"[INFO: Energest  ] CPU         :       1448/    327712 (4 permil)"}
-{"type":"log","t":111359433125,"node":1,"seq":6682,"line":"[INFO: Energest  ] LPM         :     326264/    327712 (995 permil)"}
-{"type":"log","t":111359733812,"node":1,"seq":6683,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
-{"type":"log","t":111360037125,"node":1,"seq":6684,"line":"[INFO: Energest  ] Radio Tx    :         57/    327712 (0 permil)"}
-{"type":"log","t":111360358125,"node":1,"seq":6685,"line":"[INFO: Energest  ] Radio Rx    :     327654/    327712 (999 permil)"}
-{"type":"log","t":111360681125,"node":1,"seq":6686,"line":"[INFO: Energest  ] Radio total :     327711/    327712 (999 permil)"}
-{"type":"log","t":111595321000,"node":2,"seq":6687,"line":"[INFO: Energest  ] --- Period summary #10 (10 seconds)"}
-{"type":"log","t":111595321000,"node":2,"seq":6688,"line":"[INFO: Energest  ] Total time  :     327711"}
-{"type":"log","t":111595321000,"node":2,"seq":6689,"line":"[INFO: Energest  ] CPU         :       1741/    327711 (5 permil)"}
-{"type":"log","t":111588636125,"node":2,"seq":6690,"line":"[INFO: Energest  ] LPM         :     325970/    327711 (994 permil)"}
-{"type":"log","t":111588937125,"node":2,"seq":6691,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
-{"type":"log","t":111589241125,"node":2,"seq":6692,"line":"[INFO: Energest  ] Radio Tx    :         57/    327711 (0 permil)"}
-{"type":"log","t":111589563562,"node":2,"seq":6693,"line":"[INFO: Energest  ] Radio Rx    :     327655/    327711 (999 permil)"}
-{"type":"log","t":111589890125,"node":2,"seq":6694,"line":"[INFO: Energest  ] Radio total :     327712/    327711 (1000 permil)"}
-{"type":"log","t":117947494250,"node":2,"seq":6695,"line":"[INFO: App       ] Tx/Rx/MissedTx: 10/10/0"}
-{"type":"log","t":117947494250,"node":2,"seq":6696,"line":"[INFO: App       ] Sending request 10 to fd00::201:1:1:1"}
-{"type":"radio","t":117971118375,"node":2,"seq":6697,"state":"tx"}
-{"type":"tx","t":117972694125,"node":2,"seq":6698,"start":117970934125,"ch":26,"len":49,"frame":"61dc13cdab010001000100010002000200020002007ef700e10663040000011cf0223d162e543368656c6c6f203130cc7c"}
-{"type":"radio","t":117971062125,"node":1,"seq":6699,"state":"rx"}
-{"type":"tx","t":117973014125,"node":1,"seq":6700,"start":117972662125,"ch":26,"len":5,"frame":"020013a297"}
-{"type":"radio","t":117972662875,"node":1,"seq":6701,"state":"on"}
-{"type":"radio","t":117972878437,"node":2,"seq":6702,"state":"on"}
-{"type":"radio","t":117972878437,"node":2,"seq":6703,"state":"rx"}
-{"type":"radio","t":117972983625,"node":2,"seq":6704,"state":"on"}
-{"type":"log","t":117973342125,"node":1,"seq":6705,"line":"[INFO: App       ] Received request 'hello 10' from fd00::202:2:2:2"}
-{"type":"log","t":117973473125,"node":1,"seq":6706,"line":"[INFO: App       ] Sending response."}
-{"type":"radio","t":118007565437,"node":1,"seq":6707,"state":"tx"}
-{"type":"tx","t":118009154125,"node":1,"seq":6708,"start":118007394125,"ch":26,"len":49,"frame":"61dc8fcdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d543368656c6c6f203130fd63"}
-{"type":"radio","t":118007522875,"node":2,"seq":6709,"state":"rx"}
-{"type":"tx","t":118009474125,"node":2,"seq":6710,"start":118009122125,"ch":26,"len":5,"frame":"02008f47c9"}
-{"type":"radio","t":118009123625,"node":2,"seq":6711,"state":"on"}
-{"type":"radio","t":118009325500,"node":1,"seq":6712,"state":"on"}
-{"type":"radio","t":118009325500,"node":1,"seq":6713,"state":"rx"}
-{"type":"radio","t":118009442875,"node":1,"seq":6714,"state":"on"}
-{"type":"log","t":118009786125,"node":2,"seq":6715,"line":"[INFO: App       ] Received response 'hello 10' from fd00::201:1:1:1"}
-{"type":"radio","t":118648290125,"node":1,"seq":6716,"state":"tx"}
-{"type":"tx","t":118651377125,"node":1,"seq":6717,"start":118648081125,"ch":26,"len":97,"frame":"41d890cdabffff01000100010001007a3b3a1a9b01012100f0008008f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000ad7f"}
-{"type":"radio","t":118648209875,"node":2,"seq":6718,"state":"rx"}
-{"type":"radio","t":118651346625,"node":2,"seq":6719,"state":"on"}
-{"type":"radio","t":118651586187,"node":1,"seq":6720,"state":"on"}
-{"type":"log","t":121367092125,"node":1,"seq":6721,"line":"[INFO: Energest  ] --- Period summary #11 (10 seconds)"}
-{"type":"log","t":121367092125,"node":1,"seq":6722,"line":"[INFO: Energest  ] Total time  :     327712"}
-{"type":"log","t":121367092125,"node":1,"seq":6723,"line":"[INFO: Energest  ] CPU         :       1580/    327712 (4 permil)"}
-{"type":"log","t":121360404812,"node":1,"seq":6724,"line":"[INFO: Energest  ] LPM         :     326132/    327712 (995 permil)"}
-{"type":"log","t":121360705125,"node":1,"seq":6725,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
-{"type":"log","t":121361011125,"node":1,"seq":6726,"line":"[INFO: Energest  ] Radio Tx    :        166/    327712 (0 permil)"}
-{"type":"log","t":121361332125,"node":1,"seq":6727,"line":"[INFO: Energest  ] Radio Rx    :     327546/    327712 (999 permil)"}
-{"type":"log","t":121361659125,"node":1,"seq":6728,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
-{"type":"log","t":121596281000,"node":2,"seq":6729,"line":"[INFO: Energest  ] --- Period summary #11 (10 seconds)"}
-{"type":"log","t":121596281000,"node":2,"seq":6730,"line":"[INFO: Energest  ] Total time  :     327712"}
-{"type":"log","t":121596281000,"node":2,"seq":6731,"line":"[INFO: Energest  ] CPU         :       1789/    327712 (5 permil)"}
-{"type":"log","t":121589600687,"node":2,"seq":6732,"line":"[INFO: Energest  ] LPM         :     325923/    327712 (994 permil)"}
-{"type":"log","t":121589900125,"node":2,"seq":6733,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
-{"type":"log","t":121590204125,"node":2,"seq":6734,"line":"[INFO: Energest  ] Radio Tx    :         58/    327712 (0 permil)"}
-{"type":"log","t":121590525125,"node":2,"seq":6735,"line":"[INFO: Energest  ] Radio Rx    :     327653/    327712 (999 permil)"}
-{"type":"log","t":121590848125,"node":2,"seq":6736,"line":"[INFO: Energest  ] Radio total :     327711/    327712 (999 permil)"}
+{"type":"radio","t":1367014875,"node":2,"seq":6215,"state":"on"}
+{"type":"log","t":1367233187,"node":2,"seq":6216,"line":"[INFO: Main      ] Starting Contiki-NG-develop/v5.2-39-g52f1b1e7d-dirty"}
+{"type":"log","t":1367388937,"node":2,"seq":6217,"line":"[INFO: Main      ] - Routing: RPL Lite"}
+{"type":"log","t":1367541187,"node":2,"seq":6218,"line":"[INFO: Main      ] - Net: sicslowpan"}
+{"type":"log","t":1367677687,"node":2,"seq":6219,"line":"[INFO: Main      ] - MAC: CSMA"}
+{"type":"log","t":1367857000,"node":2,"seq":6220,"line":"[INFO: Main      ] - 802.15.4 PANID: 0xabcd"}
+{"type":"log","t":1368052312,"node":2,"seq":6221,"line":"[INFO: Main      ] - 802.15.4 Default channel: 26"}
+{"type":"log","t":1368192312,"node":2,"seq":6222,"line":"[INFO: Main      ] Node ID: 2"}
+{"type":"log","t":1368550187,"node":2,"seq":6223,"line":"[INFO: Main      ] Link-layer address: 0002.0002.0002.0002"}
+{"type":"log","t":1369248687,"node":2,"seq":6224,"line":"[INFO: Main      ] Tentative link-local IPv6 address: fe80::202:2:2:2"}
+{"type":"log","t":1369396750,"node":2,"seq":6225,"line":"[INFO: CC2538DK  ] TI SmartRF06 + cc2538EM"}
+{"type":"radio","t":1369408875,"node":2,"seq":6226,"state":"off"}
+{"type":"radio","t":1369413562,"node":2,"seq":6227,"state":"on"}
+{"type":"log","t":1717769437,"node":2,"seq":6228,"line":"[INFO: App       ] Not reachable yet"}
+{"type":"radio","t":3434108312,"node":1,"seq":6229,"state":"tx"}
+{"type":"tx","t":3437597125,"node":1,"seq":6230,"start":3434301125,"ch":26,"len":97,"frame":"41d880cdabffff01000100010001007a3b3a1a9b01012100f0008008f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000008c0a"}
+{"type":"radio","t":3434461000,"node":2,"seq":6231,"state":"rx"}
+{"type":"radio","t":3437565125,"node":2,"seq":6232,"state":"on"}
+{"type":"radio","t":3437788375,"node":1,"seq":6233,"state":"on"}
+{"type":"radio","t":3460156750,"node":2,"seq":6234,"state":"tx"}
+{"type":"tx","t":3463805125,"node":2,"seq":6235,"start":3460349125,"ch":26,"len":102,"frame":"61dc00cdab010001000100010002000200020002007a333a9b01003500f0ffff08f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000c356"}
+{"type":"radio","t":3460509000,"node":1,"seq":6236,"state":"rx"}
+{"type":"radio","t":3463773125,"node":1,"seq":6237,"state":"tx"}
+{"type":"radio","t":3463996750,"node":2,"seq":6238,"state":"on"}
+{"type":"tx","t":3464349125,"node":1,"seq":6239,"start":3463997125,"ch":26,"len":5,"frame":"020000b8b5"}
+{"type":"radio","t":3464157000,"node":2,"seq":6240,"state":"rx"}
+{"type":"radio","t":3464317125,"node":2,"seq":6241,"state":"on"}
+{"type":"radio","t":3464540750,"node":1,"seq":6242,"state":"on"}
+{"type":"radio","t":3499223000,"node":2,"seq":6243,"state":"tx"}
+{"type":"tx","t":3502871125,"node":2,"seq":6244,"start":3499415125,"ch":26,"len":102,"frame":"61dc01cdab010001000100010002000200020002007a333a9b01003500f0ffff08f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000b820"}
+{"type":"radio","t":3499575000,"node":1,"seq":6245,"state":"rx"}
+{"type":"radio","t":3502839125,"node":1,"seq":6246,"state":"tx"}
+{"type":"radio","t":3503063000,"node":2,"seq":6247,"state":"on"}
+{"type":"tx","t":3503415125,"node":1,"seq":6248,"start":3503063125,"ch":26,"len":5,"frame":"02000131a4"}
+{"type":"radio","t":3503223000,"node":2,"seq":6249,"state":"rx"}
+{"type":"radio","t":3503383125,"node":2,"seq":6250,"state":"on"}
+{"type":"radio","t":3503606750,"node":1,"seq":6251,"state":"on"}
+{"type":"radio","t":6038529250,"node":2,"seq":6252,"state":"tx"}
+{"type":"tx","t":6042178125,"node":2,"seq":6253,"start":6038722125,"ch":26,"len":102,"frame":"61dc02cdab010001000100010002000200020002007a333a9b01003500f0ffff08f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd00000000000000000000000000000035ba"}
+{"type":"radio","t":6038882000,"node":1,"seq":6254,"state":"rx"}
+{"type":"radio","t":6042146125,"node":1,"seq":6255,"state":"tx"}
+{"type":"radio","t":6042369250,"node":2,"seq":6256,"state":"on"}
+{"type":"tx","t":6042722125,"node":1,"seq":6257,"start":6042370125,"ch":26,"len":5,"frame":"020002aa96"}
+{"type":"radio","t":6042530000,"node":2,"seq":6258,"state":"rx"}
+{"type":"radio","t":6042690125,"node":2,"seq":6259,"state":"on"}
+{"type":"radio","t":6042913750,"node":1,"seq":6260,"state":"on"}
+{"type":"radio","t":8890365500,"node":2,"seq":6261,"state":"tx"}
+{"type":"tx","t":8894014125,"node":2,"seq":6262,"start":8890558125,"ch":26,"len":102,"frame":"61dc03cdab010001000100010002000200020002007a333a9b01003500f0ffff08f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000004ecc"}
+{"type":"radio","t":8890718000,"node":1,"seq":6263,"state":"rx"}
+{"type":"radio","t":8893982125,"node":1,"seq":6264,"state":"tx"}
+{"type":"radio","t":8894205500,"node":2,"seq":6265,"state":"on"}
+{"type":"tx","t":8894558125,"node":1,"seq":6266,"start":8894206125,"ch":26,"len":5,"frame":"0200032387"}
+{"type":"radio","t":8894366000,"node":2,"seq":6267,"state":"rx"}
+{"type":"radio","t":8894526125,"node":2,"seq":6268,"state":"on"}
+{"type":"radio","t":8894749750,"node":1,"seq":6269,"state":"on"}
+{"type":"radio","t":9551883062,"node":1,"seq":6270,"state":"tx"}
+{"type":"tx","t":9555372125,"node":1,"seq":6271,"start":9552076125,"ch":26,"len":97,"frame":"41d881cdabffff01000100010001007a3b3a1a9b01012100f0008008f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000005f1d"}
+{"type":"radio","t":9552236000,"node":2,"seq":6272,"state":"rx"}
+{"type":"radio","t":9555340125,"node":2,"seq":6273,"state":"on"}
+{"type":"radio","t":9555563125,"node":1,"seq":6274,"state":"on"}
+{"type":"log","t":10781146562,"node":2,"seq":6275,"line":"[INFO: App       ] Not reachable yet"}
+{"type":"radio","t":11249955875,"node":2,"seq":6276,"state":"tx"}
+{"type":"tx","t":11253060125,"node":2,"seq":6277,"start":11250148125,"ch":26,"len":85,"frame":"61dc04cdab010001000100010002000200020002007ef700e03a066304000001619b025b40008000f105120080fd00000000000000020200020002000206140000001efd000000000000000201000100010001faef"}
+{"type":"radio","t":11250308000,"node":1,"seq":6278,"state":"rx"}
+{"type":"radio","t":11253028125,"node":1,"seq":6279,"state":"tx"}
+{"type":"radio","t":11253251937,"node":2,"seq":6280,"state":"on"}
+{"type":"tx","t":11253604125,"node":1,"seq":6281,"start":11253252125,"ch":26,"len":5,"frame":"0200049cf3"}
+{"type":"radio","t":11253412000,"node":2,"seq":6282,"state":"rx"}
+{"type":"radio","t":11253572125,"node":2,"seq":6283,"state":"on"}
+{"type":"radio","t":11253795750,"node":1,"seq":6284,"state":"on"}
+{"type":"radio","t":11294195312,"node":1,"seq":6285,"state":"tx"}
+{"type":"tx","t":11295956125,"node":1,"seq":6286,"start":11294388125,"ch":26,"len":43,"frame":"61dc82cdab020002000200020001000100010001007ef700e23a060300ff0000009b0375ab0000f1009cd0"}
+{"type":"radio","t":11294548000,"node":2,"seq":6287,"state":"rx"}
+{"type":"radio","t":11295924125,"node":2,"seq":6288,"state":"tx"}
+{"type":"radio","t":11296147375,"node":1,"seq":6289,"state":"on"}
+{"type":"tx","t":11296500125,"node":2,"seq":6290,"start":11296148125,"ch":26,"len":5,"frame":"020082a212"}
+{"type":"radio","t":11296308000,"node":1,"seq":6291,"state":"rx"}
+{"type":"radio","t":11296468125,"node":1,"seq":6292,"state":"on"}
+{"type":"radio","t":11296691750,"node":2,"seq":6293,"state":"on"}
+{"type":"log","t":11356825937,"node":1,"seq":6294,"line":"[INFO: Energest  ] --- Period summary #0 (9 seconds)"}
+{"type":"log","t":11357015500,"node":1,"seq":6295,"line":"[INFO: Energest  ] Total time  :     327595"}
+{"type":"log","t":11357322250,"node":1,"seq":6296,"line":"[INFO: Energest  ] CPU         :       1801/    327595 (5 permil)"}
+{"type":"log","t":11357641437,"node":1,"seq":6297,"line":"[INFO: Energest  ] LPM         :     325794/    327595 (994 permil)"}
+{"type":"log","t":11357942000,"node":1,"seq":6298,"line":"[INFO: Energest  ] Deep LPM    :          0/    327595 (0 permil)"}
+{"type":"log","t":11358247687,"node":1,"seq":6299,"line":"[INFO: Energest  ] Radio Tx    :        305/    327595 (0 permil)"}
+{"type":"log","t":11358568875,"node":1,"seq":6300,"line":"[INFO: Energest  ] Radio Rx    :     327291/    327595 (999 permil)"}
+{"type":"log","t":11358896062,"node":1,"seq":6301,"line":"[INFO: Energest  ] Radio total :     327596/    327595 (1000 permil)"}
+{"type":"log","t":11593846125,"node":2,"seq":6302,"line":"[INFO: Energest  ] --- Period summary #0 (9 seconds)"}
+{"type":"log","t":11594035812,"node":2,"seq":6303,"line":"[INFO: Energest  ] Total time  :     327596"}
+{"type":"log","t":11594342937,"node":2,"seq":6304,"line":"[INFO: Energest  ] CPU         :       2478/    327596 (7 permil)"}
+{"type":"log","t":11594662500,"node":2,"seq":6305,"line":"[INFO: Energest  ] LPM         :     325118/    327596 (992 permil)"}
+{"type":"log","t":11594963187,"node":2,"seq":6306,"line":"[INFO: Energest  ] Deep LPM    :          0/    327596 (0 permil)"}
+{"type":"log","t":11595270187,"node":2,"seq":6307,"line":"[INFO: Energest  ] Radio Tx    :        612/    327596 (1 permil)"}
+{"type":"log","t":11595591812,"node":2,"seq":6308,"line":"[INFO: Energest  ] Radio Rx    :     326984/    327596 (998 permil)"}
+{"type":"log","t":11595919312,"node":2,"seq":6309,"line":"[INFO: Energest  ] Radio total :     327596/    327596 (1000 permil)"}
+{"type":"radio","t":15336304500,"node":2,"seq":6310,"state":"tx"}
+{"type":"tx","t":15339793125,"node":2,"seq":6311,"start":15336497125,"ch":26,"len":97,"frame":"41d805cdabffff02000200020002007a3b3a1a9b01004600f0015708f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000004170"}
+{"type":"radio","t":15336657000,"node":1,"seq":6312,"state":"rx"}
+{"type":"radio","t":15339761125,"node":1,"seq":6313,"state":"on"}
+{"type":"radio","t":15339984500,"node":2,"seq":6314,"state":"on"}
+{"type":"log","t":19946166625,"node":2,"seq":6315,"line":"[INFO: App       ] Tx/Rx/MissedTx: 0/0/0"}
+{"type":"log","t":19946553187,"node":2,"seq":6316,"line":"[INFO: App       ] Sending request 0 to fd00::201:1:1:1"}
+{"type":"radio","t":19992960812,"node":2,"seq":6317,"state":"tx"}
+{"type":"tx","t":19994881125,"node":2,"seq":6318,"start":19993153125,"ch":26,"len":48,"frame":"61dc06cdab010001000100010002000200020002007ef700e106630400000157f0223d162e556568656c6c6f2030cc8b"}
+{"type":"radio","t":19993313000,"node":1,"seq":6319,"state":"rx"}
+{"type":"radio","t":19994849125,"node":1,"seq":6320,"state":"tx"}
+{"type":"radio","t":19995072875,"node":2,"seq":6321,"state":"on"}
+{"type":"tx","t":19995425125,"node":1,"seq":6322,"start":19995073125,"ch":26,"len":5,"frame":"0200068ed0"}
+{"type":"radio","t":19995233000,"node":2,"seq":6323,"state":"rx"}
+{"type":"radio","t":19995393125,"node":2,"seq":6324,"state":"on"}
+{"type":"log","t":19995524500,"node":1,"seq":6325,"line":"[INFO: App       ] Received request 'hello 0' from fd00::202:2:2:2"}
+{"type":"radio","t":19995616750,"node":1,"seq":6326,"state":"on"}
+{"type":"log","t":19995655312,"node":1,"seq":6327,"line":"[INFO: App       ] Sending response."}
+{"type":"radio","t":20029408625,"node":1,"seq":6328,"state":"tx"}
+{"type":"tx","t":20031329125,"node":1,"seq":6329,"start":20029601125,"ch":26,"len":48,"frame":"61dc83cdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d556568656c6c6f20305eb7"}
+{"type":"radio","t":20029761000,"node":2,"seq":6330,"state":"rx"}
+{"type":"radio","t":20031297125,"node":2,"seq":6331,"state":"tx"}
+{"type":"radio","t":20031520687,"node":1,"seq":6332,"state":"on"}
+{"type":"tx","t":20031873125,"node":2,"seq":6333,"start":20031521125,"ch":26,"len":5,"frame":"0200832b03"}
+{"type":"radio","t":20031681000,"node":1,"seq":6334,"state":"rx"}
+{"type":"radio","t":20031841125,"node":1,"seq":6335,"state":"on"}
+{"type":"log","t":20031962187,"node":2,"seq":6336,"line":"[INFO: App       ] Received response 'hello 0' from fd00::201:1:1:1"}
+{"type":"radio","t":20032064875,"node":2,"seq":6337,"state":"on"}
+{"type":"radio","t":20610244437,"node":2,"seq":6338,"state":"tx"}
+{"type":"tx","t":20613733125,"node":2,"seq":6339,"start":20610437125,"ch":26,"len":97,"frame":"41d807cdabffff02000200020002007a3b3a1a9b01004f00f0014e08f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000ec5a"}
+{"type":"radio","t":20610597000,"node":1,"seq":6340,"state":"rx"}
+{"type":"radio","t":20613701125,"node":1,"seq":6341,"state":"on"}
+{"type":"radio","t":20613924500,"node":2,"seq":6342,"state":"on"}
+{"type":"log","t":21357787750,"node":1,"seq":6343,"line":"[INFO: Energest  ] --- Period summary #1 (10 seconds)"}
+{"type":"log","t":21357977312,"node":1,"seq":6344,"line":"[INFO: Energest  ] Total time  :     327712"}
+{"type":"log","t":21358284062,"node":1,"seq":6345,"line":"[INFO: Energest  ] CPU         :       1536/    327712 (4 permil)"}
+{"type":"log","t":21358603187,"node":1,"seq":6346,"line":"[INFO: Energest  ] LPM         :     326176/    327712 (995 permil)"}
+{"type":"log","t":21358903812,"node":1,"seq":6347,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
+{"type":"log","t":21359207500,"node":1,"seq":6348,"line":"[INFO: Energest  ] Radio Tx    :         69/    327712 (0 permil)"}
+{"type":"log","t":21359528687,"node":1,"seq":6349,"line":"[INFO: Energest  ] Radio Rx    :     327642/    327712 (999 permil)"}
+{"type":"log","t":21359851625,"node":1,"seq":6350,"line":"[INFO: Energest  ] Radio total :     327711/    327712 (999 permil)"}
+{"type":"log","t":21586986187,"node":2,"seq":6351,"line":"[INFO: Energest  ] --- Period summary #1 (9 seconds)"}
+{"type":"log","t":21587175750,"node":2,"seq":6352,"line":"[INFO: Energest  ] Total time  :     327455"}
+{"type":"log","t":21587482500,"node":2,"seq":6353,"line":"[INFO: Energest  ] CPU         :       2104/    327455 (6 permil)"}
+{"type":"log","t":21587801687,"node":2,"seq":6354,"line":"[INFO: Energest  ] LPM         :     325351/    327455 (993 permil)"}
+{"type":"log","t":21588102187,"node":2,"seq":6355,"line":"[INFO: Energest  ] Deep LPM    :          0/    327455 (0 permil)"}
+{"type":"log","t":21588407937,"node":2,"seq":6356,"line":"[INFO: Energest  ] Radio Tx    :        311/    327455 (0 permil)"}
+{"type":"log","t":21588729125,"node":2,"seq":6357,"line":"[INFO: Energest  ] Radio Rx    :     327144/    327455 (999 permil)"}
+{"type":"log","t":21589056312,"node":2,"seq":6358,"line":"[INFO: Energest  ] Radio total :     327455/    327455 (1000 permil)"}
+{"type":"radio","t":24748650500,"node":1,"seq":6359,"state":"tx"}
+{"type":"tx","t":24752139125,"node":1,"seq":6360,"start":24748843125,"ch":26,"len":97,"frame":"41d884cdabffff01000100010001007a3b3a1a9b01012100f0008008f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000c055"}
+{"type":"radio","t":24749003000,"node":2,"seq":6361,"state":"rx"}
+{"type":"radio","t":24752107125,"node":2,"seq":6362,"state":"on"}
+{"type":"radio","t":24752330500,"node":1,"seq":6363,"state":"on"}
+{"type":"log","t":29478513750,"node":2,"seq":6364,"line":"[INFO: App       ] Sending request 1 to fd00::201:1:1:1"}
+{"type":"radio","t":29517312562,"node":2,"seq":6365,"state":"tx"}
+{"type":"tx","t":29519233125,"node":2,"seq":6366,"start":29517505125,"ch":26,"len":48,"frame":"61dc08cdab010001000100010002000200020002007ef700e10663040000014ef0223d162e546568656c6c6f2031d957"}
+{"type":"radio","t":29517665000,"node":1,"seq":6367,"state":"rx"}
+{"type":"radio","t":29519201125,"node":1,"seq":6368,"state":"tx"}
+{"type":"radio","t":29519424625,"node":2,"seq":6369,"state":"on"}
+{"type":"tx","t":29519777125,"node":1,"seq":6370,"start":29519425125,"ch":26,"len":5,"frame":"020008f039"}
+{"type":"radio","t":29519585000,"node":2,"seq":6371,"state":"rx"}
+{"type":"radio","t":29519745125,"node":2,"seq":6372,"state":"on"}
+{"type":"log","t":29519876500,"node":1,"seq":6373,"line":"[INFO: App       ] Received request 'hello 1' from fd00::202:2:2:2"}
+{"type":"radio","t":29519968750,"node":1,"seq":6374,"state":"on"}
+{"type":"log","t":29520007312,"node":1,"seq":6375,"line":"[INFO: App       ] Sending response."}
+{"type":"radio","t":29538133875,"node":1,"seq":6376,"state":"tx"}
+{"type":"tx","t":29540054125,"node":1,"seq":6377,"start":29538326125,"ch":26,"len":48,"frame":"61dc85cdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d546568656c6c6f20318bf2"}
+{"type":"radio","t":29538486000,"node":2,"seq":6378,"state":"rx"}
+{"type":"radio","t":29540022125,"node":2,"seq":6379,"state":"tx"}
+{"type":"radio","t":29540245937,"node":1,"seq":6380,"state":"on"}
+{"type":"tx","t":29540598125,"node":2,"seq":6381,"start":29540246125,"ch":26,"len":5,"frame":"0200851d66"}
+{"type":"radio","t":29540406000,"node":1,"seq":6382,"state":"rx"}
+{"type":"radio","t":29540566125,"node":1,"seq":6383,"state":"on"}
+{"type":"log","t":29540687187,"node":2,"seq":6384,"line":"[INFO: App       ] Received response 'hello 1' from fd00::201:1:1:1"}
+{"type":"radio","t":29540789875,"node":2,"seq":6385,"state":"on"}
+{"type":"log","t":31358747750,"node":1,"seq":6386,"line":"[INFO: Energest  ] --- Period summary #2 (10 seconds)"}
+{"type":"log","t":31358937312,"node":1,"seq":6387,"line":"[INFO: Energest  ] Total time  :     327711"}
+{"type":"log","t":31359244062,"node":1,"seq":6388,"line":"[INFO: Energest  ] CPU         :       1605/    327711 (4 permil)"}
+{"type":"log","t":31359563187,"node":1,"seq":6389,"line":"[INFO: Energest  ] LPM         :     326106/    327711 (995 permil)"}
+{"type":"log","t":31359863812,"node":1,"seq":6390,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
+{"type":"log","t":31360169500,"node":1,"seq":6391,"line":"[INFO: Energest  ] Radio Tx    :        190/    327711 (0 permil)"}
+{"type":"log","t":31360490687,"node":1,"seq":6392,"line":"[INFO: Energest  ] Radio Rx    :     327521/    327711 (999 permil)"}
+{"type":"log","t":31360817875,"node":1,"seq":6393,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
+{"type":"log","t":31587950437,"node":2,"seq":6394,"line":"[INFO: Energest  ] --- Period summary #2 (10 seconds)"}
+{"type":"log","t":31588140000,"node":2,"seq":6395,"line":"[INFO: Energest  ] Total time  :     327712"}
+{"type":"log","t":31588447125,"node":2,"seq":6396,"line":"[INFO: Energest  ] CPU         :       1787/    327712 (5 permil)"}
+{"type":"log","t":31588766687,"node":2,"seq":6397,"line":"[INFO: Energest  ] LPM         :     325925/    327712 (994 permil)"}
+{"type":"log","t":31589067312,"node":2,"seq":6398,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
+{"type":"log","t":31589371312,"node":2,"seq":6399,"line":"[INFO: Energest  ] Radio Tx    :         69/    327712 (0 permil)"}
+{"type":"log","t":31589692875,"node":2,"seq":6400,"line":"[INFO: Energest  ] Radio Rx    :     327643/    327712 (999 permil)"}
+{"type":"log","t":31590020437,"node":2,"seq":6401,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
+{"type":"radio","t":31908203937,"node":2,"seq":6402,"state":"tx"}
+{"type":"tx","t":31911692125,"node":2,"seq":6403,"start":31908396125,"ch":26,"len":97,"frame":"41d809cdabffff02000200020002007a3b3a1a9b01005700f0014608f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000005dcf"}
+{"type":"radio","t":31908556000,"node":1,"seq":6404,"state":"rx"}
+{"type":"radio","t":31911660125,"node":1,"seq":6405,"state":"on"}
+{"type":"radio","t":31911884000,"node":2,"seq":6406,"state":"on"}
+{"type":"log","t":38635642625,"node":2,"seq":6407,"line":"[INFO: App       ] Sending request 2 to fd00::201:1:1:1"}
+{"type":"radio","t":38674441562,"node":2,"seq":6408,"state":"tx"}
+{"type":"tx","t":38676362125,"node":2,"seq":6409,"start":38674634125,"ch":26,"len":48,"frame":"61dc0acdab010001000100010002000200020002007ef700e106630400000146f0223d162e536568656c6c6f20324dd5"}
+{"type":"radio","t":38674794000,"node":1,"seq":6410,"state":"rx"}
+{"type":"radio","t":38676330125,"node":1,"seq":6411,"state":"tx"}
+{"type":"radio","t":38676553625,"node":2,"seq":6412,"state":"on"}
+{"type":"tx","t":38676906125,"node":1,"seq":6413,"start":38676554125,"ch":26,"len":5,"frame":"02000ae21a"}
+{"type":"radio","t":38676714000,"node":2,"seq":6414,"state":"rx"}
+{"type":"radio","t":38676874125,"node":2,"seq":6415,"state":"on"}
+{"type":"log","t":38677005500,"node":1,"seq":6416,"line":"[INFO: App       ] Received request 'hello 2' from fd00::202:2:2:2"}
+{"type":"radio","t":38677097750,"node":1,"seq":6417,"state":"on"}
+{"type":"log","t":38677136312,"node":1,"seq":6418,"line":"[INFO: App       ] Sending response."}
+{"type":"radio","t":38718702625,"node":1,"seq":6419,"state":"tx"}
+{"type":"tx","t":38720623125,"node":1,"seq":6420,"start":38718895125,"ch":26,"len":48,"frame":"61dc86cdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d536568656c6c6f20322aa1"}
+{"type":"radio","t":38719055000,"node":2,"seq":6421,"state":"rx"}
+{"type":"radio","t":38720591125,"node":2,"seq":6422,"state":"tx"}
+{"type":"radio","t":38720814687,"node":1,"seq":6423,"state":"on"}
+{"type":"tx","t":38721167125,"node":2,"seq":6424,"start":38720815125,"ch":26,"len":5,"frame":"0200868654"}
+{"type":"radio","t":38720975000,"node":1,"seq":6425,"state":"rx"}
+{"type":"radio","t":38721135125,"node":1,"seq":6426,"state":"on"}
+{"type":"log","t":38721256187,"node":2,"seq":6427,"line":"[INFO: App       ] Received response 'hello 2' from fd00::201:1:1:1"}
+{"type":"radio","t":38721358875,"node":2,"seq":6428,"state":"on"}
+{"type":"log","t":41351888187,"node":1,"seq":6429,"line":"[INFO: Energest  ] --- Period summary #3 (9 seconds)"}
+{"type":"log","t":41352077750,"node":1,"seq":6430,"line":"[INFO: Energest  ] Total time  :     327456"}
+{"type":"log","t":41352384500,"node":1,"seq":6431,"line":"[INFO: Energest  ] CPU         :       1478/    327456 (4 permil)"}
+{"type":"log","t":41352703687,"node":1,"seq":6432,"line":"[INFO: Energest  ] LPM         :     325978/    327456 (995 permil)"}
+{"type":"log","t":41353004187,"node":1,"seq":6433,"line":"[INFO: Energest  ] Deep LPM    :          0/    327456 (0 permil)"}
+{"type":"log","t":41353307937,"node":1,"seq":6434,"line":"[INFO: Energest  ] Radio Tx    :         69/    327456 (0 permil)"}
+{"type":"log","t":41353629125,"node":1,"seq":6435,"line":"[INFO: Energest  ] Radio Rx    :     327387/    327456 (999 permil)"}
+{"type":"log","t":41353956312,"node":1,"seq":6436,"line":"[INFO: Energest  ] Radio total :     327456/    327456 (1000 permil)"}
+{"type":"log","t":41588910437,"node":2,"seq":6437,"line":"[INFO: Energest  ] --- Period summary #3 (10 seconds)"}
+{"type":"log","t":41589100000,"node":2,"seq":6438,"line":"[INFO: Energest  ] Total time  :     327711"}
+{"type":"log","t":41589407125,"node":2,"seq":6439,"line":"[INFO: Energest  ] CPU         :       1904/    327711 (5 permil)"}
+{"type":"log","t":41589726687,"node":2,"seq":6440,"line":"[INFO: Energest  ] LPM         :     325807/    327711 (994 permil)"}
+{"type":"log","t":41590027312,"node":2,"seq":6441,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
+{"type":"log","t":41590333312,"node":2,"seq":6442,"line":"[INFO: Energest  ] Radio Tx    :        190/    327711 (0 permil)"}
+{"type":"log","t":41590654875,"node":2,"seq":6443,"line":"[INFO: Energest  ] Radio Rx    :     327521/    327711 (999 permil)"}
+{"type":"log","t":41590982437,"node":2,"seq":6444,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
+{"type":"radio","t":46782015500,"node":1,"seq":6445,"state":"tx"}
+{"type":"tx","t":46785504125,"node":1,"seq":6446,"start":46782208125,"ch":26,"len":97,"frame":"41d887cdabffff01000100010001007a3b3a1a9b01012100f0008008f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000b56d"}
+{"type":"radio","t":46782368000,"node":2,"seq":6447,"state":"rx"}
+{"type":"radio","t":46785472125,"node":2,"seq":6448,"state":"on"}
+{"type":"radio","t":46785695500,"node":1,"seq":6449,"state":"on"}
+{"type":"log","t":48402205250,"node":2,"seq":6450,"line":"[INFO: App       ] Sending request 3 to fd00::201:1:1:1"}
+{"type":"radio","t":48425377562,"node":2,"seq":6451,"state":"tx"}
+{"type":"tx","t":48427298125,"node":2,"seq":6452,"start":48425570125,"ch":26,"len":48,"frame":"61dc0bcdab010001000100010002000200020002007ef700e10663040000013ff0223d162e526568656c6c6f2033a964"}
+{"type":"radio","t":48425730000,"node":1,"seq":6453,"state":"rx"}
+{"type":"radio","t":48427266125,"node":1,"seq":6454,"state":"tx"}
+{"type":"radio","t":48427489625,"node":2,"seq":6455,"state":"on"}
+{"type":"tx","t":48427842125,"node":1,"seq":6456,"start":48427490125,"ch":26,"len":5,"frame":"02000b6b0b"}
+{"type":"radio","t":48427650000,"node":2,"seq":6457,"state":"rx"}
+{"type":"radio","t":48427810125,"node":2,"seq":6458,"state":"on"}
+{"type":"log","t":48427941500,"node":1,"seq":6459,"line":"[INFO: App       ] Received request 'hello 3' from fd00::202:2:2:2"}
+{"type":"radio","t":48428033750,"node":1,"seq":6460,"state":"on"}
+{"type":"log","t":48428072312,"node":1,"seq":6461,"line":"[INFO: App       ] Sending response."}
+{"type":"radio","t":48461825375,"node":1,"seq":6462,"state":"tx"}
+{"type":"tx","t":48463746125,"node":1,"seq":6463,"start":48462018125,"ch":26,"len":48,"frame":"61dc88cdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d526568656c6c6f203383c6"}
+{"type":"radio","t":48462178000,"node":2,"seq":6464,"state":"rx"}
+{"type":"radio","t":48463714125,"node":2,"seq":6465,"state":"tx"}
+{"type":"radio","t":48463937437,"node":1,"seq":6466,"state":"on"}
+{"type":"tx","t":48464290125,"node":2,"seq":6467,"start":48463938125,"ch":26,"len":5,"frame":"020088f8bd"}
+{"type":"radio","t":48464098000,"node":1,"seq":6468,"state":"rx"}
+{"type":"radio","t":48464258125,"node":1,"seq":6469,"state":"on"}
+{"type":"log","t":48464379187,"node":2,"seq":6470,"line":"[INFO: App       ] Received response 'hello 3' from fd00::201:1:1:1"}
+{"type":"radio","t":48464481875,"node":2,"seq":6471,"state":"on"}
+{"type":"log","t":51352854500,"node":1,"seq":6472,"line":"[INFO: Energest  ] --- Period summary #4 (10 seconds)"}
+{"type":"log","t":51353044062,"node":1,"seq":6473,"line":"[INFO: Energest  ] Total time  :     327711"}
+{"type":"log","t":51353350812,"node":1,"seq":6474,"line":"[INFO: Energest  ] CPU         :       1605/    327711 (4 permil)"}
+{"type":"log","t":51353670000,"node":1,"seq":6475,"line":"[INFO: Energest  ] LPM         :     326106/    327711 (995 permil)"}
+{"type":"log","t":51353970500,"node":1,"seq":6476,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
+{"type":"log","t":51354276187,"node":1,"seq":6477,"line":"[INFO: Energest  ] Radio Tx    :        189/    327711 (0 permil)"}
+{"type":"log","t":51354597437,"node":1,"seq":6478,"line":"[INFO: Energest  ] Radio Rx    :     327522/    327711 (999 permil)"}
+{"type":"log","t":51354924625,"node":1,"seq":6479,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
+{"type":"log","t":51589868375,"node":2,"seq":6480,"line":"[INFO: Energest  ] --- Period summary #4 (10 seconds)"}
+{"type":"log","t":51590057937,"node":2,"seq":6481,"line":"[INFO: Energest  ] Total time  :     327712"}
+{"type":"log","t":51590365062,"node":2,"seq":6482,"line":"[INFO: Energest  ] CPU         :       1783/    327712 (5 permil)"}
+{"type":"log","t":51590684625,"node":2,"seq":6483,"line":"[INFO: Energest  ] LPM         :     325929/    327712 (994 permil)"}
+{"type":"log","t":51590985312,"node":2,"seq":6484,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
+{"type":"log","t":51591289187,"node":2,"seq":6485,"line":"[INFO: Energest  ] Radio Tx    :         70/    327712 (0 permil)"}
+{"type":"log","t":51591610812,"node":2,"seq":6486,"line":"[INFO: Energest  ] Radio Rx    :     327642/    327712 (999 permil)"}
+{"type":"log","t":51591938312,"node":2,"seq":6487,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
+{"type":"log","t":59246996250,"node":2,"seq":6488,"line":"[INFO: App       ] Sending request 4 to fd00::201:1:1:1"}
+{"type":"radio","t":59247515812,"node":2,"seq":6489,"state":"tx"}
+{"type":"tx","t":59249436125,"node":2,"seq":6490,"start":59247708125,"ch":26,"len":48,"frame":"61dc0ccdab010001000100010002000200020002007ef700e106630400000138f0223d162e516568656c6c6f203430af"}
+{"type":"radio","t":59247868000,"node":1,"seq":6491,"state":"rx"}
+{"type":"radio","t":59249404125,"node":1,"seq":6492,"state":"tx"}
+{"type":"radio","t":59249627875,"node":2,"seq":6493,"state":"on"}
+{"type":"tx","t":59249980125,"node":1,"seq":6494,"start":59249628125,"ch":26,"len":5,"frame":"02000cd47f"}
+{"type":"radio","t":59249788000,"node":2,"seq":6495,"state":"rx"}
+{"type":"radio","t":59249948125,"node":2,"seq":6496,"state":"on"}
+{"type":"log","t":59250079500,"node":1,"seq":6497,"line":"[INFO: App       ] Received request 'hello 4' from fd00::202:2:2:2"}
+{"type":"radio","t":59250171750,"node":1,"seq":6498,"state":"on"}
+{"type":"log","t":59250210312,"node":1,"seq":6499,"line":"[INFO: App       ] Sending response."}
+{"type":"radio","t":59290989875,"node":1,"seq":6500,"state":"tx"}
+{"type":"tx","t":59292910125,"node":1,"seq":6501,"start":59291182125,"ch":26,"len":48,"frame":"61dc89cdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d516568656c6c6f20347ce4"}
+{"type":"radio","t":59291342000,"node":2,"seq":6502,"state":"rx"}
+{"type":"radio","t":59292878125,"node":2,"seq":6503,"state":"tx"}
+{"type":"radio","t":59293101937,"node":1,"seq":6504,"state":"on"}
+{"type":"tx","t":59293454125,"node":2,"seq":6505,"start":59293102125,"ch":26,"len":5,"frame":"02008971ac"}
+{"type":"radio","t":59293262000,"node":1,"seq":6506,"state":"rx"}
+{"type":"radio","t":59293422125,"node":1,"seq":6507,"state":"on"}
+{"type":"log","t":59293543187,"node":2,"seq":6508,"line":"[INFO: App       ] Received response 'hello 4' from fd00::201:1:1:1"}
+{"type":"radio","t":59293645875,"node":2,"seq":6509,"state":"on"}
+{"type":"log","t":61353822062,"node":1,"seq":6510,"line":"[INFO: Energest  ] --- Period summary #5 (10 seconds)"}
+{"type":"log","t":61354011625,"node":1,"seq":6511,"line":"[INFO: Energest  ] Total time  :     327712"}
+{"type":"log","t":61354318375,"node":1,"seq":6512,"line":"[INFO: Energest  ] CPU         :       1476/    327712 (4 permil)"}
+{"type":"log","t":61354637500,"node":1,"seq":6513,"line":"[INFO: Energest  ] LPM         :     326236/    327712 (995 permil)"}
+{"type":"log","t":61354938125,"node":1,"seq":6514,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
+{"type":"log","t":61355241812,"node":1,"seq":6515,"line":"[INFO: Energest  ] Radio Tx    :         69/    327712 (0 permil)"}
+{"type":"log","t":61355563000,"node":1,"seq":6516,"line":"[INFO: Energest  ] Radio Rx    :     327643/    327712 (999 permil)"}
+{"type":"log","t":61355890187,"node":1,"seq":6517,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
+{"type":"log","t":61590834562,"node":2,"seq":6518,"line":"[INFO: Energest  ] --- Period summary #5 (10 seconds)"}
+{"type":"log","t":61591024125,"node":2,"seq":6519,"line":"[INFO: Energest  ] Total time  :     327711"}
+{"type":"log","t":61591331250,"node":2,"seq":6520,"line":"[INFO: Energest  ] CPU         :       1775/    327711 (5 permil)"}
+{"type":"log","t":61591650812,"node":2,"seq":6521,"line":"[INFO: Energest  ] LPM         :     325936/    327711 (994 permil)"}
+{"type":"log","t":61591951500,"node":2,"seq":6522,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
+{"type":"log","t":61592255437,"node":2,"seq":6523,"line":"[INFO: Energest  ] Radio Tx    :         69/    327711 (0 permil)"}
+{"type":"log","t":61592577000,"node":2,"seq":6524,"line":"[INFO: Energest  ] Radio Rx    :     327642/    327711 (999 permil)"}
+{"type":"log","t":61592904500,"node":2,"seq":6525,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
+{"type":"radio","t":62489264437,"node":2,"seq":6526,"state":"tx"}
+{"type":"tx","t":62492753125,"node":2,"seq":6527,"start":62489457125,"ch":26,"len":97,"frame":"41d80dcdabffff02000200020002007a3b3a1a9b01006b00f0013208f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd0000000000000000000000000000007460"}
+{"type":"radio","t":62489617000,"node":1,"seq":6528,"state":"rx"}
+{"type":"radio","t":62492721125,"node":1,"seq":6529,"state":"on"}
+{"type":"radio","t":62492944500,"node":2,"seq":6530,"state":"on"}
+{"type":"log","t":69982405750,"node":2,"seq":6531,"line":"[INFO: App       ] Sending request 5 to fd00::201:1:1:1"}
+{"type":"radio","t":69997760812,"node":2,"seq":6532,"state":"tx"}
+{"type":"tx","t":69999681125,"node":2,"seq":6533,"start":69997953125,"ch":26,"len":48,"frame":"61dc0ecdab010001000100010002000200020002007ef700e106630400000132f0223d162e506568656c6c6f2035fd3a"}
+{"type":"radio","t":69998113000,"node":1,"seq":6534,"state":"rx"}
+{"type":"radio","t":69999649125,"node":1,"seq":6535,"state":"tx"}
+{"type":"radio","t":69999872875,"node":2,"seq":6536,"state":"on"}
+{"type":"tx","t":70000225125,"node":1,"seq":6537,"start":69999873125,"ch":26,"len":5,"frame":"02000ec65c"}
+{"type":"radio","t":70000033000,"node":2,"seq":6538,"state":"rx"}
+{"type":"radio","t":70000193125,"node":2,"seq":6539,"state":"on"}
+{"type":"log","t":70000324500,"node":1,"seq":6540,"line":"[INFO: App       ] Received request 'hello 5' from fd00::202:2:2:2"}
+{"type":"radio","t":70000416750,"node":1,"seq":6541,"state":"on"}
+{"type":"log","t":70000455312,"node":1,"seq":6542,"line":"[INFO: App       ] Sending response."}
+{"type":"radio","t":70000991812,"node":1,"seq":6543,"state":"tx"}
+{"type":"tx","t":70002912125,"node":1,"seq":6544,"start":70001184125,"ch":26,"len":48,"frame":"61dc8acdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d506568656c6c6f2035d030"}
+{"type":"radio","t":70001344000,"node":2,"seq":6545,"state":"rx"}
+{"type":"radio","t":70002880125,"node":2,"seq":6546,"state":"tx"}
+{"type":"radio","t":70003103937,"node":1,"seq":6547,"state":"on"}
+{"type":"tx","t":70003456125,"node":2,"seq":6548,"start":70003104125,"ch":26,"len":5,"frame":"02008aea9e"}
+{"type":"radio","t":70003264000,"node":1,"seq":6549,"state":"rx"}
+{"type":"radio","t":70003424125,"node":1,"seq":6550,"state":"on"}
+{"type":"log","t":70003539187,"node":2,"seq":6551,"line":"[INFO: App       ] Received response 'hello 5' from fd00::201:1:1:1"}
+{"type":"radio","t":70003647812,"node":2,"seq":6552,"state":"on"}
+{"type":"log","t":71354777937,"node":1,"seq":6553,"line":"[INFO: Energest  ] --- Period summary #6 (10 seconds)"}
+{"type":"log","t":71354967500,"node":1,"seq":6554,"line":"[INFO: Energest  ] Total time  :     327711"}
+{"type":"log","t":71355274250,"node":1,"seq":6555,"line":"[INFO: Energest  ] CPU         :       1567/    327711 (4 permil)"}
+{"type":"log","t":71355593437,"node":1,"seq":6556,"line":"[INFO: Energest  ] LPM         :     326144/    327711 (995 permil)"}
+{"type":"log","t":71355894000,"node":1,"seq":6557,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
+{"type":"log","t":71356197687,"node":1,"seq":6558,"line":"[INFO: Energest  ] Radio Tx    :         69/    327711 (0 permil)"}
+{"type":"log","t":71356518875,"node":1,"seq":6559,"line":"[INFO: Energest  ] Radio Rx    :     327642/    327711 (999 permil)"}
+{"type":"log","t":71356846062,"node":1,"seq":6560,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
+{"type":"log","t":71591790437,"node":2,"seq":6561,"line":"[INFO: Energest  ] --- Period summary #6 (10 seconds)"}
+{"type":"log","t":71591980000,"node":2,"seq":6562,"line":"[INFO: Energest  ] Total time  :     327712"}
+{"type":"log","t":71592287125,"node":2,"seq":6563,"line":"[INFO: Energest  ] CPU         :       1910/    327712 (5 permil)"}
+{"type":"log","t":71592606687,"node":2,"seq":6564,"line":"[INFO: Energest  ] LPM         :     325802/    327712 (994 permil)"}
+{"type":"log","t":71592907312,"node":2,"seq":6565,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
+{"type":"log","t":71593213312,"node":2,"seq":6566,"line":"[INFO: Energest  ] Radio Tx    :        189/    327712 (0 permil)"}
+{"type":"log","t":71593534875,"node":2,"seq":6567,"line":"[INFO: Energest  ] Radio Rx    :     327523/    327712 (999 permil)"}
+{"type":"log","t":71593862437,"node":2,"seq":6568,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
+{"type":"log","t":79694271500,"node":2,"seq":6569,"line":"[INFO: App       ] Sending request 6 to fd00::201:1:1:1"}
+{"type":"radio","t":79725257062,"node":2,"seq":6570,"state":"tx"}
+{"type":"tx","t":79727178125,"node":2,"seq":6571,"start":79725450125,"ch":26,"len":48,"frame":"61dc0fcdab010001000100010002000200020002007ef700e10663040000012df0223d162e4f6568656c6c6f2036cce2"}
+{"type":"radio","t":79725610000,"node":1,"seq":6572,"state":"rx"}
+{"type":"radio","t":79727146125,"node":1,"seq":6573,"state":"tx"}
+{"type":"radio","t":79727369125,"node":2,"seq":6574,"state":"on"}
+{"type":"tx","t":79727722125,"node":1,"seq":6575,"start":79727370125,"ch":26,"len":5,"frame":"02000f4f4d"}
+{"type":"radio","t":79727530000,"node":2,"seq":6576,"state":"rx"}
+{"type":"radio","t":79727690125,"node":2,"seq":6577,"state":"on"}
+{"type":"log","t":79727821500,"node":1,"seq":6578,"line":"[INFO: App       ] Received request 'hello 6' from fd00::202:2:2:2"}
+{"type":"radio","t":79727913750,"node":1,"seq":6579,"state":"on"}
+{"type":"log","t":79727952312,"node":1,"seq":6580,"line":"[INFO: App       ] Sending response."}
+{"type":"radio","t":79730451875,"node":1,"seq":6581,"state":"tx"}
+{"type":"tx","t":79732372125,"node":1,"seq":6582,"start":79730644125,"ch":26,"len":48,"frame":"61dc8bcdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d4f6568656c6c6f2036b0eb"}
+{"type":"radio","t":79730804000,"node":2,"seq":6583,"state":"rx"}
+{"type":"radio","t":79732340125,"node":2,"seq":6584,"state":"tx"}
+{"type":"radio","t":79732563937,"node":1,"seq":6585,"state":"on"}
+{"type":"tx","t":79732916125,"node":2,"seq":6586,"start":79732564125,"ch":26,"len":5,"frame":"02008b638f"}
+{"type":"radio","t":79732724000,"node":1,"seq":6587,"state":"rx"}
+{"type":"radio","t":79732884125,"node":1,"seq":6588,"state":"on"}
+{"type":"log","t":79733005187,"node":2,"seq":6589,"line":"[INFO: App       ] Received response 'hello 6' from fd00::201:1:1:1"}
+{"type":"radio","t":79733107875,"node":2,"seq":6590,"state":"on"}
+{"type":"log","t":81355732437,"node":1,"seq":6591,"line":"[INFO: Energest  ] --- Period summary #7 (10 seconds)"}
+{"type":"log","t":81355922000,"node":1,"seq":6592,"line":"[INFO: Energest  ] Total time  :     327711"}
+{"type":"log","t":81356228750,"node":1,"seq":6593,"line":"[INFO: Energest  ] CPU         :       1509/    327711 (4 permil)"}
+{"type":"log","t":81356547937,"node":1,"seq":6594,"line":"[INFO: Energest  ] LPM         :     326202/    327711 (995 permil)"}
+{"type":"log","t":81356848500,"node":1,"seq":6595,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
+{"type":"log","t":81357152187,"node":1,"seq":6596,"line":"[INFO: Energest  ] Radio Tx    :         69/    327711 (0 permil)"}
+{"type":"log","t":81357473312,"node":1,"seq":6597,"line":"[INFO: Energest  ] Radio Rx    :     327643/    327711 (999 permil)"}
+{"type":"log","t":81357800500,"node":1,"seq":6598,"line":"[INFO: Energest  ] Radio total :     327712/    327711 (1000 permil)"}
+{"type":"log","t":81592750437,"node":2,"seq":6599,"line":"[INFO: Energest  ] --- Period summary #7 (10 seconds)"}
+{"type":"log","t":81592940000,"node":2,"seq":6600,"line":"[INFO: Energest  ] Total time  :     327711"}
+{"type":"log","t":81593247125,"node":2,"seq":6601,"line":"[INFO: Energest  ] CPU         :       1760/    327711 (5 permil)"}
+{"type":"log","t":81593566687,"node":2,"seq":6602,"line":"[INFO: Energest  ] LPM         :     325951/    327711 (994 permil)"}
+{"type":"log","t":81593867312,"node":2,"seq":6603,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
+{"type":"log","t":81594171312,"node":2,"seq":6604,"line":"[INFO: Energest  ] Radio Tx    :         69/    327711 (0 permil)"}
+{"type":"log","t":81594492875,"node":2,"seq":6605,"line":"[INFO: Energest  ] Radio Rx    :     327642/    327711 (999 permil)"}
+{"type":"log","t":81594820437,"node":2,"seq":6606,"line":"[INFO: Energest  ] Radio total :     327711/    327711 (1000 permil)"}
+{"type":"log","t":89531151187,"node":2,"seq":6607,"line":"[INFO: App       ] Sending request 7 to fd00::201:1:1:1"}
+{"type":"radio","t":89531670750,"node":2,"seq":6608,"state":"tx"}
+{"type":"tx","t":89533591125,"node":2,"seq":6609,"start":89531863125,"ch":26,"len":48,"frame":"61dc10cdab010001000100010002000200020002007ef700e106630400000128f0223d162e4e6568656c6c6f20374921"}
+{"type":"radio","t":89532023000,"node":1,"seq":6610,"state":"rx"}
+{"type":"radio","t":89533559125,"node":1,"seq":6611,"state":"tx"}
+{"type":"radio","t":89533782750,"node":2,"seq":6612,"state":"on"}
+{"type":"tx","t":89534135125,"node":1,"seq":6613,"start":89533783125,"ch":26,"len":5,"frame":"02001039a5"}
+{"type":"radio","t":89533943000,"node":2,"seq":6614,"state":"rx"}
+{"type":"radio","t":89534103125,"node":2,"seq":6615,"state":"on"}
+{"type":"log","t":89534234500,"node":1,"seq":6616,"line":"[INFO: App       ] Received request 'hello 7' from fd00::202:2:2:2"}
+{"type":"radio","t":89534326750,"node":1,"seq":6617,"state":"on"}
+{"type":"log","t":89534365312,"node":1,"seq":6618,"line":"[INFO: App       ] Sending response."}
+{"type":"radio","t":89543893875,"node":1,"seq":6619,"state":"tx"}
+{"type":"tx","t":89545814125,"node":1,"seq":6620,"start":89544086125,"ch":26,"len":48,"frame":"61dc8ccdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d4e6568656c6c6f2037222e"}
+{"type":"radio","t":89544246000,"node":2,"seq":6621,"state":"rx"}
+{"type":"radio","t":89545782125,"node":2,"seq":6622,"state":"tx"}
+{"type":"radio","t":89546005937,"node":1,"seq":6623,"state":"on"}
+{"type":"tx","t":89546358125,"node":2,"seq":6624,"start":89546006125,"ch":26,"len":5,"frame":"02008cdcfb"}
+{"type":"radio","t":89546166000,"node":1,"seq":6625,"state":"rx"}
+{"type":"radio","t":89546326125,"node":1,"seq":6626,"state":"on"}
+{"type":"log","t":89546447187,"node":2,"seq":6627,"line":"[INFO: App       ] Received response 'hello 7' from fd00::201:1:1:1"}
+{"type":"radio","t":89546549875,"node":2,"seq":6628,"state":"on"}
+{"type":"log","t":91356692437,"node":1,"seq":6629,"line":"[INFO: Energest  ] --- Period summary #8 (10 seconds)"}
+{"type":"log","t":91356882000,"node":1,"seq":6630,"line":"[INFO: Energest  ] Total time  :     327712"}
+{"type":"log","t":91357188750,"node":1,"seq":6631,"line":"[INFO: Energest  ] CPU         :       1468/    327712 (4 permil)"}
+{"type":"log","t":91357507937,"node":1,"seq":6632,"line":"[INFO: Energest  ] LPM         :     326244/    327712 (995 permil)"}
+{"type":"log","t":91357808500,"node":1,"seq":6633,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
+{"type":"log","t":91358112187,"node":1,"seq":6634,"line":"[INFO: Energest  ] Radio Tx    :         69/    327712 (0 permil)"}
+{"type":"log","t":91358433312,"node":1,"seq":6635,"line":"[INFO: Energest  ] Radio Rx    :     327642/    327712 (999 permil)"}
+{"type":"log","t":91358756312,"node":1,"seq":6636,"line":"[INFO: Energest  ] Radio total :     327711/    327712 (999 permil)"}
+{"type":"log","t":91593708375,"node":2,"seq":6637,"line":"[INFO: Energest  ] --- Period summary #8 (10 seconds)"}
+{"type":"log","t":91593897937,"node":2,"seq":6638,"line":"[INFO: Energest  ] Total time  :     327712"}
+{"type":"log","t":91594205062,"node":2,"seq":6639,"line":"[INFO: Energest  ] CPU         :       1760/    327712 (5 permil)"}
+{"type":"log","t":91594524625,"node":2,"seq":6640,"line":"[INFO: Energest  ] LPM         :     325952/    327712 (994 permil)"}
+{"type":"log","t":91594825312,"node":2,"seq":6641,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
+{"type":"log","t":91595129187,"node":2,"seq":6642,"line":"[INFO: Energest  ] Radio Tx    :         70/    327712 (0 permil)"}
+{"type":"log","t":91595450812,"node":2,"seq":6643,"line":"[INFO: Energest  ] Radio Rx    :     327642/    327712 (999 permil)"}
+{"type":"log","t":91595778312,"node":2,"seq":6644,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
+{"type":"log","t":99227394437,"node":2,"seq":6645,"line":"[INFO: App       ] Sending request 8 to fd00::201:1:1:1"}
+{"type":"radio","t":99234942312,"node":2,"seq":6646,"state":"tx"}
+{"type":"tx","t":99236863125,"node":2,"seq":6647,"start":99235135125,"ch":26,"len":48,"frame":"61dc11cdab010001000100010002000200020002007ef700e106630400000124f0223d162e4d6568656c6c6f203835f6"}
+{"type":"radio","t":99235295000,"node":1,"seq":6648,"state":"rx"}
+{"type":"radio","t":99236831125,"node":1,"seq":6649,"state":"tx"}
+{"type":"radio","t":99237054375,"node":2,"seq":6650,"state":"on"}
+{"type":"tx","t":99237407125,"node":1,"seq":6651,"start":99237055125,"ch":26,"len":5,"frame":"020011b0b4"}
+{"type":"radio","t":99237215000,"node":2,"seq":6652,"state":"rx"}
+{"type":"radio","t":99237375125,"node":2,"seq":6653,"state":"on"}
+{"type":"log","t":99237506500,"node":1,"seq":6654,"line":"[INFO: App       ] Received request 'hello 8' from fd00::202:2:2:2"}
+{"type":"radio","t":99237598750,"node":1,"seq":6655,"state":"on"}
+{"type":"log","t":99237637312,"node":1,"seq":6656,"line":"[INFO: App       ] Sending response."}
+{"type":"radio","t":99240137125,"node":1,"seq":6657,"state":"tx"}
+{"type":"tx","t":99242058125,"node":1,"seq":6658,"start":99240330125,"ch":26,"len":48,"frame":"61dc8dcdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d4d6568656c6c6f20389580"}
+{"type":"radio","t":99240490000,"node":2,"seq":6659,"state":"rx"}
+{"type":"radio","t":99242026125,"node":2,"seq":6660,"state":"tx"}
+{"type":"radio","t":99242249187,"node":1,"seq":6661,"state":"on"}
+{"type":"tx","t":99242602125,"node":2,"seq":6662,"start":99242250125,"ch":26,"len":5,"frame":"02008d55ea"}
+{"type":"radio","t":99242410000,"node":1,"seq":6663,"state":"rx"}
+{"type":"radio","t":99242570125,"node":1,"seq":6664,"state":"on"}
+{"type":"log","t":99242691187,"node":2,"seq":6665,"line":"[INFO: App       ] Received response 'hello 8' from fd00::201:1:1:1"}
+{"type":"radio","t":99242793875,"node":2,"seq":6666,"state":"on"}
+{"type":"log","t":101357652437,"node":1,"seq":6667,"line":"[INFO: Energest  ] --- Period summary #9 (10 seconds)"}
+{"type":"log","t":101357842000,"node":1,"seq":6668,"line":"[INFO: Energest  ] Total time  :     327711"}
+{"type":"log","t":101358148750,"node":1,"seq":6669,"line":"[INFO: Energest  ] CPU         :       1465/    327711 (4 permil)"}
+{"type":"log","t":101358467937,"node":1,"seq":6670,"line":"[INFO: Energest  ] LPM         :     326246/    327711 (995 permil)"}
+{"type":"log","t":101358768500,"node":1,"seq":6671,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
+{"type":"log","t":101359072187,"node":1,"seq":6672,"line":"[INFO: Energest  ] Radio Tx    :         70/    327711 (0 permil)"}
+{"type":"log","t":101359393312,"node":1,"seq":6673,"line":"[INFO: Energest  ] Radio Rx    :     327642/    327711 (999 permil)"}
+{"type":"log","t":101359720500,"node":1,"seq":6674,"line":"[INFO: Energest  ] Radio total :     327712/    327711 (1000 permil)"}
+{"type":"log","t":101586850875,"node":2,"seq":6675,"line":"[INFO: Energest  ] --- Period summary #9 (9 seconds)"}
+{"type":"log","t":101587040437,"node":2,"seq":6676,"line":"[INFO: Energest  ] Total time  :     327455"}
+{"type":"log","t":101587347562,"node":2,"seq":6677,"line":"[INFO: Energest  ] CPU         :       1759/    327455 (5 permil)"}
+{"type":"log","t":101587667125,"node":2,"seq":6678,"line":"[INFO: Energest  ] LPM         :     325696/    327455 (994 permil)"}
+{"type":"log","t":101587967812,"node":2,"seq":6679,"line":"[INFO: Energest  ] Deep LPM    :          0/    327455 (0 permil)"}
+{"type":"log","t":101588271750,"node":2,"seq":6680,"line":"[INFO: Energest  ] Radio Tx    :         69/    327455 (0 permil)"}
+{"type":"log","t":101588593312,"node":2,"seq":6681,"line":"[INFO: Energest  ] Radio Rx    :     327386/    327455 (999 permil)"}
+{"type":"log","t":101588920875,"node":2,"seq":6682,"line":"[INFO: Energest  ] Radio total :     327455/    327455 (1000 permil)"}
+{"type":"log","t":108400149937,"node":2,"seq":6683,"line":"[INFO: App       ] Sending request 9 to fd00::201:1:1:1"}
+{"type":"radio","t":108438950812,"node":2,"seq":6684,"state":"tx"}
+{"type":"tx","t":108440871125,"node":2,"seq":6685,"start":108439143125,"ch":26,"len":48,"frame":"61dc12cdab010001000100010002000200020002007ef700e106630400000120f0223d162e4c6568656c6c6f2039200a"}
+{"type":"radio","t":108439303000,"node":1,"seq":6686,"state":"rx"}
+{"type":"radio","t":108440839125,"node":1,"seq":6687,"state":"tx"}
+{"type":"radio","t":108441062875,"node":2,"seq":6688,"state":"on"}
+{"type":"tx","t":108441415125,"node":1,"seq":6689,"start":108441063125,"ch":26,"len":5,"frame":"0200122b86"}
+{"type":"radio","t":108441223000,"node":2,"seq":6690,"state":"rx"}
+{"type":"radio","t":108441383125,"node":2,"seq":6691,"state":"on"}
+{"type":"log","t":108441514500,"node":1,"seq":6692,"line":"[INFO: App       ] Received request 'hello 9' from fd00::202:2:2:2"}
+{"type":"radio","t":108441606750,"node":1,"seq":6693,"state":"on"}
+{"type":"log","t":108441645312,"node":1,"seq":6694,"line":"[INFO: App       ] Sending response."}
+{"type":"radio","t":108459772125,"node":1,"seq":6695,"state":"tx"}
+{"type":"tx","t":108461693125,"node":1,"seq":6696,"start":108459965125,"ch":26,"len":48,"frame":"61dc8ecdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d4c6568656c6c6f20393954"}
+{"type":"radio","t":108460125000,"node":2,"seq":6697,"state":"rx"}
+{"type":"radio","t":108461661125,"node":2,"seq":6698,"state":"tx"}
+{"type":"radio","t":108461884187,"node":1,"seq":6699,"state":"on"}
+{"type":"tx","t":108462237125,"node":2,"seq":6700,"start":108461885125,"ch":26,"len":5,"frame":"02008eced8"}
+{"type":"radio","t":108462045000,"node":1,"seq":6701,"state":"rx"}
+{"type":"radio","t":108462205125,"node":1,"seq":6702,"state":"on"}
+{"type":"log","t":108462326187,"node":2,"seq":6703,"line":"[INFO: App       ] Received response 'hello 9' from fd00::201:1:1:1"}
+{"type":"radio","t":108462428875,"node":2,"seq":6704,"state":"on"}
+{"type":"log","t":111358616687,"node":1,"seq":6705,"line":"[INFO: Energest  ] --- Period summary #10 (10 seconds)"}
+{"type":"log","t":111358806250,"node":1,"seq":6706,"line":"[INFO: Energest  ] Total time  :     327712"}
+{"type":"log","t":111359113000,"node":1,"seq":6707,"line":"[INFO: Energest  ] CPU         :       1468/    327712 (4 permil)"}
+{"type":"log","t":111359432187,"node":1,"seq":6708,"line":"[INFO: Energest  ] LPM         :     326244/    327712 (995 permil)"}
+{"type":"log","t":111359732750,"node":1,"seq":6709,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
+{"type":"log","t":111360036437,"node":1,"seq":6710,"line":"[INFO: Energest  ] Radio Tx    :         70/    327712 (0 permil)"}
+{"type":"log","t":111360357625,"node":1,"seq":6711,"line":"[INFO: Energest  ] Radio Rx    :     327641/    327712 (999 permil)"}
+{"type":"log","t":111360680500,"node":1,"seq":6712,"line":"[INFO: Energest  ] Radio total :     327711/    327712 (999 permil)"}
+{"type":"log","t":111587819375,"node":2,"seq":6713,"line":"[INFO: Energest  ] --- Period summary #10 (10 seconds)"}
+{"type":"log","t":111588008937,"node":2,"seq":6714,"line":"[INFO: Energest  ] Total time  :     327711"}
+{"type":"log","t":111588316062,"node":2,"seq":6715,"line":"[INFO: Energest  ] CPU         :       1760/    327711 (5 permil)"}
+{"type":"log","t":111588635625,"node":2,"seq":6716,"line":"[INFO: Energest  ] LPM         :     325951/    327711 (994 permil)"}
+{"type":"log","t":111588936312,"node":2,"seq":6717,"line":"[INFO: Energest  ] Deep LPM    :          0/    327711 (0 permil)"}
+{"type":"log","t":111589240187,"node":2,"seq":6718,"line":"[INFO: Energest  ] Radio Tx    :         69/    327711 (0 permil)"}
+{"type":"log","t":111589561812,"node":2,"seq":6719,"line":"[INFO: Energest  ] Radio Rx    :     327643/    327711 (999 permil)"}
+{"type":"log","t":111589889312,"node":2,"seq":6720,"line":"[INFO: Energest  ] Radio total :     327712/    327711 (1000 permil)"}
+{"type":"log","t":117939954750,"node":2,"seq":6721,"line":"[INFO: App       ] Tx/Rx/MissedTx: 10/10/0"}
+{"type":"log","t":117940346687,"node":2,"seq":6722,"line":"[INFO: App       ] Sending request 10 to fd00::201:1:1:1"}
+{"type":"radio","t":117971116500,"node":2,"seq":6723,"state":"tx"}
+{"type":"tx","t":117973069125,"node":2,"seq":6724,"start":117971309125,"ch":26,"len":49,"frame":"61dc13cdab010001000100010002000200020002007ef700e10663040000011cf0223d162e543368656c6c6f203130cc7c"}
+{"type":"radio","t":117971469000,"node":1,"seq":6725,"state":"rx"}
+{"type":"radio","t":117973037125,"node":1,"seq":6726,"state":"tx"}
+{"type":"radio","t":117973260500,"node":2,"seq":6727,"state":"on"}
+{"type":"tx","t":117973613125,"node":1,"seq":6728,"start":117973261125,"ch":26,"len":5,"frame":"020013a297"}
+{"type":"radio","t":117973421000,"node":2,"seq":6729,"state":"rx"}
+{"type":"radio","t":117973581125,"node":2,"seq":6730,"state":"on"}
+{"type":"log","t":117973713062,"node":1,"seq":6731,"line":"[INFO: App       ] Received request 'hello 10' from fd00::202:2:2:2"}
+{"type":"radio","t":117973804750,"node":1,"seq":6732,"state":"on"}
+{"type":"log","t":117973843875,"node":1,"seq":6733,"line":"[INFO: App       ] Sending response."}
+{"type":"radio","t":118007564312,"node":1,"seq":6734,"state":"tx"}
+{"type":"tx","t":118009517125,"node":1,"seq":6735,"start":118007757125,"ch":26,"len":49,"frame":"61dc8fcdab020002000200020001000100010001007ef700e3060300ff000000f0162e223d543368656c6c6f203130fd63"}
+{"type":"radio","t":118007917000,"node":2,"seq":6736,"state":"rx"}
+{"type":"radio","t":118009485125,"node":2,"seq":6737,"state":"tx"}
+{"type":"radio","t":118009708375,"node":1,"seq":6738,"state":"on"}
+{"type":"tx","t":118010061125,"node":2,"seq":6739,"start":118009709125,"ch":26,"len":5,"frame":"02008f47c9"}
+{"type":"radio","t":118009869000,"node":1,"seq":6740,"state":"rx"}
+{"type":"radio","t":118010029125,"node":1,"seq":6741,"state":"on"}
+{"type":"log","t":118010150750,"node":2,"seq":6742,"line":"[INFO: App       ] Received response 'hello 10' from fd00::201:1:1:1"}
+{"type":"radio","t":118010252750,"node":2,"seq":6743,"state":"on"}
+{"type":"radio","t":118648289000,"node":1,"seq":6744,"state":"tx"}
+{"type":"tx","t":118651777125,"node":1,"seq":6745,"start":118648481125,"ch":26,"len":97,"frame":"41d890cdabffff01000100010001007a3b3a1a9b01012100f0008008f00000fd000000000000000201000100010001040e00080c00040000800001001e003c081e4040ffffffffffffffff00000000fd000000000000000000000000000000ad7f"}
+{"type":"radio","t":118648641000,"node":2,"seq":6746,"state":"rx"}
+{"type":"radio","t":118651745125,"node":2,"seq":6747,"state":"on"}
+{"type":"radio","t":118651969000,"node":1,"seq":6748,"state":"on"}
+{"type":"log","t":121359588375,"node":1,"seq":6749,"line":"[INFO: Energest  ] --- Period summary #11 (10 seconds)"}
+{"type":"log","t":121359777937,"node":1,"seq":6750,"line":"[INFO: Energest  ] Total time  :     327712"}
+{"type":"log","t":121360084687,"node":1,"seq":6751,"line":"[INFO: Energest  ] CPU         :       1614/    327712 (4 permil)"}
+{"type":"log","t":121360403875,"node":1,"seq":6752,"line":"[INFO: Energest  ] LPM         :     326098/    327712 (995 permil)"}
+{"type":"log","t":121360704437,"node":1,"seq":6753,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
+{"type":"log","t":121361010125,"node":1,"seq":6754,"line":"[INFO: Energest  ] Radio Tx    :        191/    327712 (0 permil)"}
+{"type":"log","t":121361331312,"node":1,"seq":6755,"line":"[INFO: Energest  ] Radio Rx    :     327521/    327712 (999 permil)"}
+{"type":"log","t":121361658500,"node":1,"seq":6756,"line":"[INFO: Energest  ] Radio total :     327712/    327712 (1000 permil)"}
+{"type":"log","t":121588783687,"node":2,"seq":6757,"line":"[INFO: Energest  ] --- Period summary #11 (10 seconds)"}
+{"type":"log","t":121588973250,"node":2,"seq":6758,"line":"[INFO: Energest  ] Total time  :     327712"}
+{"type":"log","t":121589280000,"node":2,"seq":6759,"line":"[INFO: Energest  ] CPU         :       1809/    327712 (5 permil)"}
+{"type":"log","t":121589599187,"node":2,"seq":6760,"line":"[INFO: Energest  ] LPM         :     325903/    327712 (994 permil)"}
+{"type":"log","t":121589899750,"node":2,"seq":6761,"line":"[INFO: Energest  ] Deep LPM    :          0/    327712 (0 permil)"}
+{"type":"log","t":121590203437,"node":2,"seq":6762,"line":"[INFO: Energest  ] Radio Tx    :         70/    327712 (0 permil)"}
+{"type":"log","t":121590524625,"node":2,"seq":6763,"line":"[INFO: Energest  ] Radio Rx    :     327641/    327712 (999 permil)"}
+{"type":"log","t":121590847500,"node":2,"seq":6764,"line":"[INFO: Energest  ] Radio total :     327711/    327712 (999 permil)"}

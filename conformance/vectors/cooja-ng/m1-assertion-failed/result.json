@@ -1,8 +1,8 @@
 {
   "protocol": "agent-sim/0.3",
   "simulator": "cooja-ng",
-  "version": "0.3.0",
-  "commit": "a499452",
+  "version": "0.5.0",
+  "commit": "b99ef3e",
   "run_dir": "out/m1-assertion-failed",
   "verdict": "fail",
   "termination_reason": "assertion_failed",
@@ -11,11 +11,11 @@
   "seed": 42,
   "deterministic": true,
   "simulation_time_ns": 20211090799,
-  "wall_ms": 61.7,
+  "wall_ms": 71.3,
   "nodes": 4,
   "firmware": [
-    { "path": "firmware/sky/udp-server.sky", "sha256": "819c73849854d9bda35301d206dd4a24b0b366616cdac6dcd6f83ac723fd9a44", "type": "sky-server", "node": 1 },
-    { "path": "firmware/sky/udp-client.sky", "sha256": "cf0ea7f2891992028395da50799146790427ec99a705c06dbceb0b6928279e90", "type": "sky-client", "node": 2 }
+    { "path": "firmware/sky/udp-server.sky", "sha256": "f81825f24fd7ba33f20340af6dfaee474c96e733ef94748de0c020feb6832bea", "type": "sky-server", "node": 1 },
+    { "path": "firmware/sky/udp-client.sky", "sha256": "4c26f95d575899a13f50c84e950c9088de80b13cb52227923dba749804de8a08", "type": "sky-client", "node": 2 }
   ],
   "conditions": [
     { "kind": "expect", "condition": {"log_contains": {"node": 1, "text": "Received request", "count": 1}}, "ok": true, "t": 19019314588, "seq": 170 },
@@ -26,9 +26,9 @@
       "unit": "ns",
       "definition": "per node, nanoseconds in each radio state, summed from this run's radio events (events.ndjson type radio: off/on/tx/rx); the open state at the end is closed at simulation_time_ns; interfered is the receiver's time in frames it could not decode",
       "value": {
-        "1": { "off": 889863380, "on": 19288120651, "tx": 14960768, "rx": 18146000, "interfered": 0 },
-        "2": { "off": 1127672199, "on": 19051302392, "tx": 21379208, "rx": 10737000, "interfered": 0 },
-        "3": { "off": 616851615, "on": 19576062184, "tx": 0, "rx": 18177000, "interfered": 0 },
+        "1": { "off": 889863380, "on": 19288120651, "tx": 14810768, "rx": 18296000, "interfered": 0 },
+        "2": { "off": 1127625199, "on": 19051302392, "tx": 21323208, "rx": 10840000, "interfered": 0 },
+        "3": { "off": 616638615, "on": 19576062184, "tx": 0, "rx": 18390000, "interfered": 0 },
         "4": { "off": 668576823, "on": 19542513976, "tx": 0, "rx": 0, "interfered": 0 }
       }
     },
@@ -37,26 +37,26 @@
       "definition": "per node, (on+tx+rx+interfered)/(off+on+tx+rx+interfered) from radio_time_in_state",
       "value": {
         "1": 0.955972,
-        "2": 0.944205,
-        "3": 0.969480,
+        "2": 0.944208,
+        "3": 0.969490,
         "4": 0.966920
       }
     },
     "cpu_time_in_state": {
       "unit": "ns",
-      "definition": "per node, nanoseconds in each CPU power mode, summed from this run's cpu transitions (written to events.ndjson as type cpu with --cpu-events); active = executing, lpm0..lpm4 = MSP430 low-power modes, sleep = Cortex-M WFI/WFE; the open mode at the end is closed at simulation_time_ns",
+      "definition": "per node, nanoseconds in each CPU power mode, summed from this run's cpu transitions (written to events.ndjson as type cpu with --cpu-events); active = executing, lpm0..lpm4 = MSP430 low-power modes, sleep = Cortex-M WFI/WFE, pm1..pm3 = CC2538 deep sleep; the open mode at the end is closed at simulation_time_ns",
       "value": {
-        "1": { "active": 1149543540, "lpm0": 19061547259 },
-        "2": { "active": 1465706602, "lpm0": 18745384197 },
-        "3": { "active": 804092207, "lpm0": 19406998592 },
-        "4": { "active": 855982319, "lpm0": 19355108480 }
+        "1": { "active": 1152059548, "lpm0": 19059031251 },
+        "2": { "active": 1468183658, "lpm0": 18742907141 },
+        "3": { "active": 806661417, "lpm0": 19404429382 },
+        "4": { "active": 858544367, "lpm0": 19352546432 }
       },
       "inputs": {
         "core_totals": {
-          "1": { "active": 1151381241, "low_power": 19056927347 },
-          "2": { "active": 1467637622, "low_power": 18743452966 },
-          "3": { "active": 806092900, "low_power": 19401839688 },
-          "4": { "active": 857976180, "low_power": 19348268619 }
+          "1": { "active": 1151381252, "low_power": 19056927336 },
+          "2": { "active": 1467637632, "low_power": 18743452956 },
+          "3": { "active": 806092924, "low_power": 19401839664 },
+          "4": { "active": 857976187, "low_power": 19348268612 }
         },
         "core_totals_definition": "the core's own cumulative active and low-power nanoseconds at the end of the run (lpm_ns accrued at each fast-forward), the cross-check for the sums above; they differ by the startup delay before the node booted and, on ARM cores, by the slice overshoot a wind-back at the horizon credits to low power (issue #76), 0.1% on nRF52840 RPL"
       }

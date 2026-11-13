@@ -1,8 +1,8 @@
 {
   "protocol": "agent-sim/0.3",
   "simulator": "cooja-ng",
-  "version": "0.3.0",
-  "commit": "a499452",
+  "version": "0.5.0",
+  "commit": "b99ef3e",
   "run_dir": "out/m4-cpu-events-sky-hello",
   "verdict": "pass",
   "termination_reason": "completed",
@@ -10,7 +10,7 @@
   "seed": 42,
   "deterministic": true,
   "simulation_time_ns": 5210032444,
-  "wall_ms": 18.3,
+  "wall_ms": 13.4,
   "nodes": 2,
   "firmware": [
     { "path": "firmware/sky/hello-world.sky", "sha256": "d93d462e18c8e362864b5a279b101c9bb4900d275108bfee6e9c95200a28a8d7", "type": "sky-hello", "node": 1 }
@@ -35,10 +35,10 @@
     },
     "cpu_time_in_state": {
       "unit": "ns",
-      "definition": "per node, nanoseconds in each CPU power mode, summed from this run's cpu transitions (written to events.ndjson as type cpu with --cpu-events); active = executing, lpm0..lpm4 = MSP430 low-power modes, sleep = Cortex-M WFI/WFE; the open mode at the end is closed at simulation_time_ns",
+      "definition": "per node, nanoseconds in each CPU power mode, summed from this run's cpu transitions (written to events.ndjson as type cpu with --cpu-events); active = executing, lpm0..lpm4 = MSP430 low-power modes, sleep = Cortex-M WFI/WFE, pm1..pm3 = CC2538 deep sleep; the open mode at the end is closed at simulation_time_ns",
       "value": {
-        "1": { "active": 451629092, "lpm0": 4758403352 },
-        "2": { "active": 686802476, "lpm0": 4523229968 }
+        "1": { "active": 452258292, "lpm0": 4757774152 },
+        "2": { "active": 687399932, "lpm0": 4522632512 }
       },
       "inputs": {
         "core_totals": {

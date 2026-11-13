@@ -1,8 +1,8 @@
-# written by cooja-ng 0.3.0 at the end of the run: the effective configuration plus every action that was scheduled or fired
+# written by cooja-ng 0.5.0 at the end of the run: the effective configuration plus every action that was scheduled or fired
 protocol: agent-sim/0.3
 simulator: cooja-ng
-version: 0.3.0
-commit: a499452
+version: 0.5.0
+commit: b99ef3e
 seed: 42
 firmware:
   - { path: "firmware/sky/hello-world.sky", sha256: d93d462e18c8e362864b5a279b101c9bb4900d275108bfee6e9c95200a28a8d7 }

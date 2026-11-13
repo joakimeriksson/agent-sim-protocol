@@ -1,12 +1,12 @@
-# written by cooja-ng 0.3.0 at the end of the run: the effective configuration plus every action that was scheduled or fired
+# written by cooja-ng 0.5.0 at the end of the run: the effective configuration plus every action that was scheduled or fired
 protocol: agent-sim/0.3
 simulator: cooja-ng
-version: 0.3.0
-commit: a499452
+version: 0.5.0
+commit: b99ef3e
 seed: 42
 firmware:
-  - { path: "firmware/sky/udp-server.sky", sha256: 819c73849854d9bda35301d206dd4a24b0b366616cdac6dcd6f83ac723fd9a44 }
-  - { path: "firmware/sky/udp-client.sky", sha256: cf0ea7f2891992028395da50799146790427ec99a705c06dbceb0b6928279e90 }
+  - { path: "firmware/sky/udp-server.sky", sha256: f81825f24fd7ba33f20340af6dfaee474c96e733ef94748de0c020feb6832bea }
+  - { path: "firmware/sky/udp-client.sky", sha256: 4c26f95d575899a13f50c84e950c9088de80b13cb52227923dba749804de8a08 }
 config:
   version: 2
   title: "4-node chain RPL-UDP: Sky (MSP430 + CC2420 2.4 GHz)"
@@ -36,5 +36,5 @@ config:
       - { pattern: "Received request", node: 1, min_count: 1 }
       - { pattern: "Received response", node: 4, min_count: 1 }
 actions:
-  - { action_seq: 0, t: 2000121799, name: move, applied: true, node: 4, args: {"x": 140, "y": 5} }
+  - { action_seq: 0, t: 2000000000, name: move, applied: true, node: 4, args: {"x": 140, "y": 5} }
   - { action_seq: 1, t: 170000000000, name: remove, applied: false, node: 3 }

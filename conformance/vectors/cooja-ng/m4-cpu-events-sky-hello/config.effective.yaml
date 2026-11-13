@@ -1,5 +1,5 @@
-# effective configuration of this run, written by cooja-ng 0.3.0
-# from: /private/tmp/claude-503/-Users-joakimeriksson-work-agent-sim-protocol/e557baed-4d9c-4ac4-8c7e-b736f14268a8/scratchpad/rec/hello-2node-sky.yaml
+# effective configuration of this run, written by cooja-ng 0.5.0
+# from: /private/tmp/claude-503/-Users-joakimeriksson-work-agent-sim-protocol/e557baed-4d9c-4ac4-8c7e-b736f14268a8/scratchpad/rec4/hello-2node-sky.yaml
 
 version: 2
 title: "hello-world on two Sky nodes, 5 s"

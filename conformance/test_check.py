@@ -17,7 +17,10 @@ NEGATIVE = sorted(p for p in (VECTORS / "negative").iterdir() if p.is_dir())
 @pytest.mark.parametrize("vec", POSITIVE, ids=lambda p: f"{p.parent.name}/{p.name}")
 def test_positive_vector_passes(vec):
     rep = check.Report(vec.name)
-    check.check_run_dir(vec, rep)
+    if (vec / "aggregate.json").exists():
+        check.check_aggregate(vec, rep)
+    else:
+        check.check_run_dir(vec, rep)
     assert rep.ok, rep.errors
 
 

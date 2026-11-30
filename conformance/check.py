@@ -353,14 +353,14 @@ def check_run_dir(run_dir: Path, rep: Report) -> None:
     # An action recorded with applied: false never happened, so it has no event.
     if replay is not None:
         ev_seqs = sorted(ev["action_seq"] for ev in events if ev.get("type") == "action")
-        rp_seqs = sorted(a["action_seq"] for a in replay["actions"] if a.get("applied", True))
+        rp_seqs = sorted(a["action_seq"] for a in replay.get("actions", []) if a.get("applied", True))
         if ev_seqs != rp_seqs:
             rep.error("D4", f"action_seq differ: events {ev_seqs} vs replay {rp_seqs}")
         else:
             event_actions = {
                 ev["action_seq"]: ev for ev in events if ev.get("type") == "action"
             }
-            for action in replay["actions"]:
+            for action in replay.get("actions", []):
                 if not action.get("applied", True):
                     continue
                 event = event_actions[action["action_seq"]]

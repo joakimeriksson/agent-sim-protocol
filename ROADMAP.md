@@ -288,6 +288,15 @@ numeric metric leaf as mean/min/max/per_seed) are on the same branch. Still open
 churn and convergence time over the RPL log lines. (The Sky half of the agreement test is on
 main now.)
 
+2026-11-30, the rover: roversim (esp32sim + sbc-emu + a physics model, free-running on
+sockets) writes a run directory from `scripts/agent-run.py` — both consoles and the UART lines
+as `log` events on one clock, the physics' `pose`, the Orin script's markers as `expect`
+conditions, command-to-motion latency, odometry agreement against the physics and the feedback
+rate as metrics — and the checker passes on it (`conformance/vectors/roversim/link-check`). It
+is the first composite producer and the first with `deterministic: false`. Next there: the
+ESP32's own events and capabilities (esp32sim M1), then lock-step with the physics as the clock
+master, sbc-emu last.
+
 Directly after Cooja-NG's M1, before M2: this is the research payoff and the part a coding agent
 cannot approximate with grep. csim only. First the state timeline (see "State timing" in
 `COOJA_NG_AGENT_PLAN.md` Phase 4): a cycle-stamped state callback in the CC2420 and Nordic

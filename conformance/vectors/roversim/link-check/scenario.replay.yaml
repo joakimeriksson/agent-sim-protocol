@@ -1,0 +1,86 @@
+# what to run again: scripts/agent-run.py --scenario this-file (JSON, which is YAML)
+{
+  "protocol": "agent-sim/0.3",
+  "simulator": "roversim",
+  "version": "5d36bde-dirty",
+  "seed": null,
+  "firmware": [
+    {
+      "path": "cache/factory-fw/flash.bin",
+      "node": 2,
+      "type": "esp32 flash image (Waveshare factory build)",
+      "sha256": "d21ebbbc871eef9f22869f0fc88607f0326ebcd0e694835faa49b98f800a236f"
+    },
+    {
+      "path": "../sbc-emu-orin-cuda/cache/jetson-r3644/Image",
+      "node": 1,
+      "type": "Jetson Orin Nano kernel (L4T r36.4.4)",
+      "sha256": "a1ffea8550d742734c2d4487675e60a24335722ac92a1c04579104c0e374c8cf"
+    },
+    {
+      "path": "../sbc-emu-orin-cuda/cache/jetson-orin-nano/initramfs.cpio.gz",
+      "node": 1,
+      "type": "Jetson Orin Nano initramfs",
+      "sha256": "5d76da16aa17a2c9483c85451dfa4518b0e70845575391b09d0ea78f441fc8c8"
+    }
+  ],
+  "config": {
+    "simulator": "roversim",
+    "script": "scripts/link-check.txt",
+    "timeout_s": 300,
+    "esp32": {
+      "emulator": "esp32sim",
+      "board": "waveshare-ros-driver",
+      "firmware": "factory",
+      "uart_tcp": "127.0.0.1:5511",
+      "sim_link": "127.0.0.1:5610"
+    },
+    "orin": {
+      "emulator": "sbc-emu",
+      "board": "jetson-orin-nano-4gb",
+      "rover_uart": "127.0.0.1:5510"
+    },
+    "world": {
+      "physics": "viewer/sim.py",
+      "http": "127.0.0.1:8010"
+    },
+    "versions": {
+      "roversim": "5d36bde-dirty",
+      "esp32sim": "v0.4.0-148-g84d5cade-dirty",
+      "sbc-emu": "v0.1.0-104-ge3338bd"
+    }
+  },
+  "expect": [
+    {
+      "log_contains": {
+        "node": 1,
+        "text": "TEGRA234_BOOT_OK"
+      }
+    },
+    {
+      "log_contains": {
+        "node": 1,
+        "text": "LINK_ READY"
+      }
+    },
+    {
+      "log_contains": {
+        "node": 1,
+        "text": "BASE_ UP"
+      }
+    },
+    {
+      "log_contains": {
+        "node": 1,
+        "text": "DRIVE_ DONE"
+      }
+    },
+    {
+      "log_contains": {
+        "node": 1,
+        "text": "RESULT="
+      }
+    }
+  ],
+  "actions": []
+}

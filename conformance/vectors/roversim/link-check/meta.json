@@ -1,0 +1,9 @@
+{
+  "source": "recorded",
+  "spec": "agent-sim/0.3",
+  "simulator": "roversim",
+  "commit": "roversim 5d36bde plus the uncommitted branch feat/agent-run-dir (viewer/sim.py --events, scripts/agent-run.py); esp32sim-rover 84d5cade (board waveshare-ros-driver, Waveshare factory firmware 0.96); sbc-emu-orin-cuda (Jetson Orin Nano 4GB, L4T r36.4.4 kernel)",
+  "recorded": "2026-11-30",
+  "host": "macOS/arm64",
+  "note": "`python3 scripts/agent-run.py --run-dir out/link-check`: the Waveshare UGV Rover's two computers emulated and wired together, the ESP32 in viewer/sim.py's physics, the Orin driving it with scripts/link-check.txt over the UART. A composite, free-running simulator: t is wall-clock since launch from one clock in every process, deterministic false. Node 1 the Orin, node 2 the ESP32, node 3 the physics (pose, a roversim event type), the five wait-serial markers of the Orin script as expect conditions, metrics command_to_motion_latency (543 ms), command_to_feedback_latency, odometry_agreement (ratio 0.992, final error 40 mm) and base_feedback (20 Hz)."
+}

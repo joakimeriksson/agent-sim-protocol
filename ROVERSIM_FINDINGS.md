@@ -53,6 +53,13 @@ These are the scenario README's gaps G1–G11, summarised, plus two that the tra
 | G11 | `include: FILE`, resolved into `config.effective.yaml` | scenario variants without copies |
 | G12 | an optional `stream` on `log` (e.g. `console`, `uart1`) | node 1's `log` mixes the Orin's console with the commands it writes to the ESP32's UART, and node 2's mixes the ESP32's console with its UART lines. A trace can't show the link as its own track, and a condition can't ask for "a command on the wire" rather than "a line on a console" |
 | G13 | `script` and `reset` as standard event types, and a stamp bound per node | see below |
+| G14 | `tx`/`rx` carry `medium` (`802.15.4`, `wifi`, `eth`, `nr`), `src`, `dst`; `rx` carries `outcome` (`delivered` + `latency_ns`, `lost`, `out_of_range`, `queue_full`); `rx` enters the spec | a network scenario asks why a frame did not arrive; today `tx` assumes 802.15.4 (`ch`) and `rx` is not in the spec |
+| G15 | a `link` event: `state` up/down, `station`, `rssi` | Wi-Fi association and 5G attach and handover |
+| G16 | `link.set` with `rate`, `delay`, `jitter` and `loss`; fixed stations placed like nodes | "the cell is congested", "the AP moved" |
+| G17 | a pcap artifact on simulated time, and a `record` limit for frames in `events.ndjson` | a camera offload is thousands of frames a second; every frame as an event swamps the stream |
+
+G14–G17 come from the network plan (`COSIM_PLAN.md`, "Network: Wi-Fi and 5G to edge compute",
+N1–N5). The first producer is the reference medium (N2); the second is Cooja-NG (N4).
 
 **G13 in detail.** sbc-emu has `--events` (branch `claude/serial-events`, PR pending), which
 writes the Orin's events on its own simulated clock. That stream has two event types the spec

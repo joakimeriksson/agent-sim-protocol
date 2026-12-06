@@ -1,0 +1,9 @@
+{
+  "source": "recorded",
+  "spec": "agent-sim/0.3",
+  "simulator": "cosim",
+  "commit": "agent-sim-protocol 85d6d56 (tools/cosim/kernel.py); sbc-emu claude/lockstep 74410a6 (--lockstep, stacked on claude/asimov-imu and claude/can-cosim, PRs #141/#142); asimov-twin bce6cc0 (local repository, no remote: bridge/v1node.py as the world node, scripts/run-standstill-lockstep.sh VECTOR=1)",
+  "recorded": "2026-12-06",
+  "host": "macOS/arm64",
+  "note": "The first lock-step vector: two nodes under tools/cosim/kernel.py at a 1 ms slice. Node 1 is sbc-emu's emulated Radxa CM5 motion-control board (asimov-mcb) running Linux and the twin's own stand-still controller, which drives 25 motors over six CAN buses through the real mcp251xfd driver; node 2 is the MuJoCo physics bridge as a v1 world node, answering each motor command with an ENCOS reply and publishing the IMU as a signal (layout gx gy gz ax ay az temp). 3.5 s of simulated time: boot, the gantry release at 2.83 s, 0.67 s of standing with the pelvis within 0.6101-0.6156 m. Events: frame (kind can, can_id) both ways on the wires, signal from the world, log and serial (console) and script (the board's driver steps) from the board. result.json has deterministic true, the kernel's metrics (6,722 rounds, 0 late stamps, per-wire frame counts) and the sha256 of the board's three inputs (initramfs, controller archive, boot script). A second run with the same inputs gave a byte-identical events.ndjson (cmp). Paths under out/ were the recording host's and are relative here; the inputs themselves are not in the vector (the initramfs is 5.9 MB), their hashes are. The 20 s stand-still that is the twin's own test is the same topology with until_ms 20000 and the session record on; see ASIMOV_FINDINGS.md."
+}

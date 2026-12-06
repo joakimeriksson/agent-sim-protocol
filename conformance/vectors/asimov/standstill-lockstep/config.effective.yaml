@@ -1,0 +1,46 @@
+protocol: agent-sim/0.3
+simulator: cosim
+version: 85d6d56
+name: asimov-standstill
+slice_us: 1000
+seed: 0
+until_ms: 3500
+nodes:
+  mcb:
+    node: 1
+    firmware:
+    - out/lockstep-vector-small/initramfs.cpio.gz
+    - out/lockstep-vector-small/controller.cpio.gz
+    - out/lockstep-vector-small/standstill.txt
+    cmd:
+    - sh
+    - -c
+    - exec "$SBC_EMU/target/release/sbc-emu" run --board asimov-mcb --kernel "$SBC_EMU/cache/radxa-cm5/Image"
+      --initrd "$OUT/initramfs.cpio.gz" --net none --script "$OUT/standstill.txt"
+      --lockstep "$0" --lockstep-record "$OUT/mcb-session.ndjson" < /dev/null > "$OUT/console.log"
+      2>&1
+    - $LOCKSTEP
+  world:
+    node: 2
+    cmd:
+    - sh
+    - -c
+    - cd "$ASIMOV_TWIN" && exec uv run --project bridge python -m bridge.v1node --lockstep
+      "$0" --out "$OUT" --trace-every 10 --end-after-silence-ms 100 $PUSH 2> "$OUT/bridge.log"
+    - $LOCKSTEP
+wires:
+- - mcb.can_waist_neck
+  - world.can_waist_neck
+- - mcb.can_left_leg
+  - world.can_left_leg
+- - mcb.can_bms
+  - world.can_bms
+- - mcb.can_right_leg
+  - world.can_right_leg
+- - mcb.can_left_arm
+  - world.can_left_arm
+- - mcb.can_right_arm
+  - world.can_right_arm
+signals:
+- - world.imu
+  - mcb.imu

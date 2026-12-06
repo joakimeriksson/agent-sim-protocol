@@ -297,6 +297,16 @@ is the first composite producer and the first with `deterministic: false`. Next 
 ESP32's own events and capabilities (esp32sim M1), then lock-step with the physics as the clock
 master, sbc-emu last.
 
+2026-12-06, lock-step: `COSIM_PLAN.md` (untracked here while it settles) is the plan for one
+kernel stepping heterogeneous simulators over csim's external-node protocol v1; `tools/cosim/`
+is that kernel, and sbc-emu's `--lockstep` (branch `claude/lockstep`, from the Asimov humanoid
+twin's `--cosim`) is the first node. The first lock-step vector is
+`conformance/vectors/asimov/standstill-lockstep`: an emulated motion-control board and a MuJoCo
+world on one clock, `deterministic: true`, two runs byte-identical, with `frame` (CAN),
+`signal`, `serial` with a port and `script` as the event shapes the spec will need. Next:
+esp32sim through its #388 socket board (a kernel-side shim), the rover topology, and Cooja-NG's
+coordinator mode so it can join as a node.
+
 Directly after Cooja-NG's M1, before M2: this is the research payoff and the part a coding agent
 cannot approximate with grep. csim only. First the state timeline (see "State timing" in
 `COOJA_NG_AGENT_PLAN.md` Phase 4): a cycle-stamped state callback in the CC2420 and Nordic

@@ -27,6 +27,15 @@ composite with `deterministic: false`; its `pose` event type is its own (W-E3). 
 that the shape fits a simulator that is several processes on sockets, not that any concept is
 stable.
 
+A fourth, **the lock-step kernel with sbc-emu** (`tools/cosim/kernel.py` stepping nodes over
+csim's external-node protocol v1; `conformance/vectors/asimov/standstill-lockstep/`, the Asimov
+humanoid's emulated motion-control board and a MuJoCo physics node on one clock), records a
+composite run with `deterministic: true` whose events repeat byte for byte, and uses four event
+shapes the spec does not have yet, all (ext) and W-E3 until Cooja-NG or esp32sim emit them:
+`frame` on a named port with a `kind` (`can`, with `can_id`, never `id`, which is the request id),
+`signal` with a declared layout and units, `serial` with a `port`, and `script` for a driver step.
+`COSIM_PLAN.md` holds their definitions; `ASIMOV_FINDINGS.md` what the run taught.
+
 ## Purpose
 
 A small simulator-neutral protocol for coding and research agents operating executable simulation environments.

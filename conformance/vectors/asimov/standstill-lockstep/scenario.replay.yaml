@@ -1,0 +1,95 @@
+# what to run again: tools/cosim/kernel.py with this config (JSON, which is YAML)
+{
+  "protocol": "agent-sim/0.3",
+  "simulator": "cosim",
+  "version": "85d6d56",
+  "seed": 0,
+  "firmware": [
+    {
+      "path": "out/lockstep-vector-small/initramfs.cpio.gz",
+      "node": 1,
+      "type": "input",
+      "sha256": "0ed29c17b6888c0b1b4de8517ba81242e758c9525e74ca5f382e96eff10d8e74"
+    },
+    {
+      "path": "out/lockstep-vector-small/controller.cpio.gz",
+      "node": 1,
+      "type": "input",
+      "sha256": "f4e62c1b8e3d71f5de322ef9aabf491600099921b12614959fbadca1c09d9365"
+    },
+    {
+      "path": "out/lockstep-vector-small/standstill.txt",
+      "node": 1,
+      "type": "input",
+      "sha256": "dd0db31e8821f2d0c9393f3b33b52fff6802b13e4b2bc51d43fb7dba7b0e2fca"
+    }
+  ],
+  "config": {
+    "protocol": "agent-sim/0.3",
+    "simulator": "cosim",
+    "version": "85d6d56",
+    "name": "asimov-standstill",
+    "slice_us": 1000,
+    "seed": 0,
+    "until_ms": 3500,
+    "nodes": {
+      "mcb": {
+        "node": 1,
+        "firmware": [
+          "out/lockstep-vector-small/initramfs.cpio.gz",
+          "out/lockstep-vector-small/controller.cpio.gz",
+          "out/lockstep-vector-small/standstill.txt"
+        ],
+        "cmd": [
+          "sh",
+          "-c",
+          "exec \"$SBC_EMU/target/release/sbc-emu\" run --board asimov-mcb --kernel \"$SBC_EMU/cache/radxa-cm5/Image\" --initrd \"$OUT/initramfs.cpio.gz\" --net none --script \"$OUT/standstill.txt\" --lockstep \"$0\" --lockstep-record \"$OUT/mcb-session.ndjson\" < /dev/null > \"$OUT/console.log\" 2>&1",
+          "$LOCKSTEP"
+        ]
+      },
+      "world": {
+        "node": 2,
+        "cmd": [
+          "sh",
+          "-c",
+          "cd \"$ASIMOV_TWIN\" && exec uv run --project bridge python -m bridge.v1node --lockstep \"$0\" --out \"$OUT\" --trace-every 10 --end-after-silence-ms 100 $PUSH 2> \"$OUT/bridge.log\"",
+          "$LOCKSTEP"
+        ]
+      }
+    },
+    "wires": [
+      [
+        "mcb.can_waist_neck",
+        "world.can_waist_neck"
+      ],
+      [
+        "mcb.can_left_leg",
+        "world.can_left_leg"
+      ],
+      [
+        "mcb.can_bms",
+        "world.can_bms"
+      ],
+      [
+        "mcb.can_right_leg",
+        "world.can_right_leg"
+      ],
+      [
+        "mcb.can_left_arm",
+        "world.can_left_arm"
+      ],
+      [
+        "mcb.can_right_arm",
+        "world.can_right_arm"
+      ]
+    ],
+    "signals": [
+      [
+        "world.imu",
+        "mcb.imu"
+      ]
+    ]
+  },
+  "expect": [],
+  "actions": []
+}

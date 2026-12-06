@@ -27,7 +27,7 @@ diagnostics, over NDJSON and a batch CLI.
 | [tools/energy.py](tools/energy.py) | energy from a run's time-in-state metrics and a current table the user supplies; energy is a script, not a protocol concept |
 | [tools/cosim/](tools/cosim/kernel.py) | the lock-step kernel of `COSIM_PLAN.md` (A4): steps heterogeneous nodes on one clock over csim's external-node protocol v1 plus `ports`, `signals`, `frame` and `serial` with a port; routes by a topology file; records a run directory and the session; `node.py` is the node side for Python worlds; `examples/` two test nodes |
 | [conformance/vectors/roversim/](conformance/vectors/roversim/) | a run directory from roversim, the Waveshare UGV Rover emulated (esp32sim + sbc-emu in a physics model): a composite, free-running producer |
-| [conformance/vectors/asimov/](conformance/vectors/asimov/) | the first lock-step vector: sbc-emu's Asimov motion-control board and a MuJoCo world node under `tools/cosim/kernel.py`, `frame`/`signal`/`script` events, `deterministic: true`, byte-identical repeats |
+| [conformance/vectors/asimov/](conformance/vectors/asimov/) | the lock-step vectors: sbc-emu's Asimov motion-control board and a MuJoCo world node under `tools/cosim/kernel.py`, then the Pi 5 head added on a 1 GbE wire (ping and TCP as `frame` events); `frame`/`signal`/`script` events, `deterministic: true`, byte-identical repeats |
 
 ```sh
 uv sync --group dev

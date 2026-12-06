@@ -1,0 +1,175 @@
+{
+  "protocol": "agent-sim/0.3",
+  "simulator": "cosim",
+  "version": "35f55e9",
+  "run_dir": "out/both-vector/run",
+  "verdict": "pass",
+  "termination_reason": "completed",
+  "exit_code": 0,
+  "seed": 0,
+  "deterministic": true,
+  "simulation_time_ns": 4000000000,
+  "wall_ms": 10304.1,
+  "nodes": 3,
+  "firmware": [
+    {
+      "path": "sbc-emu/cache/radxa-cm5/Image",
+      "node": 1,
+      "type": "input",
+      "sha256": "23c83c6a363de92ea5e0c678a6e6b59a846ee5af13565ffe498d209061292365"
+    },
+    {
+      "path": "out/both-vector/initramfs.cpio.gz",
+      "node": 1,
+      "type": "input",
+      "sha256": "0ed29c17b6888c0b1b4de8517ba81242e758c9525e74ca5f382e96eff10d8e74"
+    },
+    {
+      "path": "out/both-vector/controller.cpio.gz",
+      "node": 1,
+      "type": "input",
+      "sha256": "f4e62c1b8e3d71f5de322ef9aabf491600099921b12614959fbadca1c09d9365"
+    },
+    {
+      "path": "out/both-vector/mcb.txt",
+      "node": 1,
+      "type": "input",
+      "sha256": "6c990bb0e316b7f54d2e1cd2ae8e791b2da245c84637874a1be912069f5e849b"
+    },
+    {
+      "path": "sbc-emu/cache/pi5/Image",
+      "node": 2,
+      "type": "input",
+      "sha256": "c992c134162258a6078f07c70e6b914971c364ce2190ed6a45ef3fcdaff7b759"
+    },
+    {
+      "path": "sbc-emu/cache/pi5/initramfs.cpio.gz",
+      "node": 2,
+      "type": "input",
+      "sha256": "b447c42dd163c04f371884ada103b40a5ad34bad15d9cd98a744edb0fa5609b6"
+    },
+    {
+      "path": "out/both-vector/head.txt",
+      "node": 2,
+      "type": "input",
+      "sha256": "f47115baf2ea332b3683aa3ca0a986ad20014b46a5e7345cd31a67dbc4e5c187"
+    }
+  ],
+  "conditions": [],
+  "metrics": {
+    "steps": {
+      "unit": "count",
+      "value": 9867,
+      "definition": "lock-step rounds: every due node stepped to the same T per round"
+    },
+    "exchanges": {
+      "unit": "count",
+      "value": {
+        "mcb": 5644,
+        "head": 3247,
+        "world": 4067
+      },
+      "definition": "step/done exchanges per node; a node with wake null and no input is not stepped"
+    },
+    "wall_per_step": {
+      "unit": "ns",
+      "definition": "wall time from the first step message sent to the last done received, per round",
+      "value": {
+        "mean": 1004527,
+        "max": 506886708
+      }
+    },
+    "late_stamps": {
+      "unit": "count",
+      "value": 0,
+      "definition": "outputs stamped outside the slice that produced them, clamped into it"
+    },
+    "undeclared": {
+      "unit": "count",
+      "value": 0,
+      "definition": "serial, frame or signal outputs on a port or name the node did not declare in hello; recorded, not routed"
+    },
+    "wires": {
+      "unit": "count",
+      "value": {
+        "mcb.can_waist_neck<->world.can_waist_neck": {
+          "kind": "can",
+          "bytes": {
+            "mcb": 6216,
+            "world": 6200
+          },
+          "frames": {
+            "mcb": 777,
+            "world": 775
+          }
+        },
+        "mcb.can_left_leg<->world.can_left_leg": {
+          "kind": "can",
+          "bytes": {
+            "mcb": 12432,
+            "world": 12392
+          },
+          "frames": {
+            "mcb": 1554,
+            "world": 1549
+          }
+        },
+        "mcb.can_bms<->world.can_bms": {
+          "kind": "can",
+          "bytes": {},
+          "frames": {}
+        },
+        "mcb.can_right_leg<->world.can_right_leg": {
+          "kind": "can",
+          "bytes": {
+            "mcb": 12432,
+            "world": 12392
+          },
+          "frames": {
+            "mcb": 1554,
+            "world": 1549
+          }
+        },
+        "mcb.can_left_arm<->world.can_left_arm": {
+          "kind": "can",
+          "bytes": {
+            "mcb": 10360,
+            "world": 10328
+          },
+          "frames": {
+            "mcb": 1295,
+            "world": 1291
+          }
+        },
+        "mcb.can_right_arm<->world.can_right_arm": {
+          "kind": "can",
+          "bytes": {
+            "mcb": 10360,
+            "world": 10328
+          },
+          "frames": {
+            "mcb": 1295,
+            "world": 1291
+          }
+        },
+        "mcb.eth0<->head.eth0": {
+          "kind": "eth",
+          "bytes": {
+            "mcb": 1328,
+            "head": 965
+          },
+          "frames": {
+            "mcb": 16,
+            "head": 12
+          }
+        }
+      },
+      "definition": "per wire, bytes and frames (can, eth) carried per source node"
+    }
+  },
+  "artifacts": {
+    "events": "events.ndjson",
+    "config": "config.effective.yaml",
+    "replay": "scenario.replay.yaml"
+  }
+}

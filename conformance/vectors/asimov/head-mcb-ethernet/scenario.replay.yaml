@@ -1,0 +1,143 @@
+# what to run again: tools/cosim/kernel.py with this config (JSON, which is YAML)
+{
+  "protocol": "agent-sim/0.3",
+  "simulator": "cosim",
+  "version": "35f55e9",
+  "seed": 0,
+  "firmware": [
+    {
+      "path": "sbc-emu/cache/radxa-cm5/Image",
+      "node": 1,
+      "type": "input",
+      "sha256": "23c83c6a363de92ea5e0c678a6e6b59a846ee5af13565ffe498d209061292365"
+    },
+    {
+      "path": "out/both-vector/initramfs.cpio.gz",
+      "node": 1,
+      "type": "input",
+      "sha256": "0ed29c17b6888c0b1b4de8517ba81242e758c9525e74ca5f382e96eff10d8e74"
+    },
+    {
+      "path": "out/both-vector/controller.cpio.gz",
+      "node": 1,
+      "type": "input",
+      "sha256": "f4e62c1b8e3d71f5de322ef9aabf491600099921b12614959fbadca1c09d9365"
+    },
+    {
+      "path": "out/both-vector/mcb.txt",
+      "node": 1,
+      "type": "input",
+      "sha256": "6c990bb0e316b7f54d2e1cd2ae8e791b2da245c84637874a1be912069f5e849b"
+    },
+    {
+      "path": "sbc-emu/cache/pi5/Image",
+      "node": 2,
+      "type": "input",
+      "sha256": "c992c134162258a6078f07c70e6b914971c364ce2190ed6a45ef3fcdaff7b759"
+    },
+    {
+      "path": "sbc-emu/cache/pi5/initramfs.cpio.gz",
+      "node": 2,
+      "type": "input",
+      "sha256": "b447c42dd163c04f371884ada103b40a5ad34bad15d9cd98a744edb0fa5609b6"
+    },
+    {
+      "path": "out/both-vector/head.txt",
+      "node": 2,
+      "type": "input",
+      "sha256": "f47115baf2ea332b3683aa3ca0a986ad20014b46a5e7345cd31a67dbc4e5c187"
+    }
+  ],
+  "config": {
+    "protocol": "agent-sim/0.3",
+    "simulator": "cosim",
+    "version": "35f55e9",
+    "name": "asimov-both",
+    "slice_us": 1000,
+    "seed": 0,
+    "until_ms": 4000,
+    "nodes": {
+      "mcb": {
+        "node": 1,
+        "firmware": [
+          "sbc-emu/cache/radxa-cm5/Image",
+          "out/both-vector/initramfs.cpio.gz",
+          "out/both-vector/controller.cpio.gz",
+          "out/both-vector/mcb.txt"
+        ],
+        "cmd": [
+          "sh",
+          "-c",
+          "exec \"$SBC_EMU/target/release/sbc-emu\" run --board asimov-mcb --kernel \"$SBC_EMU/cache/radxa-cm5/Image\" --initrd \"$OUT/initramfs.cpio.gz\" --net lockstep --script \"$OUT/mcb.txt\" --lockstep \"$0\" --lockstep-record \"$OUT/mcb-session.ndjson\" < /dev/null > \"$OUT/console.log\" 2>&1",
+          "$LOCKSTEP"
+        ]
+      },
+      "head": {
+        "node": 2,
+        "firmware": [
+          "sbc-emu/cache/pi5/Image",
+          "sbc-emu/cache/pi5/initramfs.cpio.gz",
+          "out/both-vector/head.txt"
+        ],
+        "cmd": [
+          "sh",
+          "-c",
+          "exec \"$SBC_EMU/target/release/sbc-emu\" run --board asimov-head --kernel \"$SBC_EMU/cache/pi5/Image\" --initrd \"$SBC_EMU/cache/pi5/initramfs.cpio.gz\" --net lockstep --script \"$OUT/head.txt\" --lockstep \"$0\" --lockstep-record \"$OUT/head-session.ndjson\" < /dev/null > \"$OUT/head-console.log\" 2>&1",
+          "$LOCKSTEP"
+        ]
+      },
+      "world": {
+        "node": 3,
+        "cmd": [
+          "sh",
+          "-c",
+          "cd \"$ASIMOV_TWIN\" && exec uv run --project bridge python -m bridge.v1node --lockstep \"$0\" --out \"$OUT\" --trace-every 10 --end-after-silence-ms 100 $PUSH 2> \"$OUT/bridge.log\"",
+          "$LOCKSTEP"
+        ]
+      }
+    },
+    "wires": [
+      [
+        "mcb.can_waist_neck",
+        "world.can_waist_neck"
+      ],
+      [
+        "mcb.can_left_leg",
+        "world.can_left_leg"
+      ],
+      [
+        "mcb.can_bms",
+        "world.can_bms"
+      ],
+      [
+        "mcb.can_right_leg",
+        "world.can_right_leg"
+      ],
+      [
+        "mcb.can_left_arm",
+        "world.can_left_arm"
+      ],
+      [
+        "mcb.can_right_arm",
+        "world.can_right_arm"
+      ],
+      [
+        "mcb.eth0",
+        "head.eth0",
+        {
+          "rate_bps": "1e9",
+          "overhead_bytes": 20,
+          "delay_us": 0
+        }
+      ]
+    ],
+    "signals": [
+      [
+        "world.imu",
+        "mcb.imu"
+      ]
+    ]
+  },
+  "expect": [],
+  "actions": []
+}

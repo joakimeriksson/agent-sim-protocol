@@ -3,6 +3,7 @@ bytes paced at the baud rate and never before the producing slice's end, signals
 renamed, `wake` bounding the slices, byte-identical repeats and the session comparison, and
 the exit codes for an invalid topology and a dying node."""
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -83,13 +84,17 @@ def test_signals_are_routed_under_the_sinks_name(tmp_path):
     r = run(topology(tmp_path, signals=[["talker.speed", "echo.speed"]]), tmp_path / "run")
     assert r.returncode == 0, r.stderr
     logs = [e for e in events(tmp_path / "run") if e["type"] == "log" and e["line"].startswith("signal speed=")]
-    assert len(logs) == 49  # one per slice; the last slice's signal arrives after the run ends
-    assert logs[0]["t"] == 1_000_000  # delivered at the end of the slice that produced it
+    # the talker publishes once per step it gets: at its 10 ms wakes, and again when the echo's
+    # bytes come back to it one slice later; the signal of its last step arrives after the run ends
+    assert [e["t"] for e in logs] == [10_000_000, 12_000_000, 20_000_000, 22_000_000, 30_000_000, 32_000_000, 40_000_000, 42_000_000]
+    assert logs[0]["t"] == 10_000_000  # stamped when it was produced, delivered at that slice's end
 
 
 def test_wake_bounds_the_slice(tmp_path):
     # a 5 ms slice and a talker that wants waking every 7 ms: slices end at the earlier of the
-    # two, measured from the previous slice's end, and the run's end cuts the last one
+    # two, measured from the previous slice's end, and the run's end cuts the last one. Only due
+    # nodes are stepped: the talker at its wakes (7, 14, 21, 28), the echo when bytes or a
+    # signal have arrived for it (12, 19, 26, 30); the first slice (to 5 ms) steps nobody.
     topo = topology(tmp_path, slice_us=5_000, until_ms=30)
     t = yaml.safe_load(topo.read_text())
     t["nodes"]["talker"]["args"] = {"period_ms": 7}
@@ -97,8 +102,11 @@ def test_wake_bounds_the_slice(tmp_path):
     r = run(topo, tmp_path / "run")
     assert r.returncode == 0, r.stderr
     steps = [json.loads(l) for l in (tmp_path / "run" / "session.ndjson").read_text().splitlines()]
-    ts = sorted({m["t"] for m in steps if m["type"] == "step"})
-    assert ts == [5_000_000, 7_000_000, 12_000_000, 14_000_000, 19_000_000, 21_000_000, 26_000_000, 28_000_000, 30_000_000]
+    ts = [(m["node"], m["t"]) for m in steps if m["type"] == "step"]
+    assert ts == [("talker", 7_000_000), ("echo", 12_000_000), ("talker", 14_000_000), ("echo", 19_000_000),
+                  ("talker", 21_000_000), ("echo", 26_000_000), ("talker", 28_000_000), ("echo", 30_000_000)]
+    result = json.loads((tmp_path / "run" / "result.json").read_text())
+    assert result["metrics"]["steps"]["value"] == 9 and result["metrics"]["exchanges"]["value"] == {"talker": 4, "echo": 4}
 
 
 def test_two_runs_are_identical_and_compare_finds_a_divergence(tmp_path):
@@ -138,3 +146,27 @@ def test_a_node_that_dies_is_a_simulator_error(tmp_path):
     assert "node echo" in r.stderr and "exited with 3" in r.stderr
     result = json.loads((tmp_path / "run" / "result.json").read_text())
     assert result["termination_reason"] == "simulator_error" and result["exit_code"] == 4
+
+
+CSIM = Path(os.environ.get("CSIM_DIR", Path.home() / "work" / "csim-main"))
+
+
+@pytest.mark.skipif(not (CSIM / "examples" / "ext" / "jammer.py").exists(), reason="csim's examples/ext/jammer.py not on this machine (CSIM_DIR)")
+def test_a_peer_written_for_csim_runs_unchanged(tmp_path):
+    """csim's reference jammer speaks protocol v1 on stdio with no library: integer `id` in hello,
+    `wake`, `tx` and `log` outputs. It must run under this kernel as it is."""
+    topo = topology(tmp_path, until_ms=250, wires=[], signals=[])
+    t = yaml.safe_load(topo.read_text())
+    t["nodes"] = {"jam": {"cmd": [sys.executable, str(CSIM / "examples" / "ext" / "jammer.py")],
+                          "env": {"JAM_PERIOD_MS": "100", "JAM_LEN": "8"}}}
+    topo.write_text(yaml.safe_dump(t, sort_keys=False))
+    r = run(topo, tmp_path / "run")
+    assert r.returncode == 0, r.stderr
+    evs = events(tmp_path / "run")
+    txs = [e for e in evs if e["type"] == "tx"]
+    # node id 1 staggers its first burst to 1 ms, then every 100 ms
+    assert [e["t"] for e in txs] == [1_000_000, 101_000_000, 201_000_000]
+    assert all(e["ch"] == 26 and len(e["frame"]) == 16 for e in txs)
+    assert any(e["type"] == "log" and e["line"].startswith("jammer up") for e in evs)
+    result = json.loads((tmp_path / "run" / "result.json").read_text())
+    assert result["metrics"]["exchanges"]["value"] == {"jam": 3}  # stepped only at its wakes

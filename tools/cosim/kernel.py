@@ -25,9 +25,11 @@ Topology:
     signals:                     # out -> in, by name; the sink may call it differently
       - [world.speed, esp.speed]
 
-Time: every slice ends at min(t + slice, the earliest `wake` any node asked for). All nodes step
-together, so an output known at the end of slice k is delivered in slice k+1 at
-max(its arrival time, T_k), inside that step; inputs never make a step boundary of their own.
+Time: every slice ends at min(t + slice, the earliest `wake` any node asked for). Every node
+that is due (its wake, or an input for it, at or before T) steps to the same T; a node with
+wake null and nothing to deliver is not stepped, as csim does not step such a peer. An output
+known at the end of slice k is delivered in slice k+1 at max(its arrival time, T_k), inside that
+step; inputs never make a step boundary of their own.
 A node stamps its outputs in [T_prev, T] (at or after the previous done.t, as csim's v1 has it);
 a stamp outside is clamped into it and counted as `late_stamps`.
 Serial bytes arrive at the line rate (10 bits per byte at the wire's baud, one line per
@@ -44,6 +46,7 @@ import hashlib
 import heapq
 import json
 import os
+import select
 import shutil
 import socket
 import subprocess
@@ -78,8 +81,9 @@ class WallTimeout(Exception):
 class Link:
     """One NDJSON connection to a node, whichever way it was made."""
 
-    def __init__(self, r, w, proc: Optional[subprocess.Popen], name: str):
+    def __init__(self, r, w, proc: Optional[subprocess.Popen], name: str, reply_timeout_s: Optional[float] = None):
         self.r, self.w, self.proc, self.name = r, w, proc, name
+        self.reply_timeout_s = reply_timeout_s
 
     def send(self, obj: dict) -> None:
         try:
@@ -89,6 +93,13 @@ class Link:
             raise NodeError(f"node {self.name}: connection closed while writing ({e}){self._exit()}")
 
     def recv(self, expect: str) -> dict:
+        if self.reply_timeout_s is not None:
+            try:
+                ready, _, _ = select.select([self.r], [], [], self.reply_timeout_s)
+            except (ValueError, OSError):
+                ready = [self.r]
+            if not ready:
+                raise NodeError(f"node {self.name}: no {expect} within {self.reply_timeout_s:.0f} s of wall time{self._exit()}")
         line = self.r.readline()
         if not line:
             raise NodeError(f"node {self.name}: closed the connection while a {expect} was awaited{self._exit()}")
@@ -150,7 +161,7 @@ def _listener(spec: str, run_dir: Path, name: str) -> tuple[socket.socket, str]:
     raise ConfigError(f"node {name}: listen must be tcp, tcp:HOST:PORT, unix or unix:PATH, not {spec!r}")
 
 
-def open_link(name: str, spec: dict, run_dir: Path, connect_timeout_s: float) -> Link:
+def open_link(name: str, spec: dict, run_dir: Path, connect_timeout_s: float, reply_timeout_s: Optional[float]) -> Link:
     cmd = spec.get("cmd")
     listen = spec.get("listen")
     cwd = spec.get("cwd")
@@ -163,7 +174,7 @@ def open_link(name: str, spec: dict, run_dir: Path, connect_timeout_s: float) ->
             raise ConfigError(f"node {name}: needs cmd (spawned on a pipe) or listen (it connects)")
         proc = subprocess.Popen([str(a) for a in cmd], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                 cwd=cwd, env=env, text=True, bufsize=1)
-        return Link(proc.stdout, proc.stdin, proc, name)
+        return Link(proc.stdout, proc.stdin, proc, name, reply_timeout_s)
     srv, addr = _listener(listen if listen is not None else "tcp", run_dir, name)
     proc = None
     if cmd is not None:
@@ -183,7 +194,7 @@ def open_link(name: str, spec: dict, run_dir: Path, connect_timeout_s: float) ->
         srv.close()
     conn.settimeout(None)
     f = conn.makefile("rw", encoding="utf-8", newline="\n")
-    return Link(f, f, proc, name)
+    return Link(f, f, proc, name, reply_timeout_s)
 
 
 # ----------------------------------------------------------------------------- topology
@@ -215,6 +226,8 @@ class Node:
     signals_out: dict = field(default_factory=dict)
     deterministic: bool = True
     wake: Optional[int] = None
+    t: int = 0                   # where the node stands: the end of its last step (v1: done.t)
+    exchanges: int = 0
     pending: list = field(default_factory=list)     # heap of (t, seq, event)
     late_stamps: int = 0
     undeclared: int = 0
@@ -269,8 +282,9 @@ def sha256_of(path: Path) -> str:
 
 class Kernel:
     def __init__(self, topo: dict, run_dir: Path, until_ns: Optional[int], wall_timeout_s: Optional[float],
-                 compare: Optional[Path] = None, connect_timeout_s: float = 60.0):
+                 compare: Optional[Path] = None, connect_timeout_s: float = 60.0, reply_timeout_s: Optional[float] = 60.0):
         self.topo = topo
+        self.reply_timeout_s = reply_timeout_s
         self.run_dir = run_dir
         self.slice_ns = int(topo["slice_us"]) * 1000
         self.until_ns = until_ns
@@ -334,11 +348,13 @@ class Kernel:
     # ---- protocol
     def hello(self) -> None:
         for node in self.nodes.values():
-            node.link = open_link(node.name, node.spec, self.run_dir, self.connect_timeout_s)
+            node.link = open_link(node.name, node.spec, self.run_dir, self.connect_timeout_s, self.reply_timeout_s)
         for node in self.nodes.values():
-            msg = {"type": "hello", "proto": 1, "id": node.name, "seed": self.topo["seed"],
+            # `id` is the integer node id, as csim's hello has it (its peers compute with it);
+            # `name` is the topology's name for the node
+            msg = {"type": "hello", "proto": 1, "id": node.index, "name": node.name, "seed": self.topo["seed"],
                    "args": node.spec.get("args") or {}, "slice_ns": self.slice_ns, "t": 0,
-                   "nodes": [{"id": n.name, "node": n.index} for n in self.nodes.values()]}
+                   "nodes": [{"id": n.index, "name": n.name} for n in self.nodes.values()]}
             node.link.send(msg)
             self.session("out", node, msg)
         for node in self.nodes.values():
@@ -439,15 +455,26 @@ class Kernel:
                 self._deliver(self.nodes[dn], max(t, T), {"type": "signal", "name": dname, "value": ev.get("value")})
 
     def step(self) -> None:
+        """One round: every node that is due is stepped to the same T.
+
+        T is the earlier of t + slice and the earliest wake any node asked for. A node is due
+        when its wake is at or before T or an input for it is; a node with wake null and nothing
+        to deliver is left where it stands (v1: never stepped again until input arrives), so an
+        idle node costs no exchange. A node may stop early (done.t < T, v1's yield at a
+        transmission); its next step starts there. A step's `in` list is handed over once: a
+        node that yields early keeps the inputs it has not reached yet."""
         wakes = [n.wake for n in self.nodes.values() if n.wake is not None and n.wake > self.t]
         T = self.t + self.slice_ns
         if wakes:
             T = min(T, min(wakes))
         if self.until_ns is not None:
             T = min(T, self.until_ns)
-        t_prev = self.t
         wall0 = time.monotonic_ns()
+        due = []
         for node in self.nodes.values():
+            has_input = bool(node.pending) and node.pending[0][0] <= T
+            if not has_input and (node.wake is None or node.wake > T):
+                continue
             inputs = []
             while node.pending and node.pending[0][0] <= T:
                 _, _, ev = heapq.heappop(node.pending)
@@ -455,14 +482,21 @@ class Kernel:
             msg = {"type": "step", "t": T, "in": inputs}
             node.link.send(msg)
             self.session("out", node, msg)
-        for node in self.nodes.values():
+            due.append(node)
+        for node in due:
             done = node.link.recv("done")
             self.session("in", node, done)
-            if done.get("t") != T:
-                raise NodeError(f"node {node.name}: done.t is {done.get('t')!r}, the step asked for {T}")
+            t_prev = node.t
+            reached = done.get("t")
+            if not isinstance(reached, int) or not (t_prev <= reached <= T):
+                raise NodeError(f"node {node.name}: done.t is {reached!r}; the step ran from {t_prev} to {T}")
             node.wake = self._wake(node, done)
+            if node.wake is not None and node.wake < reached:
+                node.wake = reached            # v1: a peer cannot ask to be woken before where it stands
             for ev in done.get("out") or []:
                 self._accept(node, ev, t_prev, T)
+            node.t = reached
+            node.exchanges += 1
         self.step_wall_ns.append(time.monotonic_ns() - wall0)
         self.steps += 1
         self.t = T
@@ -533,7 +567,9 @@ class Kernel:
         deterministic = all(n.deterministic for n in self.nodes.values())
         metrics = {
             "steps": {"unit": "count", "value": self.steps,
-                      "definition": "lock-step rounds: every node stepped once to the same T per round"},
+                      "definition": "lock-step rounds: every due node stepped to the same T per round"},
+            "exchanges": {"unit": "count", "value": {n.name: n.exchanges for n in self.nodes.values()},
+                          "definition": "step/done exchanges per node; a node with wake null and no input is not stepped"},
             "wall_per_step": {"unit": "ns", "definition": "wall time from the first step message sent to the last done received, per round",
                               "value": {"mean": int(sum(self.step_wall_ns) / len(self.step_wall_ns)) if self.step_wall_ns else None,
                                         "max": max(self.step_wall_ns) if self.step_wall_ns else None}},
@@ -619,6 +655,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--until-ms", type=float, help="simulated time to run to (default: the topology's until_ms)")
     ap.add_argument("--wall-timeout-s", type=float, help="give up after this much wall time (exit 6)")
     ap.add_argument("--connect-timeout-s", type=float, default=60.0, help="how long a connecting node may take")
+    ap.add_argument("--reply-timeout-s", type=float, default=60.0, help="how long a node may take to answer one step (csim: CSIM_EXT_TIMEOUT_MS); 0 = for ever")
     ap.add_argument("--compare", type=Path, help="a session.ndjson from an earlier run; report the first divergence")
     a = ap.parse_args(argv)
     try:
@@ -633,7 +670,8 @@ def main(argv: Optional[list[str]] = None) -> int:
             print(f"[kernel] {a.run_dir} exists; use --overwrite", file=sys.stderr)
             return 2
         shutil.rmtree(a.run_dir)
-    k = Kernel(topo, a.run_dir, until_ns, a.wall_timeout_s, a.compare, a.connect_timeout_s)
+    k = Kernel(topo, a.run_dir, until_ns, a.wall_timeout_s, a.compare, a.connect_timeout_s,
+               a.reply_timeout_s if a.reply_timeout_s > 0 else None)
     verdict, reason, code = k.run()
     cmp_note = ""
     if a.compare is not None:

@@ -1,0 +1,140 @@
+"""The lock-step kernel against its two test nodes: a run directory the checker passes, serial
+bytes paced at the baud rate and never before the producing slice's end, signals routed and
+renamed, `wake` bounding the slices, byte-identical repeats and the session comparison, and
+the exit codes for an invalid topology and a dying node."""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent.parent
+KERNEL = HERE / "kernel.py"
+CHECK = REPO / "conformance" / "check.py"
+TALKER = HERE / "examples" / "talker.py"
+ECHO = HERE / "examples" / "echo.py"
+BYTE_NS = 10 * 1_000_000_000 // 115200
+
+
+def topology(tmp: Path, **over) -> Path:
+    topo = {
+        "name": "test", "slice_us": 1000, "seed": 3, "until_ms": 50,
+        "nodes": {
+            "talker": {"cmd": [sys.executable, str(TALKER), "--lockstep", "$LOCKSTEP"], "args": {"period_ms": 10}},
+            "echo": {"cmd": [sys.executable, str(ECHO)]},
+        },
+        "wires": [["talker.uart", "echo.rx", {"baud": 115200}]],
+        "signals": [["talker.speed", "echo.speed"]],
+    }
+    topo.update(over)
+    p = tmp / "topo.yaml"
+    p.write_text(yaml.safe_dump(topo, sort_keys=False))
+    return p
+
+
+def run(topo: Path, run_dir: Path, *extra) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, str(KERNEL), str(topo), "--run-dir", str(run_dir), "--overwrite", *extra],
+                          capture_output=True, text=True, timeout=120)
+
+
+def events(run_dir: Path) -> list[dict]:
+    return [json.loads(l) for l in (run_dir / "events.ndjson").read_text().splitlines()]
+
+
+def test_run_directory_passes_the_checker(tmp_path):
+    r = run(topology(tmp_path), tmp_path / "run")
+    assert r.returncode == 0, r.stderr
+    result = json.loads((tmp_path / "run" / "result.json").read_text())
+    assert result["verdict"] == "pass" and result["simulation_time_ns"] == 50_000_000
+    assert result["deterministic"] is True and result["metrics"]["steps"]["value"] == 50
+    assert result["metrics"]["late_stamps"]["value"] == 0
+    c = subprocess.run([sys.executable, str(CHECK), "run-dir", str(tmp_path / "run")], capture_output=True, text=True)
+    assert c.returncode == 0, c.stdout + c.stderr
+    caps = json.loads((tmp_path / "run" / "capabilities.json").read_text())
+    assert caps["nodes"]["1"]["name"] == "talker" and caps["nodes"]["2"]["ports"] == {"rx": "serial"}
+
+
+def test_serial_bytes_are_paced_at_the_baud_rate(tmp_path):
+    r = run(topology(tmp_path), tmp_path / "run")
+    assert r.returncode == 0, r.stderr
+    evs = events(tmp_path / "run")
+    sent = [e for e in evs if e["type"] == "serial" and e["node"] == 1]
+    got = [e for e in evs if e["type"] == "log" and e["node"] == 2 and e["line"].startswith("rx ")]
+    # the fifth line is written at the run's end and never arrives
+    assert len(sent) == 5 and len(got) == 4
+    for s, g in zip(sent, got):
+        n = len(bytes.fromhex(s["data"]))
+        fields = dict(kv.split("=") for kv in g["line"].split()[2:])
+        # the line was written at the slice end T, so it starts on the wire at T: the first byte
+        # is complete one byte time later, the last n byte times later
+        assert int(fields["t"]) == s["t"] + BYTE_NS
+        assert int(fields["t_end"]) == s["t"] + n * BYTE_NS
+        assert g["t"] == int(fields["t"])
+    # and the echo comes back on the wire one slice after it arrived
+    back = [e for e in evs if e["type"] == "serial" and e["node"] == 2]
+    assert back and back[0]["t"] == sent[0]["t"] + 1_000_000
+
+
+def test_signals_are_routed_under_the_sinks_name(tmp_path):
+    r = run(topology(tmp_path, signals=[["talker.speed", "echo.speed"]]), tmp_path / "run")
+    assert r.returncode == 0, r.stderr
+    logs = [e for e in events(tmp_path / "run") if e["type"] == "log" and e["line"].startswith("signal speed=")]
+    assert len(logs) == 49  # one per slice; the last slice's signal arrives after the run ends
+    assert logs[0]["t"] == 1_000_000  # delivered at the end of the slice that produced it
+
+
+def test_wake_bounds_the_slice(tmp_path):
+    # a 5 ms slice and a talker that wants waking every 7 ms: slices end at the earlier of the
+    # two, measured from the previous slice's end, and the run's end cuts the last one
+    topo = topology(tmp_path, slice_us=5_000, until_ms=30)
+    t = yaml.safe_load(topo.read_text())
+    t["nodes"]["talker"]["args"] = {"period_ms": 7}
+    topo.write_text(yaml.safe_dump(t, sort_keys=False))
+    r = run(topo, tmp_path / "run")
+    assert r.returncode == 0, r.stderr
+    steps = [json.loads(l) for l in (tmp_path / "run" / "session.ndjson").read_text().splitlines()]
+    ts = sorted({m["t"] for m in steps if m["type"] == "step"})
+    assert ts == [5_000_000, 7_000_000, 12_000_000, 14_000_000, 19_000_000, 21_000_000, 26_000_000, 28_000_000, 30_000_000]
+
+
+def test_two_runs_are_identical_and_compare_finds_a_divergence(tmp_path):
+    topo = topology(tmp_path)
+    assert run(topo, tmp_path / "a").returncode == 0
+    assert run(topo, tmp_path / "b", "--compare", str(tmp_path / "a" / "session.ndjson")).returncode == 0
+    assert (tmp_path / "a" / "events.ndjson").read_bytes() == (tmp_path / "b" / "events.ndjson").read_bytes()
+    assert json.loads((tmp_path / "b" / "result.json").read_text())["session_compare"] == {"identical": True, "first_divergence": None}
+    bad = tmp_path / "bad.ndjson"
+    lines = (tmp_path / "a" / "session.ndjson").read_text().splitlines()
+    lines[7] = lines[7].replace('"out":[', '"out":[{"type":"log","t":0,"line":"x"},', 1)
+    bad.write_text("\n".join(lines) + "\n")
+    r = run(topo, tmp_path / "c", "--compare", str(bad))
+    assert r.returncode == 1 and "DIVERGES: line 8" in r.stderr
+    assert json.loads((tmp_path / "c" / "result.json").read_text())["session_compare"]["identical"] is False
+
+
+def test_a_wire_to_an_undeclared_port_is_a_config_error(tmp_path):
+    r = run(topology(tmp_path, wires=[["talker.uart", "echo.nope", {"baud": 9600}]]), tmp_path / "run")
+    assert r.returncode == 2
+    assert "declares no port 'nope'" in r.stderr
+    assert json.loads((tmp_path / "run" / "result.json").read_text())["termination_reason"] == "invalid_config"
+
+
+def test_a_serial_wire_without_a_baud_is_a_config_error(tmp_path):
+    r = run(topology(tmp_path, wires=[["talker.uart", "echo.rx"]]), tmp_path / "run")
+    assert r.returncode == 2 and "needs a baud" in r.stderr
+
+
+def test_a_node_that_dies_is_a_simulator_error(tmp_path):
+    topo = topology(tmp_path)
+    t = yaml.safe_load(topo.read_text())
+    t["nodes"]["echo"] = {"cmd": [sys.executable, "-c", "import sys; sys.stdin.readline(); sys.exit(3)"]}
+    topo.write_text(yaml.safe_dump(t, sort_keys=False))
+    r = run(topo, tmp_path / "run")
+    assert r.returncode == 4, r.stderr
+    assert "node echo" in r.stderr and "exited with 3" in r.stderr
+    result = json.loads((tmp_path / "run" / "result.json").read_text())
+    assert result["termination_reason"] == "simulator_error" and result["exit_code"] == 4

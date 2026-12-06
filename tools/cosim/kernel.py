@@ -283,8 +283,10 @@ def sha256_of(path: Path) -> str:
 
 class Kernel:
     def __init__(self, topo: dict, run_dir: Path, until_ns: Optional[int], wall_timeout_s: Optional[float],
-                 compare: Optional[Path] = None, connect_timeout_s: float = 60.0, reply_timeout_s: Optional[float] = 60.0):
+                 compare: Optional[Path] = None, connect_timeout_s: float = 60.0, reply_timeout_s: Optional[float] = 60.0,
+                 record_session: bool = True):
         self.topo = topo
+        self.record_session = record_session
         self.reply_timeout_s = reply_timeout_s
         self.run_dir = run_dir
         self.slice_ns = int(topo["slice_us"]) * 1000
@@ -337,8 +339,11 @@ class Kernel:
         self.events_f.write(json.dumps(rec, separators=(",", ":")) + "\n")
 
     def session(self, direction: str, node: Node, msg: dict) -> None:
+        if self.session_f is None and self.compare_f is None:
+            return
         line = json.dumps({"dir": direction, "node": node.name, **msg}, separators=(",", ":"))
-        self.session_f.write(line + "\n")
+        if self.session_f is not None:
+            self.session_f.write(line + "\n")
         if self.compare_f is not None and self.divergence is None:
             ref = self.compare_f.readline()
             self.compare_line += 1
@@ -523,7 +528,7 @@ class Kernel:
         """Returns (verdict, termination_reason, exit_code)."""
         self.run_dir.mkdir(parents=True, exist_ok=True)
         self.events_f = open(self.run_dir / "events.ndjson", "w")
-        self.session_f = open(self.run_dir / "session.ndjson", "w")
+        self.session_f = open(self.run_dir / "session.ndjson", "w") if self.record_session else None
         reason, verdict, code, error = "completed", "pass", 0, None
         try:
             self.hello()
@@ -592,8 +597,8 @@ class Kernel:
             "exit_code": code, "seed": self.topo["seed"], "deterministic": deterministic,
             "simulation_time_ns": self.t, "wall_ms": wall_ms, "nodes": len(self.nodes),
             "firmware": firmware, "conditions": [], "metrics": metrics,
-            "artifacts": {"events": "events.ndjson", "session": "session.ndjson",
-                          "config": "config.effective.yaml", "replay": "scenario.replay.yaml"},
+            "artifacts": {"events": "events.ndjson", "config": "config.effective.yaml", "replay": "scenario.replay.yaml",
+                          **({"session": "session.ndjson"} if self.record_session else {})},
         }
         if error:
             result["error"] = error
@@ -658,6 +663,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--connect-timeout-s", type=float, default=60.0, help="how long a connecting node may take")
     ap.add_argument("--reply-timeout-s", type=float, default=60.0, help="how long a node may take to answer one step (csim: CSIM_EXT_TIMEOUT_MS); 0 = for ever")
     ap.add_argument("--compare", type=Path, help="a session.ndjson from an earlier run; report the first divergence")
+    ap.add_argument("--no-session", action="store_true", help="do not write session.ndjson (every message both ways; "
+                    "it is larger than events.ndjson); --compare still works without it")
     a = ap.parse_args(argv)
     try:
         topo = load_topology(a.topology)
@@ -672,7 +679,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             return 2
         shutil.rmtree(a.run_dir)
     k = Kernel(topo, a.run_dir, until_ns, a.wall_timeout_s, a.compare, a.connect_timeout_s,
-               a.reply_timeout_s if a.reply_timeout_s > 0 else None)
+               a.reply_timeout_s if a.reply_timeout_s > 0 else None, record_session=not a.no_session)
     verdict, reason, code = k.run()
     cmp_note = ""
     if a.compare is not None:

@@ -20,6 +20,7 @@ Topology:
       esp:   {cmd: [python3, talker.py, --lockstep, $LOCKSTEP]}
       orin:  {cmd: [python3, echo.py], firmware: [path, ...]}
     wires:                       # port <-> port, both ends declared with the same kind
+                                 # (a CAN frame's arbitration id is `can_id`: events never carry `id`)
       - [esp.uart0, orin.rover-uart, {baud: 115200}]       # serial: paced at the baud rate
       - [mcb.can_left_leg, world.can_left_leg, {delay_us: 0}]  # can/eth: delivered whole
     signals:                     # out -> in, by name; the sink may call it differently

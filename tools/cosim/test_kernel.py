@@ -170,3 +170,34 @@ def test_a_peer_written_for_csim_runs_unchanged(tmp_path):
     assert any(e["type"] == "log" and e["line"].startswith("jammer up") for e in evs)
     result = json.loads((tmp_path / "run" / "result.json").read_text())
     assert result["metrics"]["exchanges"]["value"] == {"jam": 3}  # stepped only at its wakes
+
+
+ETH = HERE / "examples" / "ethnode.py"
+
+
+def test_eth_frames_are_serialised_in_order_at_the_link_rate(tmp_path):
+    """Two Ethernet nodes on a 100 Mbit/s point-to-point wire with a 5 µs delay: a burst of three
+    64-byte frames stamped at the same instant arrives in order, each complete (64 + 20) × 8 bits
+    after the previous one, the first one frame time plus the delay after the slice end."""
+    topo = topology(tmp_path, until_ms=20, wires=[["a.eth0", "b.eth0", {"rate_bps": 100e6, "overhead_bytes": 20, "delay_us": 5}]],
+                    signals=[])
+    t = yaml.safe_load(topo.read_text())
+    t["nodes"] = {"a": {"cmd": [sys.executable, str(ETH)], "args": {"send_at_ms": [3, 10], "burst": 3, "len": 64}},
+                  "b": {"cmd": [sys.executable, str(ETH)], "args": {"send_at_ms": [7], "burst": 1, "len": 1514}}}
+    topo.write_text(yaml.safe_dump(t, sort_keys=False))
+    r = run(topo, tmp_path / "run")
+    assert r.returncode == 0, r.stderr
+    evs = events(tmp_path / "run")
+    rx_b = [e["line"] for e in evs if e["type"] == "log" and e["node"] == 2]
+    rx_a = [e["line"] for e in evs if e["type"] == "log" and e["node"] == 1]
+    frame_ns = (64 + 20) * 8 * 1_000_000_000 // 100_000_000   # 6720 ns per 64-byte frame
+    t0 = 3_000_000 + 5_000
+    assert rx_b[:3] == [f"rx #0 len=64 t={t0 + frame_ns}", f"rx #1 len=64 t={t0 + 2 * frame_ns}", f"rx #2 len=64 t={t0 + 3 * frame_ns}"]
+    assert rx_b[3].startswith("rx #3 len=64 t=10")
+    big_ns = (1514 + 20) * 8 * 1_000_000_000 // 100_000_000
+    assert rx_a == [f"rx #0 len=1514 t={7_000_000 + 5_000 + big_ns}"]
+    result = json.loads((tmp_path / "run" / "result.json").read_text())
+    wire = result["metrics"]["wires"]["value"]["a.eth0<->b.eth0"]
+    assert wire == {"kind": "eth", "bytes": {"a": 6 * 64, "b": 1514}, "frames": {"a": 6, "b": 1}}
+    c = subprocess.run([sys.executable, str(CHECK), "run-dir", str(tmp_path / "run")], capture_output=True, text=True)
+    assert c.returncode == 0, c.stdout + c.stderr

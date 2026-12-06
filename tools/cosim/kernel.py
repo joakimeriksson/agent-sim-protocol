@@ -23,6 +23,7 @@ Topology:
                                  # (a CAN frame's arbitration id is `can_id`: events never carry `id`)
       - [esp.uart0, orin.rover-uart, {baud: 115200}]       # serial: paced at the baud rate
       - [mcb.can_left_leg, world.can_left_leg, {delay_us: 0}]  # can/eth: delivered whole
+      - [mcb.eth0, head.eth0, {rate_bps: 1e9, overhead_bytes: 20}]  # eth: serialised in order at the rate
     signals:                     # out -> in, by name; the sink may call it differently
       - [world.speed, esp.speed]
 
@@ -35,7 +36,10 @@ A node stamps its outputs in [T_prev, T] (at or after the previous done.t, as cs
 a stamp outside is clamped into it and counted as `late_stamps`.
 Serial bytes arrive at the line rate (10 bits per byte at the wire's baud, one line per
 direction), coalesced per step into one `serial` input with `t` (first byte complete) and
-`t_end` (last). Frames and signals arrive at max(stamp, T_k) plus the wire's `delay_us`.
+`t_end` (last). Frames and signals arrive at max(stamp, T_k) plus the wire's `delay_us`; a frame
+wire with `rate_bps` serialises frames one at a time per direction, in order, each complete at
+the receiver after (len + overhead_bytes) × 8 bits at that rate. A wire is point to point and
+loses nothing; a shared medium with loss and range is `tools/cosim/medium.py` (N2), not a wire.
 
 Exit codes follow SPEC.md: 0 pass, 2 the topology or a node's declaration is invalid, 4 a node
 failed (closed the connection, exited, sent something malformed), 6 the wall timeout.
@@ -206,6 +210,8 @@ class Wire:
     b: tuple[str, str]
     kind: str = ""
     baud: Optional[int] = None
+    rate_bps: Optional[int] = None   # frames: serialisation at this rate, in order per direction
+    overhead_bytes: int = 0          # frames: bytes on the wire beyond the data (eth: 20 for preamble, SFD and gap)
     delay_ns: int = 0
     pace: bool = True
     line_free: dict = field(default_factory=dict)   # direction (src node) -> ns the line is busy until
@@ -306,6 +312,8 @@ class Kernel:
                 raise ConfigError(f"wires: options must be a mapping, got {opts!r}")
             wire = Wire(_endpoint(w[0], "wires"), _endpoint(w[1], "wires"),
                         baud=opts.get("baud"), delay_ns=int(opts.get("delay_us", 0)) * 1000,
+                        rate_bps=int(float(opts["rate_bps"])) if opts.get("rate_bps") else None,
+                        overhead_bytes=int(opts.get("overhead_bytes", 0)),
                         pace=bool(opts.get("pace", True)))
             for end in (wire.a, wire.b):
                 if end in self.wire_of:
@@ -450,7 +458,17 @@ class Kernel:
                     self._deliver(dst, arrival, {"type": "serial", "port": dst_port, "data": data.hex()})
             else:
                 wire.frames[node.name] = wire.frames.get(node.name, 0) + 1
+                data = bytes.fromhex(ev.get("data", "")) if isinstance(ev.get("data"), str) else b""
+                wire.bytes[node.name] = wire.bytes.get(node.name, 0) + len(data)
                 fr = {k: v for k, v in ev.items() if k not in ("t", "node", "seq", "port")}
+                if wire.rate_bps:
+                    # one frame at a time per direction, in order: it starts when the wire is free
+                    # and the previous frame of this direction is through, and is complete at the
+                    # receiver after its bits (plus the kind's overhead) at the link rate
+                    start = max(arrival - wire.delay_ns, wire.line_free.get(node.name, 0))
+                    end = start + ((len(data) + wire.overhead_bytes) * 8 * 1_000_000_000) // wire.rate_bps
+                    wire.line_free[node.name] = end
+                    arrival = end + wire.delay_ns
                 self._deliver(dst, arrival, dict(fr, port=dst_port))
         elif kind == "signal":
             name = str(ev.get("name", ""))
@@ -590,7 +608,7 @@ class Kernel:
             wires[key] = {"kind": w.kind, "bytes": dict(w.bytes), "frames": dict(w.frames)}
         if wires:
             metrics["wires"] = {"unit": "count", "value": wires,
-                                "definition": "per wire, bytes (serial) or frames (can, eth) carried per source node"}
+                                "definition": "per wire, bytes and frames (can, eth) carried per source node"}
         result = {
             "protocol": PROTOCOL, "simulator": SIMULATOR, "version": version,
             "run_dir": str(self.run_dir), "verdict": verdict, "termination_reason": reason,
@@ -624,7 +642,7 @@ class Kernel:
                               + ("" if deterministic else "; a node declared itself non-deterministic in hello"),
             },
             "limitations": {"stubs": [], "unmodelled": [
-                "wires carry bytes at 10 bits per byte at the wire's baud and frames whole after delay_us; no errors, no arbitration, no collisions"],
+                "wires are point to point and lossless: bytes at 10 bits per byte at the wire's baud, frames whole, in order, serialised at rate_bps when given, after delay_us; no errors, no arbitration, no collisions"],
                 "notes": [f"node {n.index} is {n.name!r}" for n in self.nodes.values()]
                          + ["an output known at the end of slice k is delivered in slice k+1 at max(arrival, T_k): every wire carries up to one slice of delay"]},
             "nodes": nodes_decl,

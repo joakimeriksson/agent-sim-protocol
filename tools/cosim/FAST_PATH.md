@@ -56,6 +56,11 @@ Little-endian; every record starts on an 8-byte boundary and is padded to a mult
     json    kind 7  the message as JSON text to the end of the record (anything else: log, script,
                     reset, an output with fields layout 1 does not have)
 
+A `step` or `done` header's `len` covers only its own fixed part (16 or 24 bytes); its `n` records
+follow, each padded to 8; the message's whole length is what the ring's head says. A step's
+records are its inputs in the kernel's order (the order of its JSON `in`), a done's its outputs in
+the order of its JSON `out`.
+
 Every record maps to exactly one JSON message or event and back; that mapping, not the bytes, is
 what the logs record. A new field or kind is layout 2; layout 1 never changes once released.
 

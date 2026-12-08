@@ -16,6 +16,9 @@ when both do. Until then the schemas under `schema/` are the intended shape, not
 | conditions, closed set | provisional (`log_contains`) | none |
 | metrics | provisional (`radio_time_in_state`, `cpu_time_in_state`, `radio_duty_cycle`, per node; scenario `sequence` and `latency` over console lines; branch `feat/agent-m4-state-timing`) | none |
 | several seeds, `aggregate.json` | provisional (`--seeds`, recorded over the chain scenario) | none |
+| state timing accuracy | provisional (CC2538 radio within 1.4 rtimer ticks of the firmware's energest per 10 s; CC2420 and Nordic exact at the chip's state change) | none |
+| session (`hello` … `terminate`) | none | none |
+| `cancel`, `wall_ms` | none | none |
 
 A third producer, **roversim** (the Waveshare UGV Rover: esp32sim and sbc-emu wired together
 inside a physics model, `conformance/vectors/roversim/`), records the run directory, `log` events
@@ -23,9 +26,6 @@ from both computers, `expect` conditions and metrics with definitions from a fre
 composite with `deterministic: false`; its `pose` event type is its own (W-E3). It is evidence
 that the shape fits a simulator that is several processes on sockets, not that any concept is
 stable.
-| state timing accuracy | provisional (CC2538 radio within 1.4 rtimer ticks of the firmware's energest per 10 s; CC2420 and Nordic exact at the chip's state change) | none |
-| session (`hello` … `terminate`) | none | none |
-| `cancel`, `wall_ms` | none | none |
 
 ## Purpose
 

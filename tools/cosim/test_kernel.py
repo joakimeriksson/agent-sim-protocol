@@ -201,3 +201,31 @@ def test_eth_frames_are_serialised_in_order_at_the_link_rate(tmp_path):
     assert wire == {"kind": "eth", "bytes": {"a": 6 * 64, "b": 1514}, "frames": {"a": 6, "b": 1}}
     c = subprocess.run([sys.executable, str(CHECK), "run-dir", str(tmp_path / "run")], capture_output=True, text=True)
     assert c.returncode == 0, c.stdout + c.stderr
+
+
+def test_whole_rounds_end_on_the_slice_grid(tmp_path):
+    # rounds: whole. The same 5 ms slice and 7 ms talker as above: a wake no longer cuts a
+    # slice; it only makes the talker due in the slice that holds it, and the talker runs that
+    # moment itself inside the step. Every step ends on the 5 ms grid, and slices nobody is due
+    # in are skipped.
+    topo = topology(tmp_path, slice_us=5_000, until_ms=30, rounds="whole")
+    t = yaml.safe_load(topo.read_text())
+    t["nodes"]["talker"]["args"] = {"period_ms": 7}
+    topo.write_text(yaml.safe_dump(t, sort_keys=False))
+    r = run(topo, tmp_path / "run")
+    assert r.returncode == 0, r.stderr
+    steps = [json.loads(l) for l in (tmp_path / "run" / "session.ndjson").read_text().splitlines()]
+    ts = [(m["node"], m["t"]) for m in steps if m["type"] == "step"]
+    assert ts and all(t % 5_000_000 == 0 for _, t in ts), ts
+    assert ("talker", 10_000_000) in ts and ("talker", 5_000_000) not in ts
+    assert yaml.safe_load((tmp_path / "run" / "config.effective.yaml").read_text())["rounds"] == "whole"
+    # the bytes still reach the echo node, a slice later at most
+    assert any(e["type"] == "serial" and e["node"] == 2 for e in events(tmp_path / "run"))
+    # repeatable
+    r2 = run(topo, tmp_path / "run2")
+    assert r2.returncode == 0 and (tmp_path / "run" / "events.ndjson").read_bytes() == (tmp_path / "run2" / "events.ndjson").read_bytes()
+
+
+def test_rounds_must_be_wake_or_whole(tmp_path):
+    r = run(topology(tmp_path, rounds="sometimes"), tmp_path / "run")
+    assert r.returncode == 2 and "rounds must be" in r.stderr

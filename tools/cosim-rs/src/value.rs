@@ -143,6 +143,12 @@ impl Value {
     pub fn str(s: &str) -> Value {
         Value::Str(Str::new(s))
     }
+    pub fn as_str_bytes_opt(&self) -> Option<&[u8]> {
+        match self {
+            Value::Str(s) => Some(s.as_bytes()),
+            _ => None,
+        }
+    }
     pub fn is_str(&self, s: &str) -> bool {
         matches!(self, Value::Str(x) if x.eq_str(s))
     }

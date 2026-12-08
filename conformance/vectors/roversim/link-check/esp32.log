@@ -1,0 +1,6 @@
+[emu] ros-driver: waiting for the simulation at 127.0.0.1:5610
+[emu] ROM loaded from /Users/joakimeriksson/.espressif/tools/esp-rom-elfs/20241011/esp32_rev300_rom.elf
+[emu] ROM boot from reset vector 0x40000400
+[emu] UART0 on tcp 127.0.0.1:5511: connect with socket://127.0.0.1:5511
+[uart0-tcp] client 127.0.0.1:61976 connected
+[emu] ros-driver: simulation connected at 127.0.0.1:5610

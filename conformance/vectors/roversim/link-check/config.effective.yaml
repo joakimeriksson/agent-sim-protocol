@@ -1,0 +1,27 @@
+# the launch as it was (JSON, which is YAML); scripts/agent-run.py --scenario reads it back
+{
+  "simulator": "roversim",
+  "script": "scripts/link-check.txt",
+  "timeout_s": 300,
+  "esp32": {
+    "emulator": "esp32sim",
+    "board": "waveshare-ros-driver",
+    "firmware": "factory",
+    "uart_tcp": "127.0.0.1:5511",
+    "sim_link": "127.0.0.1:5610"
+  },
+  "orin": {
+    "emulator": "sbc-emu",
+    "board": "jetson-orin-nano-4gb",
+    "rover_uart": "127.0.0.1:5510"
+  },
+  "world": {
+    "physics": "viewer/sim.py",
+    "http": "127.0.0.1:8010"
+  },
+  "versions": {
+    "roversim": "5d36bde-dirty",
+    "esp32sim": "v0.4.0-148-g84d5cade-dirty",
+    "sbc-emu": "v0.1.0-104-ge3338bd"
+  }
+}

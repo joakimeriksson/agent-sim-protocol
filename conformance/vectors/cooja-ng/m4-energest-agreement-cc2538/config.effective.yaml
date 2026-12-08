@@ -1,0 +1,34 @@
+# effective configuration of this run, written by cooja-ng 0.5.0
+# from: configs/energest-agreement-cc2538dk.yaml
+
+version: 2
+title: "Energest agreement: CC2538DK rpl-udp with simple-energest"
+timeout_ms: 125000
+seed: 42          # same seed => byte-identical run
+startup_delay_ms: 1000
+
+medium:
+  type: udgm
+  tx_range: 55.0           # metres
+  interference_range: 110.0
+  success_ratio_tx: 1.0
+  success_ratio_rx: 1.0
+
+plugins:
+  - energest
+
+energest:
+  trace: energest-trace.csv
+
+mote_types:
+  - { name: server, kind: emulated-elf, cpu: arm, soc: cc2538, board: cc2538dk, firmware: /Users/joakimeriksson/work/csim-agent-m4/firmware/cc2538dk/udp-server-energest.cc2538dk }
+  - { name: client, kind: emulated-elf, cpu: arm, soc: cc2538, board: cc2538dk, firmware: /Users/joakimeriksson/work/csim-agent-m4/firmware/cc2538dk/udp-client-energest.cc2538dk }
+
+nodes:
+  - { type: server, id: 1, x: 0.0, y: 0.0 }
+  - { type: client, id: 2, x: 30.0, y: 0.0 }
+
+test:
+  validators:
+    - { pattern: "Received response", node: 2, min_count: 1 }
+    - { pattern: "Period summary", node: 2, min_count: 10 }

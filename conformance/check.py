@@ -6,6 +6,7 @@
     check.py events FILE              validate an events.ndjson
     check.py replay FILE              validate a scenario.replay.yaml
     check.py run-dir DIR              all of the above for one run directory, plus the cross-file rules
+    check.py aggregate DIR            a multi-seed run: aggregate.json and every seed's run directory
     check.py manifest DIR             validate a run directory and emit artifact sizes + SHA-256
     check.py vectors [ROOT]           every recorded vector under conformance/vectors must pass,
                                       every negative vector must fail with the rule it names
@@ -32,7 +33,7 @@ from referencing import Registry, Resource
 
 HERE = Path(__file__).resolve().parent
 SCHEMA_DIR = HERE.parent / "schema"
-SCHEMAS = ["envelope", "capabilities", "conditions", "result", "events", "replay"]
+SCHEMAS = ["envelope", "capabilities", "conditions", "result", "events", "replay", "aggregate"]
 
 SUPPORTED_PROTOCOLS = {"agent-sim/0.3"}   # the versions this checker ships schemas for
 
@@ -190,10 +191,24 @@ def check_result(doc: Any, rep: Report) -> None:
         rep.error("R10", "a metric expect entry is followed by a non-metric one; metrics are trailing")
 
 
-def check_events(lines: Iterable[str], rep: Report) -> list:
+def _count_regressions(events: list) -> int:
+    """Steps backwards in t within a node, the way event_time_regressions counts them."""
+    last_t: dict = {}
+    n = 0
+    for ev in events:
+        node = ev["node"]
+        if node in last_t and ev["t"] < last_t[node]:
+            n += 1
+        else:
+            last_t[node] = ev["t"]
+    return n
+
+
+def check_events(lines: Iterable[str], rep: Report, declared_regressions: int = 0) -> list:
     events = []
     last_t: dict = {}
     last_seq = -1
+    regressions = 0
     for n, line in enumerate(lines, 1):
         line = line.strip()
         if not line:
@@ -206,11 +221,17 @@ def check_events(lines: Iterable[str], rep: Report) -> list:
         if not _schema_errors("events", ev, rep, "S-EVT", where=f"line {n} "):
             continue
         events.append(ev)
-        # E1: t non-decreasing per node
+        # E1: t non-decreasing per node.  A simulator may declare steps backwards in
+        # result.json (event_time_regressions); up to that many are allowed, undeclared
+        # ones are errors.  The count is checked against the declaration by check_run_dir.
         node = ev["node"]
         if node in last_t and ev["t"] < last_t[node]:
-            rep.error("E1", f"line {n}: t={ev['t']} goes backwards for node {node} (previous {last_t[node]})")
-        last_t[node] = ev["t"]
+            regressions += 1
+            if regressions > declared_regressions:
+                rep.error("E1", f"line {n}: t={ev['t']} goes backwards for node {node} (previous {last_t[node]}); "
+                                f"{declared_regressions} declared in result.json")
+        else:
+            last_t[node] = ev["t"]
         # E2: seq strictly increasing across the whole stream
         if ev["seq"] <= last_seq:
             rep.error("E2", f"line {n}: seq={ev['seq']} not greater than previous {last_seq}")
@@ -282,9 +303,15 @@ def check_run_dir(run_dir: Path, rep: Report) -> None:
     events_rel = result["artifacts"]["events"]
     replay_rel = result["artifacts"]["replay"]
     events = []
+    declared = int(result.get("event_time_regressions", 0) or 0)
     if (run_dir / events_rel).exists():
         with open(run_dir / events_rel, encoding="utf-8") as f:
-            events = check_events(f, rep)
+            events = check_events(f, rep, declared)
+        # R12: the declaration is exact — a result must not claim more steps backwards
+        # than the file has either
+        actual = _count_regressions(events)
+        if actual != declared:
+            rep.error("R12", f"result.json declares {declared} event_time_regressions, events.ndjson has {actual}")
     replay = _read(run_dir / replay_rel, rep) if (run_dir / replay_rel).exists() else None
     if replay is not None:
         check_replay(replay, rep)
@@ -326,14 +353,14 @@ def check_run_dir(run_dir: Path, rep: Report) -> None:
     # An action recorded with applied: false never happened, so it has no event.
     if replay is not None:
         ev_seqs = sorted(ev["action_seq"] for ev in events if ev.get("type") == "action")
-        rp_seqs = sorted(a["action_seq"] for a in replay["actions"] if a.get("applied", True))
+        rp_seqs = sorted(a["action_seq"] for a in replay.get("actions", []) if a.get("applied", True))
         if ev_seqs != rp_seqs:
             rep.error("D4", f"action_seq differ: events {ev_seqs} vs replay {rp_seqs}")
         else:
             event_actions = {
                 ev["action_seq"]: ev for ev in events if ev.get("type") == "action"
             }
-            for action in replay["actions"]:
+            for action in replay.get("actions", []):
                 if not action.get("applied", True):
                     continue
                 event = event_actions[action["action_seq"]]
@@ -442,6 +469,71 @@ def artifact_manifest(run_dir: Path, rep: Report) -> dict:
 
 # ---------------------------------------------------------------- vectors
 
+def _leaf_lengths(value, out: list) -> None:
+    """Collect the per_seed lengths of every aggregated numeric leaf."""
+    if isinstance(value, dict):
+        if set(value) >= {"mean", "min", "max", "per_seed"} and isinstance(value["per_seed"], list):
+            out.append(len(value["per_seed"]))
+            return
+        for v in value.values():
+            _leaf_lengths(v, out)
+
+
+def check_aggregate(agg_dir: Path, rep: Report) -> None:
+    """A multi-seed run: aggregate.json plus one run directory per seed."""
+    path = agg_dir / "aggregate.json"
+    if not path.exists():
+        rep.error("A0", "aggregate.json missing")
+        return
+    agg = _read(path, rep)
+    if agg is None:
+        return
+    if not _schema_errors("aggregate", agg, rep, "S-AGG"):   # False = errors recorded
+        return
+    seeds = agg["seeds"]
+    # A1: every seed's run directory exists under this one and is itself a valid run directory
+    verdicts, codes = [], []
+    for s in seeds:
+        d = agg_dir / s["run_dir"]
+        try:
+            d.resolve().relative_to(agg_dir.resolve())
+        except ValueError:
+            rep.error("A1", f"seed {s['seed']}: run_dir {s['run_dir']!r} escapes the aggregate's directory")
+            continue
+        if not d.is_dir():
+            rep.error("A1", f"seed {s['seed']}: run_dir {s['run_dir']!r} does not exist")
+            continue
+        inner = Report(f"seed-{s['seed']}")
+        check_run_dir(d, inner)
+        for rule, msg in inner.errors:
+            rep.error(rule, f"seed {s['seed']}: {msg}")
+        res = _read(d / "result.json", Report("r")) if (d / "result.json").exists() else None
+        if res is not None:
+            # A2: the listed verdict and exit code are the seed's own
+            if res.get("verdict") != s["verdict"]:
+                rep.error("A2", f"seed {s['seed']}: aggregate says {s['verdict']}, result.json says {res.get('verdict')}")
+            if res.get("exit_code") != s["exit_code"]:
+                rep.error("A2", f"seed {s['seed']}: aggregate exit_code {s['exit_code']}, result.json {res.get('exit_code')}")
+        verdicts.append(s["verdict"])
+        codes.append(s["exit_code"])
+    # A3: the verdict is pass only when every seed passed; fail when any failed
+    want = "pass" if all(v == "pass" for v in verdicts) else ("fail" if "fail" in verdicts else "inconclusive")
+    if verdicts and agg["verdict"] != want:
+        rep.error("A3", f"verdict {agg['verdict']!r} does not follow the seeds {verdicts} (expected {want!r})")
+    # A4: the exit code is 0 only when every seed's is, else the first failing seed's
+    nonzero = [c for c in codes if c != 0]
+    want_code = nonzero[0] if nonzero else 0
+    if codes and agg["exit_code"] != want_code:
+        rep.error("A4", f"exit_code {agg['exit_code']} does not follow the seeds {codes} (expected {want_code})")
+    # A5: every aggregated leaf has one value per seed
+    for name, m in agg["metrics"].items():
+        lengths: list = []
+        _leaf_lengths(m.get("value"), lengths)
+        bad = [n for n in lengths if n != len(seeds)]
+        if bad:
+            rep.error("A5", f"metric {name}: per_seed has {bad[0]} values for {len(seeds)} seeds")
+
+
 def check_vectors(root: Path) -> list:
     reports = []
     for sim_dir in sorted(p for p in root.iterdir() if p.is_dir()):
@@ -461,7 +553,10 @@ def check_vectors(root: Path) -> list:
             else:
                 if not meta or "source" not in meta:
                     rep.error("META", "vector needs meta.json with 'source' (hand-written | recorded)")
-                check_run_dir(vec, rep)
+                if (vec / "aggregate.json").exists():
+                    check_aggregate(vec, rep)
+                else:
+                    check_run_dir(vec, rep)
                 if meta and meta.get("source") == "hand-written":
                     rep.warn("W-META", "hand-written vector: not evidence that a simulator emits this")
             reports.append(rep)
@@ -478,6 +573,8 @@ def _dispatch(path: Path, rep: Report) -> None:
         doc = _read(path, rep)
         if doc is not None:
             check_result(doc, rep)
+    elif kind == "aggregate.json":
+        check_aggregate(path.parent, rep)
     elif kind.endswith(".ndjson"):
         with open(path, encoding="utf-8") as f:
             check_events(f, rep)
@@ -497,6 +594,7 @@ def main(argv=None) -> int:
     for c in ("capabilities", "result", "events", "replay"):
         sub.add_parser(c).add_argument("file", type=Path)
     sub.add_parser("run-dir").add_argument("dir", type=Path)
+    sub.add_parser("aggregate", help="check a multi-seed run: aggregate.json and every seed's run directory").add_argument("dir", type=Path)
     sub.add_parser("vectors").add_argument("root", type=Path, nargs="?", default=HERE / "vectors")
     manifest_parser = sub.add_parser("manifest", help="write a SHA-256 manifest for a run directory")
     manifest_parser.add_argument("dir", type=Path)
@@ -530,12 +628,15 @@ def main(argv=None) -> int:
             sys.stdout.write(rendered)
         return 0
 
-    rep = Report(str(args.dir if args.cmd == "run-dir" else args.file))
-    if args.cmd == "run-dir":
+    rep = Report(str(args.dir if args.cmd in ("run-dir", "aggregate") else args.file))
+    if args.cmd in ("run-dir", "aggregate"):
         if not args.dir.is_dir():
             print(f"no such directory: {args.dir}", file=sys.stderr)
             return 2
-        check_run_dir(args.dir, rep)
+        if args.cmd == "run-dir":
+            check_run_dir(args.dir, rep)
+        else:
+            check_aggregate(args.dir, rep)
     else:
         if not args.file.is_file():
             print(f"no such file: {args.file}", file=sys.stderr)

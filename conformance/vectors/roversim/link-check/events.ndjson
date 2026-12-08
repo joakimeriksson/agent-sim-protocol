@@ -1,0 +1,495 @@
+{"type":"mote_added","t":0,"node":1,"seq":0}
+{"type":"mote_added","t":0,"node":2,"seq":1}
+{"type":"mote_added","t":0,"node":3,"seq":2}
+{"type":"log","t":4119125,"node":2,"seq":3,"line":"[emu] ros-driver: waiting for the simulation at 127.0.0.1:5610"}
+{"type":"log","t":5662333,"node":2,"seq":4,"line":"[emu] ROM loaded from /Users/joakimeriksson/.espressif/tools/esp-rom-elfs/20241011/esp32_rev300_rom.elf"}
+{"type":"log","t":5975083,"node":2,"seq":5,"line":"[emu] ROM boot from reset vector 0x40000400"}
+{"type":"log","t":6009166,"node":2,"seq":6,"line":"[emu] UART0 on tcp 127.0.0.1:5511: connect with socket://127.0.0.1:5511"}
+{"type":"log","t":39600083,"node":2,"seq":7,"line":"[uart0-tcp] client 127.0.0.1:61976 connected"}
+{"type":"pose","t":51206583,"node":3,"seq":8,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":150847625,"node":3,"seq":9,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":154826791,"node":2,"seq":10,"line":"Initialization of the sensor returned: All is well."}
+{"type":"log","t":154863791,"node":2,"seq":11,"line":"Device connected!"}
+{"type":"pose","t":252019833,"node":3,"seq":12,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":352035500,"node":3,"seq":13,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":352102541,"node":2,"seq":14,"line":"DMP enabled!"}
+{"type":"pose","t":451213666,"node":3,"seq":15,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":505143000,"node":2,"seq":16,"line":"[emu] ros-driver: simulation connected at 127.0.0.1:5610"}
+{"type":"pose","t":550814375,"node":3,"seq":17,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":650816583,"node":3,"seq":18,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":751751875,"node":3,"seq":19,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":850811500,"node":3,"seq":20,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":951274500,"node":3,"seq":21,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":1050836458,"node":3,"seq":22,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":1152042708,"node":3,"seq":23,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":1251799416,"node":3,"seq":24,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":1352045125,"node":3,"seq":25,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":1451042875,"node":3,"seq":26,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":1458035125,"node":2,"seq":27,"line":"E (1353) esp_littlefs: ./managed_components/joltwallet__littlefs/src/littlefs/lfs.c:1369:error: Corrupted dir pair at {0x0, 0x1}"}
+{"type":"log","t":1458070291,"node":2,"seq":28,"line":"E (1354) esp_littlefs: mount failed,  (-84)"}
+{"type":"log","t":1458084041,"node":2,"seq":29,"line":"E (1354) esp_littlefs: Failed to initialize LittleFS"}
+{"type":"log","t":1458428291,"node":2,"seq":30,"line":"E (2829) task_wdt: esp_task_wdt_reset(763): task not found"}
+{"type":"log","t":1458546958,"node":2,"seq":31,"line":"E (2830) task_wdt: esp_task_wdt_reset(763): task not found"}
+{"type":"log","t":1458626791,"node":2,"seq":32,"line":"E (2831) task_wdt: esp_task_wdt_reset(763): task not found"}
+{"type":"log","t":1459508333,"node":2,"seq":33,"line":"E (2831) task_wdt: esp_task_wdt_reset(763): task not found"}
+{"type":"log","t":1460464583,"node":2,"seq":34,"line":"E (2831) task_wdt: esp_task_wdt_reset(763): task not found"}
+{"type":"log","t":1460477916,"node":2,"seq":35,"line":"E (2831) task_wdt: esp_task_wdt_reset(763): task not found"}
+{"type":"log","t":1460487250,"node":2,"seq":36,"line":"E (2831) task_wdt: esp_task_wdt_reset(763): task not found"}
+{"type":"log","t":1460502125,"node":2,"seq":37,"line":"E (2831) task_wdt: esp_task_wdt_reset(763): task not found"}
+{"type":"log","t":1461483958,"node":2,"seq":38,"line":"E (2831) task_wdt: esp_task_wdt_reset(763): task not found"}
+{"type":"log","t":1461509500,"node":2,"seq":39,"line":"E (2831) task_wdt: esp_task_wdt_reset(763): task not found"}
+{"type":"log","t":1516975875,"node":1,"seq":40,"line":"[jetson-orin-nano-4gb] experimental Tegra234: 6 Cortex-A78AE cores (JIT to AArch64), GICv3, ARM timer and SBSA UART"}
+{"type":"log","t":1524957083,"node":1,"seq":41,"line":"stty: stdin isn't a terminal"}
+{"type":"log","t":1541731583,"node":1,"seq":42,"line":"[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd421]"}
+{"type":"log","t":1541757208,"node":1,"seq":43,"line":"[    0.000000] Linux version 5.15.148-tegra (buildbrain@mobile-u64-6262-d8000) (aarch64-buildroot-linux-gnu-gcc.br_real (Buildroot 2022.08) 11.3.0, GNU ld (GNU Binutils) 2.38) #1 SMP PREEMPT Mon Jun 16 08:24:48 PDT 2025 ()"}
+{"type":"log","t":1541780750,"node":1,"seq":44,"line":"[    0.000000] Machine model: Jetson Orin Nano 4GB (sbc-emu direct boot)"}
+{"type":"log","t":1541784916,"node":1,"seq":45,"line":"[    0.000000] earlycon: pl11 at MMIO32 0x00000000031d0000 (options '')"}
+{"type":"log","t":1541806208,"node":1,"seq":46,"line":"[    0.000000] printk: bootconsole [pl11] enabled"}
+{"type":"log","t":1542622875,"node":1,"seq":47,"line":"[    0.000000] efi: UEFI not found."}
+{"type":"pose","t":1551847333,"node":3,"seq":48,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":1561803458,"node":1,"seq":49,"line":"[    0.000000] NUMA: No NUMA configuration found"}
+{"type":"log","t":1561825291,"node":1,"seq":50,"line":"[    0.000000] NUMA: Faking a node at [mem 0x0000000080000000-0x000000017fffffff]"}
+{"type":"log","t":1561830000,"node":1,"seq":51,"line":"[    0.000000] NUMA: NODE_DATA [mem 0x17f7f7800-0x17f7f9fff]"}
+{"type":"log","t":1561837458,"node":1,"seq":52,"line":"[    0.000000] Zone ranges:"}
+{"type":"log","t":1561841333,"node":1,"seq":53,"line":"[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000ffffffff]"}
+{"type":"log","t":1561844916,"node":1,"seq":54,"line":"[    0.000000]   DMA32    empty"}
+{"type":"log","t":1561848125,"node":1,"seq":55,"line":"[    0.000000]   Normal   [mem 0x0000000100000000-0x000000017fffffff]"}
+{"type":"log","t":1561851166,"node":1,"seq":56,"line":"[    0.000000] Movable zone start for each node"}
+{"type":"log","t":1561854250,"node":1,"seq":57,"line":"[    0.000000] Early memory node ranges"}
+{"type":"log","t":1561857250,"node":1,"seq":58,"line":"[    0.000000]   node   0: [mem 0x0000000080000000-0x000000017fffffff]"}
+{"type":"log","t":1561859791,"node":1,"seq":59,"line":"[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000017fffffff]"}
+{"type":"log","t":1574380291,"node":1,"seq":60,"line":"[    0.000000] cma: Reserved 32 MiB at 0x00000000fe000000"}
+{"type":"log","t":1574423541,"node":1,"seq":61,"line":"[    0.000000] psci: probing for conduit method from DT."}
+{"type":"log","t":1574428375,"node":1,"seq":62,"line":"[    0.000000] psci: PSCIv1.1 detected in firmware."}
+{"type":"log","t":1574432833,"node":1,"seq":63,"line":"[    0.000000] psci: Using standard PSCI v0.2 function IDs"}
+{"type":"log","t":1574436500,"node":1,"seq":64,"line":"[    0.000000] psci: MIGRATE_INFO_TYPE not supported."}
+{"type":"log","t":1574440000,"node":1,"seq":65,"line":"[    0.000000] psci: SMC Calling Convention v1.1"}
+{"type":"log","t":1574443458,"node":1,"seq":66,"line":"[    0.000000] percpu: Embedded 29 pages/cpu s80408 r8192 d30184 u118784"}
+{"type":"log","t":1574447000,"node":1,"seq":67,"line":"[    0.000000] pcpu-alloc: s80408 r8192 d30184 u118784 alloc=29*4096"}
+{"type":"log","t":1574449958,"node":1,"seq":68,"line":"[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 "}
+{"type":"log","t":1574453250,"node":1,"seq":69,"line":"[    0.000000] Detected PIPT I-cache on CPU0"}
+{"type":"log","t":1574456000,"node":1,"seq":70,"line":"[    0.000000] CPU features: detected: GIC system register CPU interface"}
+{"type":"log","t":1574458833,"node":1,"seq":71,"line":"[    0.000000] CPU features: detected: Spectre-v2"}
+{"type":"log","t":1574461250,"node":1,"seq":72,"line":"[    0.000000] CPU features: detected: Spectre-v4"}
+{"type":"log","t":1574463750,"node":1,"seq":73,"line":"[    0.000000] CPU features: detected: Spectre-BHB"}
+{"type":"log","t":1574481458,"node":1,"seq":74,"line":"[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)"}
+{"type":"log","t":1574484000,"node":1,"seq":75,"line":"[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1032192"}
+{"type":"log","t":1574486416,"node":1,"seq":76,"line":"[    0.000000] Policy zone: Normal"}
+{"type":"log","t":1574489208,"node":1,"seq":77,"line":"[    0.000000] Kernel command line: earlycon=pl011,mmio32,0x031d0000 console=ttyAMA0,115200 rdinit=/init"}
+{"type":"log","t":1576221291,"node":1,"seq":78,"line":"[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)"}
+{"type":"log","t":1576248291,"node":1,"seq":79,"line":"[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)"}
+{"type":"log","t":1576253625,"node":1,"seq":80,"line":"[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off"}
+{"type":"log","t":1583893333,"node":1,"seq":81,"line":"[    0.000000] software IO TLB: mapped [mem 0x00000000fa000000-0x00000000fe000000] (64MB)"}
+{"type":"log","t":1593283291,"node":1,"seq":82,"line":"[    0.000000] Memory: 3967112K/4194304K available (20160K kernel code, 4064K rwdata, 10056K rodata, 7680K init, 529K bss, 194424K reserved, 32768K cma-reserved)"}
+{"type":"log","t":1595782666,"node":1,"seq":83,"line":"[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=6, Nodes=1"}
+{"type":"log","t":1595818833,"node":1,"seq":84,"line":"[    0.000000] trace event string verifier disabled"}
+{"type":"log","t":1595823875,"node":1,"seq":85,"line":"[    0.000000] rcu: Preemptible hierarchical RCU implementation."}
+{"type":"log","t":1595827916,"node":1,"seq":86,"line":"[    0.000000] rcu: \tRCU event tracing is enabled."}
+{"type":"log","t":1595831291,"node":1,"seq":87,"line":"[    0.000000] rcu: \tRCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=6."}
+{"type":"log","t":1595835291,"node":1,"seq":88,"line":"[    0.000000] \tTrampoline variant of Tasks RCU enabled."}
+{"type":"log","t":1595838666,"node":1,"seq":89,"line":"[    0.000000] \tRude variant of Tasks RCU enabled."}
+{"type":"log","t":1595841791,"node":1,"seq":90,"line":"[    0.000000] \tTracing variant of Tasks RCU enabled."}
+{"type":"log","t":1595844833,"node":1,"seq":91,"line":"[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies."}
+{"type":"log","t":1595848333,"node":1,"seq":92,"line":"[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=6"}
+{"type":"log","t":1599660083,"node":1,"seq":93,"line":"[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0"}
+{"type":"log","t":1599678791,"node":1,"seq":94,"line":"[    0.000000] GICv3: 480 SPIs implemented"}
+{"type":"log","t":1599683708,"node":1,"seq":95,"line":"[    0.000000] GICv3: 0 Extended SPIs implemented"}
+{"type":"log","t":1599687958,"node":1,"seq":96,"line":"[    0.000000] GICv3: Distributor has no Range Selector support"}
+{"type":"log","t":1599690958,"node":1,"seq":97,"line":"[    0.000000] Root IRQ handler: gic_handle_irq"}
+{"type":"log","t":1599694041,"node":1,"seq":98,"line":"[    0.000000] GICv3: 16 PPIs implemented"}
+{"type":"log","t":1599699958,"node":1,"seq":99,"line":"[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x000000000f440000"}
+{"type":"log","t":1601560750,"node":1,"seq":100,"line":"[    0.000000] arch_timer: cp15 timer(s) running at 31.25MHz (virt)."}
+{"type":"log","t":1601576625,"node":1,"seq":101,"line":"[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0xe6a171046, max_idle_ns: 881590405314 ns"}
+{"type":"log","t":1601588875,"node":1,"seq":102,"line":"[    0.000000] sched_clock: 56 bits at 31MHz, resolution 32ns, wraps every 4398046511088ns"}
+{"type":"log","t":1601592583,"node":1,"seq":103,"line":"[    0.000215] Console: colour dummy device 80x25"}
+{"type":"log","t":1601596166,"node":1,"seq":104,"line":"[    0.000305] Calibrating delay loop (skipped), value calculated using timer frequency.. 62.50 BogoMIPS (lpj=125000)"}
+{"type":"log","t":1601599375,"node":1,"seq":105,"line":"[    0.000325] pid_max: default: 32768 minimum: 301"}
+{"type":"log","t":1601609000,"node":1,"seq":106,"line":"[    0.000626] LSM: Security Framework initializing"}
+{"type":"log","t":1603279041,"node":1,"seq":107,"line":"[    0.000715] Yama: becoming mindful."}
+{"type":"log","t":1603284916,"node":1,"seq":108,"line":"[    0.000751] SELinux:  Initializing."}
+{"type":"log","t":1603288291,"node":1,"seq":109,"line":"[    0.001029] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)"}
+{"type":"log","t":1603291208,"node":1,"seq":110,"line":"[    0.001047] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)"}
+{"type":"log","t":1612353458,"node":1,"seq":111,"line":"[    0.002804] rcu: Hierarchical SRCU implementation."}
+{"type":"log","t":1612393625,"node":1,"seq":112,"line":"[    0.003316] EFI services will not be available."}
+{"type":"log","t":1612399333,"node":1,"seq":113,"line":"[    0.003586] smp: Bringing up secondary CPUs ..."}
+{"type":"log","t":1624090208,"node":1,"seq":114,"line":"[    0.003896] Detected PIPT I-cache on CPU1"}
+{"type":"log","t":1624117041,"node":1,"seq":115,"line":"[    0.003923] GICv3: CPU1: found redistributor 100 region 0:0x000000000f460000"}
+{"type":"log","t":1624121625,"node":1,"seq":116,"line":"[    0.003943] CPU1: Booted secondary processor 0x0000000100 [0x410fd421]"}
+{"type":"log","t":1624125416,"node":1,"seq":117,"line":"[    0.004328] Detected PIPT I-cache on CPU2"}
+{"type":"log","t":1624133375,"node":1,"seq":118,"line":"[    0.004353] GICv3: CPU2: found redistributor 200 region 0:0x000000000f480000"}
+{"type":"log","t":1624136750,"node":1,"seq":119,"line":"[    0.004373] CPU2: Booted secondary processor 0x0000000200 [0x410fd421]"}
+{"type":"log","t":1637977333,"node":1,"seq":120,"line":"[    0.004745] Detected PIPT I-cache on CPU3"}
+{"type":"log","t":1638010875,"node":1,"seq":121,"line":"[    0.004770] GICv3: CPU3: found redistributor 300 region 0:0x000000000f4a0000"}
+{"type":"log","t":1638015416,"node":1,"seq":122,"line":"[    0.004790] CPU3: Booted secondary processor 0x0000000300 [0x410fd421]"}
+{"type":"log","t":1638019000,"node":1,"seq":123,"line":"[    0.005180] Detected PIPT I-cache on CPU4"}
+{"type":"log","t":1638022208,"node":1,"seq":124,"line":"[    0.005205] GICv3: CPU4: found redistributor 10200 region 0:0x000000000f4c0000"}
+{"type":"log","t":1638025333,"node":1,"seq":125,"line":"[    0.005225] CPU4: Booted secondary processor 0x0000010200 [0x410fd421]"}
+{"type":"log","t":1638028416,"node":1,"seq":126,"line":"[    0.005598] Detected PIPT I-cache on CPU5"}
+{"type":"log","t":1638031458,"node":1,"seq":127,"line":"[    0.005629] GICv3: CPU5: found redistributor 10300 region 0:0x000000000f4e0000"}
+{"type":"log","t":1638034625,"node":1,"seq":128,"line":"[    0.005649] CPU5: Booted secondary processor 0x0000010300 [0x410fd421]"}
+{"type":"log","t":1641616291,"node":1,"seq":129,"line":"[    0.005720] smp: Brought up 1 node, 6 CPUs"}
+{"type":"log","t":1641630333,"node":1,"seq":130,"line":"[    0.005729] SMP: Total of 6 processors activated."}
+{"type":"log","t":1641634416,"node":1,"seq":131,"line":"[    0.005738] CPU features: detected: 32-bit EL0 Support"}
+{"type":"log","t":1641637958,"node":1,"seq":132,"line":"[    0.005746] CPU features: detected: CRC32 instructions"}
+{"type":"pose","t":1651359750,"node":3,"seq":133,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":1750914625,"node":3,"seq":134,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":1850841375,"node":3,"seq":135,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":1951740208,"node":3,"seq":136,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"pose","t":2051790833,"node":3,"seq":137,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":2137894583,"node":2,"seq":138,"line":"Server Starts."}
+{"type":"log","t":2143412750,"node":2,"seq":139,"line":"{\"T\":129,\"gx\":0,\"gy\":0,\"gz\":0,\"ax\":0,\"ay\":0,\"az\":0,\"cx\":0,\"cy\":0,\"cz\":0}"}
+{"type":"log","t":2144704208,"node":2,"seq":140,"line":"24:6F:28:00:11:22"}
+{"type":"pose","t":2151931416,"node":3,"seq":141,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":2157369833,"node":2,"seq":142,"line":"---=== File Content ===---"}
+{"type":"log","t":2157415666,"node":2,"seq":143,"line":"reading file: [boot] starts:"}
+{"type":"log","t":2159338125,"node":2,"seq":144,"line":"{\"name\":\"boot\",\"intro\":\"these cmds run automatically at boot.\"}"}
+{"type":"log","t":2160209666,"node":2,"seq":145,"line":"^^^ ^^^ ^^^ reading file: boot.mission ends. ^^^ ^^^ ^^^"}
+{"type":"log","t":2162240500,"node":2,"seq":146,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2181816041,"node":2,"seq":147,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2189948791,"node":1,"seq":148,"line":"[    0.070683] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching"}
+{"type":"log","t":2196102125,"node":1,"seq":149,"line":"[    0.077374] CPU: All CPU(s) started at EL1"}
+{"type":"log","t":2196138708,"node":1,"seq":150,"line":"[    0.077631] alternatives: patching kernel code"}
+{"type":"log","t":2206117833,"node":1,"seq":151,"line":"[    0.081571] devtmpfs: initialized"}
+{"type":"log","t":2210773416,"node":1,"seq":152,"line":"[    0.082988] KASLR disabled due to lack of seed"}
+{"type":"log","t":2210812500,"node":1,"seq":153,"line":"[    0.083130] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns"}
+{"type":"log","t":2210822583,"node":1,"seq":154,"line":"[    0.083147] futex hash table entries: 2048 (order: 5, 131072 bytes, linear)"}
+{"type":"log","t":2213453333,"node":1,"seq":155,"line":"[    0.083862] pinctrl core: initialized pinctrl subsystem"}
+{"type":"log","t":2213465416,"node":1,"seq":156,"line":"[    0.084663] DMI not present or invalid."}
+{"type":"log","t":2216556250,"node":1,"seq":157,"line":"[    0.085483] NET: Registered PF_NETLINK/PF_ROUTE protocol family"}
+{"type":"log","t":2225226500,"node":1,"seq":158,"line":"[    0.088680] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations"}
+{"type":"log","t":2225276458,"node":1,"seq":159,"line":"[    0.088931] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations"}
+{"type":"log","t":2225302208,"node":1,"seq":160,"line":"[    0.089204] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations"}
+{"type":"log","t":2225310916,"node":1,"seq":161,"line":"[    0.089235] audit: initializing netlink subsys (disabled)"}
+{"type":"log","t":2225315875,"node":1,"seq":162,"line":"[    0.089363] audit: type=2000 audit(0.024:1): state=initialized audit_enabled=0 res=1"}
+{"type":"log","t":2226560750,"node":2,"seq":163,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2227263875,"node":1,"seq":164,"line":"[    0.090131] thermal_sys: Registered thermal governor 'step_wise'"}
+{"type":"log","t":2227278125,"node":1,"seq":165,"line":"[    0.090133] thermal_sys: Registered thermal governor 'user_space'"}
+{"type":"log","t":2227284125,"node":1,"seq":166,"line":"[    0.090136] thermal_sys: Registered thermal governor 'power_allocator'"}
+{"type":"log","t":2227287958,"node":1,"seq":167,"line":"[    0.090173] cpuidle: using governor menu"}
+{"type":"log","t":2227291916,"node":1,"seq":168,"line":"[    0.090371] hw-breakpoint: found 1 breakpoint and 1 watchpoint registers."}
+{"type":"log","t":2227295083,"node":1,"seq":169,"line":"[    0.090469] ASID allocator initialised with 32768 entries"}
+{"type":"log","t":2230521000,"node":1,"seq":170,"line":"[    0.091663] Serial: AMBA PL011 UART driver"}
+{"type":"log","t":2230541666,"node":1,"seq":171,"line":"[    0.092651] 31d0000.serial: ttyAMA0 at MMIO 0x31d0000 (irq = 13, base_baud = 0) is a SBSA"}
+{"type":"log","t":2233143000,"node":1,"seq":172,"line":"[    0.092689] printk: console [ttyAMA0] enabled"}
+{"type":"log","t":2233154416,"node":1,"seq":173,"line":"[    0.092697] printk: bootconsole [pl11] disabled"}
+{"type":"pose","t":2250820166,"node":3,"seq":174,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":2277867833,"node":2,"seq":175,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2326699541,"node":2,"seq":176,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":2351819208,"node":3,"seq":177,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":2378088291,"node":2,"seq":178,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2425789041,"node":2,"seq":179,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2444462833,"node":1,"seq":180,"line":"[    0.092689] printk: console [ttyAMA0] enabled"}
+{"type":"log","t":2444484958,"node":1,"seq":181,"line":"[    0.092697] printk: bootconsole [pl11] disabled"}
+{"type":"log","t":2444489791,"node":1,"seq":182,"line":"[    0.105643] HugeTLB registered 1.00 GiB page size, pre-allocated 0 pages"}
+{"type":"log","t":2444493625,"node":1,"seq":183,"line":"[    0.105647] HugeTLB registered 32.0 MiB page size, pre-allocated 0 pages"}
+{"type":"log","t":2444496791,"node":1,"seq":184,"line":"[    0.105651] HugeTLB registered 2.00 MiB page size, pre-allocated 0 pages"}
+{"type":"log","t":2444500000,"node":1,"seq":185,"line":"[    0.105656] HugeTLB registered 64.0 KiB page size, pre-allocated 0 pages"}
+{"type":"log","t":2444502875,"node":1,"seq":186,"line":"[    0.107113] cryptd: max_cpu_qlen set to 1000"}
+{"type":"log","t":2444515666,"node":1,"seq":187,"line":"[    0.109654] ACPI: Interpreter disabled."}
+{"type":"log","t":2444518583,"node":1,"seq":188,"line":"[    0.110420] iommu: Default domain type: Translated "}
+{"type":"log","t":2444521000,"node":1,"seq":189,"line":"[    0.110423] iommu: DMA domain TLB invalidation policy: strict mode "}
+{"type":"log","t":2444523125,"node":1,"seq":190,"line":"[    0.110772] SCSI subsystem initialized"}
+{"type":"log","t":2444525333,"node":1,"seq":191,"line":"[    0.110942] vgaarb: loaded"}
+{"type":"log","t":2444533500,"node":1,"seq":192,"line":"[    0.111095] usbcore: registered new interface driver usbfs"}
+{"type":"log","t":2444536666,"node":1,"seq":193,"line":"[    0.111136] usbcore: registered new interface driver hub"}
+{"type":"log","t":2446309500,"node":1,"seq":194,"line":"[    0.111156] usbcore: registered new device driver usb"}
+{"type":"log","t":2446336125,"node":1,"seq":195,"line":"[    0.111452] pps_core: LinuxPPS API ver. 1 registered"}
+{"type":"log","t":2446341333,"node":1,"seq":196,"line":"[    0.111455] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>"}
+{"type":"log","t":2446345583,"node":1,"seq":197,"line":"[    0.111466] PTP clock support registered"}
+{"type":"log","t":2446349250,"node":1,"seq":198,"line":"[    0.111536] EDAC MC: Ver: 3.0.0"}
+{"type":"log","t":2446352291,"node":1,"seq":199,"line":"[    0.112211] FPGA manager framework"}
+{"type":"log","t":2446354958,"node":1,"seq":200,"line":"[    0.112320] Advanced Linux Sound Architecture Driver Initialized."}
+{"type":"log","t":2446357625,"node":1,"seq":201,"line":"[    0.112887] Bluetooth: Core ver 2.22"}
+{"type":"log","t":2446359791,"node":1,"seq":202,"line":"[    0.112901] NET: Registered PF_BLUETOOTH protocol family"}
+{"type":"log","t":2446361958,"node":1,"seq":203,"line":"[    0.112903] Bluetooth: HCI device and connection manager initialized"}
+{"type":"log","t":2446364083,"node":1,"seq":204,"line":"[    0.112907] Bluetooth: HCI socket layer initialized"}
+{"type":"log","t":2446366208,"node":1,"seq":205,"line":"[    0.112911] Bluetooth: L2CAP socket layer initialized"}
+{"type":"log","t":2446368250,"node":1,"seq":206,"line":"[    0.112937] Bluetooth: SCO socket layer initialized"}
+{"type":"log","t":2446370500,"node":1,"seq":207,"line":"[    0.113628] clocksource: Switched to clocksource arch_sys_counter"}
+{"type":"log","t":2446373000,"node":1,"seq":208,"line":"[    0.159581] VFS: Disk quotas dquot_6.6.0"}
+{"type":"log","t":2446375416,"node":1,"seq":209,"line":"[    0.159678] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)"}
+{"type":"log","t":2446377916,"node":1,"seq":210,"line":"[    0.160044] pnp: PnP ACPI: disabled"}
+{"type":"log","t":2446380083,"node":1,"seq":211,"line":"[    0.171355] NET: Registered PF_INET protocol family"}
+{"type":"log","t":2446383416,"node":1,"seq":212,"line":"[    0.171600] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)"}
+{"type":"log","t":2446385958,"node":1,"seq":213,"line":"[    0.176644] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)"}
+{"type":"log","t":2446388458,"node":1,"seq":214,"line":"[    0.176710] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)"}
+{"type":"log","t":2446390625,"node":1,"seq":215,"line":"[    0.176719] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)"}
+{"type":"log","t":2446392833,"node":1,"seq":216,"line":"[    0.177272] TCP bind hash table entries: 32768 (order: 7, 524288 bytes, linear)"}
+{"type":"log","t":2446398375,"node":1,"seq":217,"line":"[    0.177929] TCP: Hash tables configured (established 32768 bind 32768)"}
+{"type":"log","t":2446400791,"node":1,"seq":218,"line":"[    0.178046] UDP hash table entries: 2048 (order: 4, 65536 bytes, linear)"}
+{"type":"log","t":2446402916,"node":1,"seq":219,"line":"[    0.178166] UDP-Lite hash table entries: 2048 (order: 4, 65536 bytes, linear)"}
+{"type":"log","t":2446405000,"node":1,"seq":220,"line":"[    0.178559] NET: Registered PF_UNIX/PF_LOCAL protocol family"}
+{"type":"log","t":2446407083,"node":1,"seq":221,"line":"[    0.179218] RPC: Registered named UNIX socket transport module."}
+{"type":"log","t":2446409125,"node":1,"seq":222,"line":"[    0.179221] RPC: Registered udp transport module."}
+{"type":"log","t":2446411166,"node":1,"seq":223,"line":"[    0.179223] RPC: Registered tcp transport module."}
+{"type":"log","t":2446413125,"node":1,"seq":224,"line":"[    0.179225] RPC: Registered tcp NFSv4.1 backchannel transport module."}
+{"type":"log","t":2446415125,"node":1,"seq":225,"line":"[    0.179251] PCI: CLS 0 bytes, default 64"}
+{"type":"log","t":2446417083,"node":1,"seq":226,"line":"[    0.179524] Unpacking initramfs..."}
+{"type":"log","t":2447512125,"node":1,"seq":227,"line":"[    0.190468] kvm [1]: HYP mode not available"}
+{"type":"log","t":2447517833,"node":1,"seq":228,"line":"[    0.194142] Initialise system trusted keyrings"}
+{"type":"log","t":2447520375,"node":1,"seq":229,"line":"[    0.194197] Key type blacklist registered"}
+{"type":"log","t":2447522666,"node":1,"seq":230,"line":"[    0.194532] workingset: timestamp_bits=42 max_order=20 bucket_order=0"}
+{"type":"log","t":2447524916,"node":1,"seq":231,"line":"[    0.219458] squashfs: version 4.0 (2009/01/31) Phillip Lougher"}
+{"type":"log","t":2447527000,"node":1,"seq":232,"line":"[    0.221953] NFS: Registering the id_resolver key type"}
+{"type":"log","t":2447529041,"node":1,"seq":233,"line":"[    0.222029] Key type id_resolver registered"}
+{"type":"log","t":2447531083,"node":1,"seq":234,"line":"[    0.222071] Key type id_legacy registered"}
+{"type":"log","t":2447533125,"node":1,"seq":235,"line":"[    0.222371] nfs4filelayout_init: NFSv4 File Layout Driver Registering..."}
+{"type":"log","t":2447535750,"node":1,"seq":236,"line":"[    0.222376] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering..."}
+{"type":"log","t":2447537833,"node":1,"seq":237,"line":"[    0.222389] ntfs: driver 2.1.32 [Flags: R/O]."}
+{"type":"log","t":2447539916,"node":1,"seq":238,"line":"[    0.223467] 9p: Installing v9fs 9p2000 file system support"}
+{"type":"log","t":2447542041,"node":1,"seq":239,"line":"[    0.224966] integrity: Platform Keyring initialized"}
+{"type":"log","t":2447544125,"node":1,"seq":240,"line":"[    0.333549] Key type asymmetric registered"}
+{"type":"log","t":2447546125,"node":1,"seq":241,"line":"[    0.333552] Asymmetric key parser 'x509' registered"}
+{"type":"log","t":2447548125,"node":1,"seq":242,"line":"[    0.333633] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)"}
+{"type":"log","t":2447550125,"node":1,"seq":243,"line":"[    0.333638] io scheduler mq-deadline registered"}
+{"type":"log","t":2447552125,"node":1,"seq":244,"line":"[    0.333671] io scheduler kyber registered"}
+{"type":"log","t":2447554125,"node":1,"seq":245,"line":"[    0.348218] EINJ: ACPI disabled."}
+{"type":"log","t":2447556166,"node":1,"seq":246,"line":"[    0.371745] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled"}
+{"type":"log","t":2447558125,"node":1,"seq":247,"line":"[    0.376080] SuperH (H)SCI(F) driver initialized"}
+{"type":"log","t":2447560208,"node":1,"seq":248,"line":"[    0.376810] msm_serial: driver initialized"}
+{"type":"log","t":2447562125,"node":1,"seq":249,"line":"[    0.379613] cacheinfo: Unable to detect cache hierarchy for CPU 0"}
+{"type":"log","t":2447564083,"node":1,"seq":250,"line":"[    0.398337] loop: module loaded"}
+{"type":"log","t":2447566208,"node":1,"seq":251,"line":"[    0.399778] megasas: 07.717.02.00-rc1"}
+{"type":"log","t":2447568166,"node":1,"seq":252,"line":"[    0.411108] tun: Universal TUN/TAP device driver, 1.6"}
+{"type":"log","t":2447570166,"node":1,"seq":253,"line":"[    0.412290] thunder_xcv, ver 1.0"}
+{"type":"log","t":2447572125,"node":1,"seq":254,"line":"[    0.412411] thunder_bgx, ver 1.0"}
+{"type":"log","t":2447574125,"node":1,"seq":255,"line":"[    0.412518] nicpf, ver 1.0"}
+{"type":"log","t":2447576125,"node":1,"seq":256,"line":"[    0.414435] hclge is initializing"}
+{"type":"log","t":2447578208,"node":1,"seq":257,"line":"[    0.414482] hns3: Hisilicon Ethernet Network Driver for Hip08 Family - version"}
+{"type":"log","t":2447587583,"node":1,"seq":258,"line":"[    0.414485] hns3: Copyright (c) 2017 Huawei Corporation."}
+{"type":"log","t":2447589875,"node":1,"seq":259,"line":"[    0.414614] e1000: Intel(R) PRO/1000 Network Driver"}
+{"type":"log","t":2447592000,"node":1,"seq":260,"line":"[    0.414616] e1000: Copyright (c) 1999-2006 Intel Corporation."}
+{"type":"log","t":2447594000,"node":1,"seq":261,"line":"[    0.414727] e1000e: Intel(R) PRO/1000 Network Driver"}
+{"type":"log","t":2447596041,"node":1,"seq":262,"line":"[    0.414729] e1000e: Copyright(c) 1999 - 2015 Intel Corporation."}
+{"type":"log","t":2447598041,"node":1,"seq":263,"line":"[    0.414839] igb: Intel(R) Gigabit Ethernet Network Driver"}
+{"type":"log","t":2448520166,"node":1,"seq":264,"line":"[    0.414842] igb: Copyright (c) 2007-2014 Intel Corporation."}
+{"type":"log","t":2448528625,"node":1,"seq":265,"line":"[    0.414960] igbvf: Intel(R) Gigabit Virtual Function Network Driver"}
+{"type":"log","t":2448531333,"node":1,"seq":266,"line":"[    0.414963] igbvf: Copyright (c) 2009 - 2012 Intel Corporation."}
+{"type":"log","t":2448533750,"node":1,"seq":267,"line":"[    0.415440] sky2: driver version 1.30"}
+{"type":"log","t":2448536208,"node":1,"seq":268,"line":"[    0.416944] VFIO - User Level meta-driver version: 0.3"}
+{"type":"log","t":2448538541,"node":1,"seq":269,"line":"[    0.420249] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver"}
+{"type":"log","t":2448540708,"node":1,"seq":270,"line":"[    0.420292] ehci-pci: EHCI PCI platform driver"}
+{"type":"log","t":2448542750,"node":1,"seq":271,"line":"[    0.420356] ehci-platform: EHCI generic platform driver"}
+{"type":"log","t":2448544708,"node":1,"seq":272,"line":"[    0.420483] ehci-orion: EHCI orion driver"}
+{"type":"log","t":2448546750,"node":1,"seq":273,"line":"[    0.420659] ehci-exynos: EHCI Exynos driver"}
+{"type":"log","t":2448548958,"node":1,"seq":274,"line":"[    0.420778] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver"}
+{"type":"log","t":2448550958,"node":1,"seq":275,"line":"[    0.420785] ohci-pci: OHCI PCI platform driver"}
+{"type":"log","t":2448552916,"node":1,"seq":276,"line":"[    0.420902] ohci-platform: OHCI generic platform driver"}
+{"type":"log","t":2448554958,"node":1,"seq":277,"line":"[    0.421026] ohci-exynos: OHCI Exynos driver"}
+{"type":"log","t":2448557083,"node":1,"seq":278,"line":"[    0.421821] usbcore: registered new interface driver usb-storage"}
+{"type":"log","t":2448559166,"node":1,"seq":279,"line":"[    0.425799] i2c_dev: i2c /dev entries driver"}
+{"type":"log","t":2448561333,"node":1,"seq":280,"line":"[    0.428447] pps pps0: new PPS source ktimer"}
+{"type":"log","t":2448563416,"node":1,"seq":281,"line":"[    0.428452] pps pps0: ktimer PPS source registered"}
+{"type":"log","t":2448565416,"node":1,"seq":282,"line":"[    0.428497] pps_ldisc: PPS line discipline registered"}
+{"type":"log","t":2448567500,"node":1,"seq":283,"line":"[    0.433189] device-mapper: ioctl: 4.45.0-ioctl (2021-03-22) initialised: dm-devel@redhat.com"}
+{"type":"log","t":2448569708,"node":1,"seq":284,"line":"[    0.435818] sdhci: Secure Digital Host Controller Interface driver"}
+{"type":"log","t":2448571750,"node":1,"seq":285,"line":"[    0.435820] sdhci: Copyright(c) Pierre Ossman"}
+{"type":"log","t":2448573833,"node":1,"seq":286,"line":"[    0.436779] Synopsys Designware Multimedia Card Interface Driver"}
+{"type":"log","t":2448578958,"node":1,"seq":287,"line":"[    0.438172] sdhci-pltfm: SDHCI platform and OF driver helper"}
+{"type":"log","t":2448581041,"node":1,"seq":288,"line":"[    0.440524] ledtrig-cpu: registered to indicate activity on CPUs"}
+{"type":"log","t":2448583125,"node":1,"seq":289,"line":"[    0.442819] tegra-bpmp bpmp: firmware: sbc-emu-tegra234"}
+{"type":"log","t":2448585333,"node":1,"seq":290,"line":"[    0.463943] hid: raw HID events driver (C) Jiri Kosina"}
+{"type":"log","t":2448587375,"node":1,"seq":291,"line":"[    0.465280] usbcore: registered new interface driver usbhid"}
+{"type":"log","t":2448589333,"node":1,"seq":292,"line":"[    0.465283] usbhid: USB HID core driver"}
+{"type":"log","t":2448591375,"node":1,"seq":293,"line":"[    0.472176] usbcore: registered new interface driver snd-usb-audio"}
+{"type":"log","t":2448593291,"node":1,"seq":294,"line":"[    0.473796] NET: Registered PF_PACKET protocol family"}
+{"type":"log","t":2448595333,"node":1,"seq":295,"line":"[    0.473945] Bluetooth: RFCOMM TTY layer initialized"}
+{"type":"log","t":2448601000,"node":1,"seq":296,"line":"[    0.473949] Bluetooth: RFCOMM socket layer initialized"}
+{"type":"log","t":2448603791,"node":1,"seq":297,"line":"[    0.474011] Bluetooth: RFCOMM ver 1.11"}
+{"type":"log","t":2448605791,"node":1,"seq":298,"line":"[    0.474382] 9pnet: Installing 9P2000 support"}
+{"type":"log","t":2448607916,"node":1,"seq":299,"line":"[    0.474607] Key type dns_resolver registered"}
+{"type":"log","t":2448900166,"node":1,"seq":300,"line":"[    0.475286] printk: console [ttyAMA0]: printing thread started"}
+{"type":"log","t":2448904541,"node":1,"seq":301,"line":"[    0.475451] Loading compiled-in X.509 certificates"}
+{"type":"pose","t":2450922666,"node":3,"seq":302,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":2454571750,"node":1,"seq":303,"line":"[    0.486443] Loaded X.509 cert 'Build time autogenerated kernel key: 7f1e7893f24e1cf3b68affc169b61dbde0fdceaa'"}
+{"type":"log","t":2457223625,"node":1,"seq":304,"line":"[    0.491603] serial-tegra 3100000.serial: RX in PIO mode"}
+{"type":"log","t":2457638791,"node":1,"seq":305,"line":"[    0.491608] serial-tegra 3100000.serial: TX in PIO mode"}
+{"type":"log","t":2457646041,"node":1,"seq":306,"line":"[    0.491711] 3100000.serial: ttyTHS1 at MMIO 0x3100000 (irq = 15, base_baud = 0) is a TEGRA_UART"}
+{"type":"log","t":2478102583,"node":2,"seq":307,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2523821708,"node":1,"seq":308,"line":"[    0.696478] Freeing initrd memory: 4824K"}
+{"type":"log","t":2526551791,"node":2,"seq":309,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":2551611916,"node":3,"seq":310,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":2576788458,"node":2,"seq":311,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2626522833,"node":2,"seq":312,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":2651571958,"node":3,"seq":313,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":2676181208,"node":2,"seq":314,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2727525625,"node":2,"seq":315,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":2751115875,"node":3,"seq":316,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":2777905208,"node":2,"seq":317,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2826156458,"node":2,"seq":318,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":2851153375,"node":3,"seq":319,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":2877723208,"node":2,"seq":320,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2926867625,"node":2,"seq":321,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":2951453166,"node":3,"seq":322,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":2963497125,"node":1,"seq":323,"line":"_components/joltwallet__littlefs"}
+{"type":"log","t":2968260458,"node":1,"seq":324,"line":"/src/littlefs/lfs.c:1369:error:"}
+{"type":"log","t":2978472875,"node":2,"seq":325,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":2988501208,"node":1,"seq":326,"line":"[    1.259670] ALSA device list:"}
+{"type":"log","t":2988526708,"node":1,"seq":327,"line":"[    1.259675]   No soundcards found."}
+{"type":"log","t":2988531083,"node":1,"seq":328,"line":"[    1.261388] Freeing unused kernel memory: 7680K"}
+{"type":"log","t":3012200083,"node":1,"seq":329,"line":"[    1.269611] Run /init as init process"}
+{"type":"log","t":3018343625,"node":1,"seq":330,"line":"TEGRA234_BOOT_OK: arm64 Linux BusyBox shell"}
+{"type":"log","t":3018373708,"node":1,"seq":331,"line":"[jetson-orin-nano-4gb script] wait-serial TEGRA234_BOOT_OK"}
+{"type":"log","t":3020434250,"node":1,"seq":332,"line":"[jetson-orin-nano-4gb script] serial exec 3<>/dev/ttyTHS1; stty raw -echo 115200 <&3; (cat <&3 > /tmp/esp.log &); echo \"LINK_\" \"READY\"\\r"}
+{"type":"log","t":3027279041,"node":1,"seq":333,"line":"exec 3<>/dev/ttyTHS1; stty raw -echo 115200 <&3; (cat <&3 > /tmpjetson-orin-nano# exec 3<>/dev/ttyTHS1; stty raw -echo 115200 <&3; (cat <&3 > /t"}
+{"type":"log","t":3028161625,"node":2,"seq":334,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":3035616875,"node":1,"seq":335,"line":"mp/esp.log &); echo \"LINK_\" \"READY\""}
+{"type":"pose","t":3051952791,"node":3,"seq":336,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":3060308416,"node":1,"seq":337,"line":"LINK_ READY"}
+{"type":"log","t":3060356333,"node":1,"seq":338,"line":"[jetson-orin-nano-4gb script] wait-serial LINK_ READY"}
+{"type":"log","t":3063723958,"node":1,"seq":339,"line":"jetson-orin-nano# \u001b[6n[jetson-orin-nano-4gb script] serial for i in $(seq 1 300); do grep -q '\"T\":1001' /tmp/esp.log && break; sleep 0.1; done; echo \"BASE_\" \"UP\"\\r"}
+{"type":"log","t":3067275250,"node":1,"seq":340,"line":"for i in $(seq 1 300); do grep -q '\"T\":1001' /tmp/esp.log && b"}
+{"type":"log","t":3069623875,"node":1,"seq":341,"line":"reak; sleep 0.1; done; echo \"BASE_\" \"UP\""}
+{"type":"log","t":3077185708,"node":2,"seq":342,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":3127027958,"node":2,"seq":343,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":3150933208,"node":3,"seq":344,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":3177741041,"node":2,"seq":345,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":3208768416,"node":1,"seq":346,"line":"{\"T\":1,\"L\":0.3,\"R\":0.3}"}
+{"type":"log","t":3225985958,"node":2,"seq":347,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":3251400958,"node":3,"seq":348,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":3268530625,"node":1,"seq":349,"line":"BASE_ UP"}
+{"type":"log","t":3268552208,"node":1,"seq":350,"line":"jetson-orin-nano# \u001b[6n[jetson-orin-nano-4gb script] wait-serial BASE_ UP"}
+{"type":"log","t":3268760375,"node":1,"seq":351,"line":"[jetson-orin-nano-4gb script] serial for i in 1 2 3 4 5 6; do printf '{\"T\":1,\"L\":0.3,\"R\":0.3}\\n' >&3; sleep 0.5; done; printf '{\"T\":1,\"L\":0,\"R\":0}\\n' >&3; sleep 1; echo \"DRIVE_\" \"DONE\"\\r"}
+{"type":"log","t":3271013083,"node":1,"seq":352,"line":"for i in 1 2 3 4 5 6; do printf '{\"T\":1,\"L\":0.3,\"R\":0.3}"}
+{"type":"log","t":3277428875,"node":2,"seq":353,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":3293873083,"node":1,"seq":354,"line":"> ' >&3; sleep 0.5; done; printf '{\"T\":1,\"L\":0,\"R\":0}"}
+{"type":"log","t":3296261000,"node":1,"seq":355,"line":"> ' >&3; sleep 1; echo \"DRIVE_\" \"DONE\""}
+{"type":"log","t":3326787500,"node":2,"seq":356,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":3351927916,"node":3,"seq":357,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":3376010250,"node":2,"seq":358,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":3426359083,"node":2,"seq":359,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":3451291416,"node":3,"seq":360,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":3478263458,"node":2,"seq":361,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":3526558291,"node":2,"seq":362,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":3550830750,"node":3,"seq":363,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":3576198208,"node":2,"seq":364,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":3626207000,"node":2,"seq":365,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":3651175291,"node":3,"seq":366,"x":0.0,"y":0.0,"th":0.0,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":3676936875,"node":2,"seq":367,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":3709543416,"node":1,"seq":368,"line":"{\"T\":1,\"L\":0.3,\"R\":0.3}"}
+{"type":"log","t":3726113166,"node":2,"seq":369,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":3751803041,"node":3,"seq":370,"x":0.0006,"y":0.0,"th":0.0,"v":0.0373,"w":0.0,"wheel":[0.0373,0.0373],"duty":[0.258,0.258],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":3776063000,"node":2,"seq":371,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":985,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":3826886166,"node":2,"seq":372,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":985,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"pose","t":3851888375,"node":3,"seq":373,"x":0.0106,"y":0.0,"th":0.0,"v":0.1793,"w":0.0,"wheel":[0.1793,0.1793],"duty":[0.492,0.492],"bumped":false,"ox":0.0,"oy":0.0,"oth":0.0}
+{"type":"log","t":3877185625,"node":2,"seq":374,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":985,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":1,\"odr\":1,\"v\":1180}"}
+{"type":"log","t":3928029666,"node":2,"seq":375,"line":"{\"T\":1001,\"L\":0.380418691,\"R\":0,\"ax\":985,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":2,\"odr\":2,\"v\":1180}"}
+{"type":"pose","t":3951812916,"node":3,"seq":376,"x":0.04,"y":0.0,"th":0.0002,"v":0.3836,"w":0.023,"wheel":[0.3804,0.3868],"duty":[0.398,0.727],"bumped":false,"ox":0.02,"oy":0.0,"oth":0.0}
+{"type":"log","t":3976963208,"node":2,"seq":377,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.38079911,\"ax\":1551,\"ay\":9,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":44,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":4,\"odr\":4,\"v\":1180}"}
+{"type":"log","t":4026510041,"node":2,"seq":378,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.380039031,\"ax\":1551,\"ay\":9,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":44,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":6,\"odr\":7,\"v\":1180}"}
+{"type":"pose","t":4051958000,"node":3,"seq":379,"x":0.0864,"y":0.0002,"th":0.0065,"v":0.5096,"w":0.0477,"wheel":[0.503,0.5162],"duty":[0.336,0.633],"bumped":false,"ox":0.065,"oy":0.0007,"oth":0.0581}
+{"type":"log","t":4076221125,"node":2,"seq":380,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.38079911,\"ax\":1551,\"ay\":9,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":44,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":9,\"odr\":9,\"v\":1180}"}
+{"type":"log","t":4127251083,"node":2,"seq":381,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.380039031,\"ax\":1551,\"ay\":9,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":44,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":11,\"odr\":12,\"v\":1180}"}
+{"type":"pose","t":4150949583,"node":3,"seq":382,"x":0.1387,"y":0.0005,"th":0.0074,"v":0.5221,"w":0.0,"wheel":[0.5221,0.5221],"duty":[0.273,0.57],"bumped":false,"ox":0.115,"oy":0.0022,"oth":0.0581}
+{"type":"log","t":4178098291,"node":2,"seq":383,"line":"{\"T\":1001,\"L\":0.761598219,\"R\":0.38079911,\"ax\":-205,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-1,\"mz\":-267,\"odl\":14,\"odr\":14,\"v\":1180}"}
+{"type":"log","t":4209908541,"node":1,"seq":384,"line":"{\"T\":1,\"L\":0.3,\"R\":0.3}"}
+{"type":"log","t":4227705291,"node":2,"seq":385,"line":"{\"T\":1001,\"L\":0.761598219,\"R\":0.379660129,\"ax\":-205,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-1,\"mz\":-267,\"odl\":17,\"odr\":17,\"v\":1180}"}
+{"type":"pose","t":4251811125,"node":3,"seq":386,"x":0.189,"y":0.0009,"th":0.0108,"v":0.468,"w":0.2168,"wheel":[0.4381,0.4978],"duty":[-0.117,0.508],"bumped":false,"ox":0.17,"oy":0.0029,"oth":0.0}
+{"type":"log","t":4278041083,"node":2,"seq":387,"line":"{\"T\":1001,\"L\":0.380418691,\"R\":0.760837382,\"ax\":-205,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-1,\"mz\":-267,\"odl\":19,\"odr\":19,\"v\":1180}"}
+{"type":"log","t":4326518916,"node":2,"seq":388,"line":"{\"T\":1001,\"L\":0.380418691,\"R\":0.759320258,\"ax\":-205,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-1,\"mz\":-267,\"odl\":21,\"odr\":22,\"v\":1180}"}
+{"type":"pose","t":4351103541,"node":3,"seq":389,"x":0.2297,"y":0.0022,"th":0.0485,"v":0.3284,"w":0.0491,"wheel":[0.3216,0.3352],"duty":[-0.148,0.121],"bumped":false,"ox":0.2149,"oy":0.0036,"oth":0.0581}
+{"type":"log","t":4377702583,"node":2,"seq":390,"line":"{\"T\":1001,\"L\":0,\"R\":0.381562234,\"ax\":-1794,\"ay\":45,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-6,\"mz\":-267,\"odl\":22,\"odr\":24,\"v\":1180}"}
+{"type":"log","t":4428522666,"node":2,"seq":391,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0,\"ax\":-1794,\"ay\":45,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-6,\"mz\":-267,\"odl\":23,\"odr\":25,\"v\":1180}"}
+{"type":"pose","t":4451934708,"node":3,"seq":392,"x":0.2528,"y":0.0033,"th":0.0509,"v":0.1776,"w":0.1844,"wheel":[0.1523,0.203],"duty":[-0.215,0.414],"bumped":false,"ox":0.2398,"oy":0.0061,"oth":0.1163}
+{"type":"log","t":4476957125,"node":2,"seq":393,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-1794,\"ay\":45,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-6,\"mz\":-267,\"odl\":24,\"odr\":26,\"v\":1180}"}
+{"type":"log","t":4528667541,"node":2,"seq":394,"line":"{\"T\":1001,\"L\":0,\"R\":0.380039031,\"ax\":-1794,\"ay\":45,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-6,\"mz\":-267,\"odl\":25,\"odr\":27,\"v\":1180}"}
+{"type":"pose","t":4552025833,"node":3,"seq":395,"x":0.2695,"y":0.0045,"th":0.0943,"v":0.1627,"w":0.3953,"wheel":[0.1083,0.2171],"duty":[0.0,0.324],"bumped":false,"ox":0.2597,"oy":0.0084,"oth":0.1163}
+{"type":"log","t":4576628625,"node":2,"seq":396,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.380039031,\"ax\":-10,\"ay\":52,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":233,\"mx\":133,\"my\":-13,\"mz\":-267,\"odl\":25,\"odr\":28,\"v\":1180}"}
+{"type":"log","t":4626566083,"node":2,"seq":397,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-10,\"ay\":52,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":233,\"mx\":133,\"my\":-13,\"mz\":-267,\"odl\":26,\"odr\":29,\"v\":1180}"}
+{"type":"pose","t":4650815041,"node":3,"seq":398,"x":0.2862,"y":0.0062,"th":0.1022,"v":0.1964,"w":0.0,"wheel":[0.1964,0.1964],"duty":[0.285,0.586],"bumped":false,"ox":0.2745,"oy":0.0109,"oth":0.1744}
+{"type":"log","t":4678796458,"node":2,"seq":399,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0,\"ax\":-10,\"ay\":52,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":233,\"mx\":133,\"my\":-13,\"mz\":-267,\"odl\":27,\"odr\":30,\"v\":1180}"}
+{"type":"log","t":4714354458,"node":1,"seq":400,"line":"{\"T\":1,\"L\":0.3,\"R\":0.3}"}
+{"type":"log","t":4728590583,"node":2,"seq":401,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.379660129,\"ax\":-10,\"ay\":52,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":233,\"mx\":133,\"my\":-13,\"mz\":-267,\"odl\":28,\"odr\":31,\"v\":1180}"}
+{"type":"pose","t":4751740416,"node":3,"seq":402,"x":0.3139,"y":0.009,"th":0.1043,"v":0.3242,"w":0.0716,"wheel":[0.3143,0.334],"duty":[0.191,0.496],"bumped":false,"ox":0.2942,"oy":0.0144,"oth":0.1744}
+{"type":"log","t":4777001208,"node":2,"seq":403,"line":"{\"T\":1001,\"L\":0.380418691,\"R\":0.38079911,\"ax\":325,\"ay\":15,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":50,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":30,\"odr\":33,\"v\":1180}"}
+{"type":"log","t":4828548541,"node":2,"seq":404,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.380039031,\"ax\":325,\"ay\":15,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":50,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":32,\"odr\":35,\"v\":1180}"}
+{"type":"pose","t":4852050916,"node":3,"seq":405,"x":0.347,"y":0.0126,"th":0.1078,"v":0.329,"w":0.0154,"wheel":[0.3269,0.3311],"duty":[0.129,0.434],"bumped":false,"ox":0.3336,"oy":0.0213,"oth":0.1744}
+{"type":"log","t":4877693166,"node":2,"seq":406,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.38079911,\"ax\":325,\"ay\":15,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":50,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":33,\"odr\":36,\"v\":1180}"}
+{"type":"log","t":4927431875,"node":2,"seq":407,"line":"{\"T\":1001,\"L\":0,\"R\":0.38079911,\"ax\":325,\"ay\":15,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":50,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":35,\"odr\":38,\"v\":1180}"}
+{"type":"pose","t":4952055125,"node":3,"seq":408,"x":0.3784,"y":0.016,"th":0.1084,"v":0.3236,"w":0.0,"wheel":[0.3236,0.3236],"duty":[0.395,0.367],"bumped":false,"ox":0.3631,"oy":0.0265,"oth":0.1744}
+{"type":"log","t":4976834375,"node":2,"seq":409,"line":"{\"T\":1001,\"L\":0.380418691,\"R\":0.380039031,\"ax\":417,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":36,\"odr\":39,\"v\":1180}"}
+{"type":"log","t":5026230375,"node":2,"seq":410,"line":"{\"T\":1001,\"L\":0.380418691,\"R\":0.380039031,\"ax\":417,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":38,\"odr\":41,\"v\":1180}"}
+{"type":"pose","t":5051367041,"node":3,"seq":411,"x":0.413,"y":0.0197,"th":0.1084,"v":0.3546,"w":0.0,"wheel":[0.3546,0.3546],"duty":[0.301,0.305],"bumped":false,"ox":0.3927,"oy":0.0317,"oth":0.1744}
+{"type":"log","t":5076685416,"node":2,"seq":412,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0,\"ax\":417,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":40,\"odr\":43,\"v\":1180}"}
+{"type":"log","t":5126994791,"node":2,"seq":413,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.379660129,\"ax\":417,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":42,\"odr\":45,\"v\":1180}"}
+{"type":"pose","t":5151805708,"node":3,"seq":414,"x":0.4467,"y":0.0234,"th":0.1084,"v":0.3186,"w":0.0,"wheel":[0.3186,0.3186],"duty":[0.238,0.246],"bumped":false,"ox":0.4321,"oy":0.0386,"oth":0.1744}
+{"type":"log","t":5177639666,"node":2,"seq":415,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.38079911,\"ax\":-503,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":43,\"odr\":46,\"v\":1180}"}
+{"type":"log","t":5216029458,"node":1,"seq":416,"line":"{\"T\":1,\"L\":0.3,\"R\":0.3}"}
+{"type":"log","t":5226475000,"node":2,"seq":417,"line":"{\"T\":1001,\"L\":0,\"R\":0.380418691,\"ax\":-503,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":45,\"odr\":48,\"v\":1180}"}
+{"type":"pose","t":5251815250,"node":3,"seq":418,"x":0.4756,"y":0.0266,"th":0.1083,"v":0.2822,"w":-0.0151,"wheel":[0.2842,0.2801],"duty":[0.5,0.18],"bumped":false,"ox":0.4616,"oy":0.0439,"oth":0.1744}
+{"type":"log","t":5277198666,"node":2,"seq":419,"line":"{\"T\":1001,\"L\":0,\"R\":0.38118029,\"ax\":-503,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":46,\"odr\":49,\"v\":1180}"}
+{"type":"log","t":5328498666,"node":2,"seq":420,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.380039031,\"ax\":-503,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":48,\"odr\":51,\"v\":1180}"}
+{"type":"pose","t":5350813125,"node":3,"seq":421,"x":0.5057,"y":0.0298,"th":0.104,"v":0.3083,"w":-0.036,"wheel":[0.3133,0.3034],"duty":[0.41,0.117],"bumped":false,"ox":0.4911,"oy":0.0491,"oth":0.1744}
+{"type":"log","t":5377802625,"node":2,"seq":422,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0,\"ax\":-200,\"ay\":-9,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":-16,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":49,\"odr\":52,\"v\":1180}"}
+{"type":"log","t":5428637250,"node":2,"seq":423,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.380039031,\"ax\":-200,\"ay\":-9,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":-16,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":51,\"odr\":54,\"v\":1180}"}
+{"type":"pose","t":5452069083,"node":3,"seq":424,"x":0.5345,"y":0.0328,"th":0.1035,"v":0.2686,"w":0.0,"wheel":[0.2686,0.2686],"duty":[0.348,0.0],"bumped":false,"ox":0.5207,"oy":0.0543,"oth":0.1744}
+{"type":"log","t":5476857791,"node":2,"seq":425,"line":"{\"T\":1001,\"L\":0,\"R\":0.381562234,\"ax\":-200,\"ay\":-9,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":-16,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":52,\"odr\":55,\"v\":1180}"}
+{"type":"log","t":5526907708,"node":2,"seq":426,"line":"{\"T\":1001,\"L\":0.380418691,\"R\":0.379281982,\"ax\":-200,\"ay\":-9,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":-16,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":53,\"odr\":56,\"v\":1180}"}
+{"type":"pose","t":5551850416,"node":3,"seq":427,"x":0.5587,"y":0.0353,"th":0.1035,"v":0.2195,"w":0.0,"wheel":[0.2195,0.2195],"duty":[0.281,0.0],"bumped":false,"ox":0.5404,"oy":0.0577,"oth":0.1744}
+{"type":"log","t":5578228083,"node":2,"seq":428,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-442,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":54,\"odr\":57,\"v\":1180}"}
+{"type":"log","t":5628427333,"node":2,"seq":429,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-442,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":55,\"odr\":58,\"v\":1180}"}
+{"type":"pose","t":5650899791,"node":3,"seq":430,"x":0.5789,"y":0.0374,"th":0.1035,"v":0.2269,"w":0.0,"wheel":[0.2269,0.2269],"duty":[0.547,0.258],"bumped":false,"ox":0.5601,"oy":0.0612,"oth":0.1744}
+{"type":"log","t":5677464458,"node":2,"seq":431,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.38079911,\"ax\":-442,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":57,\"odr\":59,\"v\":1180}"}
+{"type":"log","t":5714327833,"node":1,"seq":432,"line":"{\"T\":1,\"L\":0.3,\"R\":0.3}"}
+{"type":"log","t":5728049625,"node":2,"seq":433,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.380039031,\"ax\":-442,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":58,\"odr\":61,\"v\":1180}"}
+{"type":"pose","t":5751647666,"node":3,"seq":434,"x":0.6075,"y":0.0403,"th":0.1035,"v":0.3182,"w":0.0,"wheel":[0.3182,0.3182],"duty":[0.453,0.168],"bumped":false,"ox":0.5898,"oy":0.0656,"oth":0.1744}
+{"type":"log","t":5776503500,"node":2,"seq":435,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.38079911,\"ax\":128,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":60,\"odr\":62,\"v\":1180}"}
+{"type":"log","t":5827398333,"node":2,"seq":436,"line":"{\"T\":1001,\"L\":0.380418691,\"R\":0,\"ax\":128,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":61,\"odr\":64,\"v\":1180}"}
+{"type":"pose","t":5851844833,"node":3,"seq":437,"x":0.6393,"y":0.0436,"th":0.1035,"v":0.3346,"w":0.0,"wheel":[0.3346,0.3346],"duty":[0.391,0.43],"bumped":false,"ox":0.6195,"oy":0.0699,"oth":0.1744}
+{"type":"log","t":5878668208,"node":2,"seq":438,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.38079911,\"ax\":128,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":63,\"odr\":66,\"v\":1180}"}
+{"type":"log","t":5928614958,"node":2,"seq":439,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.380039031,\"ax\":128,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":65,\"odr\":67,\"v\":1180}"}
+{"type":"pose","t":5951299375,"node":3,"seq":440,"x":0.6758,"y":0.0474,"th":0.1035,"v":0.378,"w":0.0,"wheel":[0.378,0.378],"duty":[0.328,0.34],"bumped":false,"ox":0.654,"oy":0.0755,"oth":0.1163}
+{"type":"log","t":5978291500,"node":2,"seq":441,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.38079911,\"ax\":-80,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":66,\"odr\":69,\"v\":1180}"}
+{"type":"log","t":6028751416,"node":2,"seq":442,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.380228766,\"ax\":-80,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":68,\"odr\":71,\"v\":1180}"}
+{"type":"pose","t":6050804000,"node":3,"seq":443,"x":0.7123,"y":0.0512,"th":0.1035,"v":0.3494,"w":0.0,"wheel":[0.3494,0.3494],"duty":[0.266,0.277],"bumped":false,"ox":0.6885,"oy":0.0812,"oth":0.1744}
+{"type":"log","t":6077488250,"node":2,"seq":444,"line":"{\"T\":1001,\"L\":0.190399555,\"R\":0.38079911,\"ax\":-80,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":70,\"odr\":73,\"v\":1180}"}
+{"type":"log","t":6127730208,"node":2,"seq":445,"line":"{\"T\":1001,\"L\":0.190399555,\"R\":0.190114383,\"ax\":-80,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":72,\"odr\":75,\"v\":1180}"}
+{"type":"pose","t":6150902041,"node":3,"seq":446,"x":0.7447,"y":0.0546,"th":0.1035,"v":0.3187,"w":0.0,"wheel":[0.3187,0.3187],"duty":[0.367,0.375],"bumped":false,"ox":0.7279,"oy":0.0881,"oth":0.1744}
+{"type":"log","t":6177355291,"node":2,"seq":447,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.38079911,\"ax\":282,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":73,\"odr\":76,\"v\":1180}"}
+{"type":"log","t":6217668625,"node":1,"seq":448,"line":"{\"T\":1,\"L\":0,\"R\":0}"}
+{"type":"log","t":6227616916,"node":2,"seq":449,"line":"{\"T\":1001,\"L\":0.190399555,\"R\":0.38079911,\"ax\":282,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":75,\"odr\":78,\"v\":1180}"}
+{"type":"pose","t":6251764500,"node":3,"seq":450,"x":0.7774,"y":0.058,"th":0.1035,"v":0.2855,"w":0.0,"wheel":[0.2855,0.2855],"duty":[0.0,0.0],"bumped":false,"ox":0.7575,"oy":0.0933,"oth":0.1744}
+{"type":"log","t":6277026958,"node":2,"seq":451,"line":"{\"T\":1001,\"L\":0.38079911,\"R\":0.380608805,\"ax\":282,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":77,\"odr\":79,\"v\":1180}"}
+{"type":"log","t":6326846250,"node":2,"seq":452,"line":"{\"T\":1001,\"L\":0.190399555,\"R\":0.190399555,\"ax\":282,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":78,\"odr\":80,\"v\":1180}"}
+{"type":"pose","t":6351013541,"node":3,"seq":453,"x":0.7977,"y":0.0601,"th":0.1035,"v":0.1449,"w":0.0,"wheel":[0.1449,0.1449],"duty":[0.0,0.0],"bumped":false,"ox":0.7822,"oy":0.0967,"oth":0.1163}
+{"type":"log","t":6376869208,"node":2,"seq":454,"line":"{\"T\":1001,\"L\":0,\"R\":0.190494802,\"ax\":-828,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":78,\"odr\":81,\"v\":1180}"}
+{"type":"log","t":6427608000,"node":2,"seq":455,"line":"{\"T\":1001,\"L\":0,\"R\":0.190399555,\"ax\":-828,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":79,\"odr\":82,\"v\":1180}"}
+{"type":"pose","t":6450886291,"node":3,"seq":456,"x":0.8079,"y":0.0612,"th":0.1035,"v":0.0736,"w":0.0,"wheel":[0.0736,0.0736],"duty":[0.0,0.0],"bumped":false,"ox":0.797,"oy":0.0991,"oth":0.1744}
+{"type":"log","t":6477727666,"node":2,"seq":457,"line":"{\"T\":1001,\"L\":0.190399555,\"R\":0.190209345,\"ax\":-828,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":79,\"odr\":82,\"v\":1180}"}
+{"type":"log","t":6526441583,"node":2,"seq":458,"line":"{\"T\":1001,\"L\":0.190304403,\"R\":0,\"ax\":-828,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":82,\"v\":1180}"}
+{"type":"pose","t":6551835458,"node":3,"seq":459,"x":0.8132,"y":0.0617,"th":0.1035,"v":0.0373,"w":0.0,"wheel":[0.0373,0.0373],"duty":[0.0,0.0],"bumped":false,"ox":0.802,"oy":0.0998,"oth":0.1163}
+{"type":"log","t":6576462166,"node":2,"seq":460,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-221,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"log","t":6627043791,"node":2,"seq":461,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-221,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"pose","t":6650818083,"node":3,"seq":462,"x":0.8158,"y":0.062,"th":0.1035,"v":0.019,"w":0.0,"wheel":[0.019,0.019],"duty":[0.0,0.0],"bumped":false,"ox":0.8069,"oy":0.1006,"oth":0.1744}
+{"type":"log","t":6677740458,"node":2,"seq":463,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-221,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"log","t":6727675083,"node":2,"seq":464,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-221,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"pose","t":6751592250,"node":3,"seq":465,"x":0.8172,"y":0.0621,"th":0.1035,"v":0.0096,"w":0.0,"wheel":[0.0096,0.0096],"duty":[0.0,0.0],"bumped":false,"ox":0.8069,"oy":0.1006,"oth":0.1744}
+{"type":"log","t":6778277125,"node":2,"seq":466,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-55,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"log","t":6827326041,"node":2,"seq":467,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-55,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"pose","t":6851991833,"node":3,"seq":468,"x":0.8179,"y":0.0622,"th":0.1035,"v":0.0049,"w":0.0,"wheel":[0.0049,0.0049],"duty":[0.0,0.0],"bumped":false,"ox":0.8069,"oy":0.1006,"oth":0.1744}
+{"type":"log","t":6877428416,"node":2,"seq":469,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-55,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"log","t":6926346666,"node":2,"seq":470,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-55,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"pose","t":6951110916,"node":3,"seq":471,"x":0.8182,"y":0.0622,"th":0.1035,"v":0.0025,"w":0.0,"wheel":[0.0025,0.0025],"duty":[0.0,0.0],"bumped":false,"ox":0.8069,"oy":0.1006,"oth":0.1744}
+{"type":"log","t":6977834500,"node":2,"seq":472,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-15,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"log","t":7026477041,"node":2,"seq":473,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-15,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"pose","t":7052032541,"node":3,"seq":474,"x":0.8184,"y":0.0623,"th":0.1035,"v":0.0013,"w":0.0,"wheel":[0.0013,0.0013],"duty":[0.0,0.0],"bumped":false,"ox":0.8069,"oy":0.1006,"oth":0.1744}
+{"type":"log","t":7077898875,"node":2,"seq":475,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-15,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"log","t":7126663250,"node":2,"seq":476,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-15,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"pose","t":7150804958,"node":3,"seq":477,"x":0.8184,"y":0.0623,"th":0.1035,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.8069,"oy":0.1006,"oth":0.1744}
+{"type":"log","t":7176607333,"node":2,"seq":478,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-1,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"log","t":7227268041,"node":2,"seq":479,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-1,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"pose","t":7250939166,"node":3,"seq":480,"x":0.8184,"y":0.0623,"th":0.1035,"v":0.0,"w":0.0,"wheel":[0.0,0.0],"duty":[0.0,0.0],"bumped":false,"ox":0.8069,"oy":0.1006,"oth":0.1744}
+{"type":"log","t":7277325833,"node":2,"seq":481,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-1,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":80,\"odr\":83,\"v\":1180}"}
+{"type":"log","t":7303385083,"node":1,"seq":482,"line":"DRIVE_ DONE"}
+{"type":"log","t":7303426208,"node":1,"seq":483,"line":"jetson-orin-nano# \u001b[6n[jetson-orin-nano-4gb script] wait-serial DRIVE_ DONE"}
+{"type":"log","t":7306578125,"node":1,"seq":484,"line":"[jetson-orin-nano-4gb script] serial grep -c '\"T\":1001' /tmp/esp.log; grep '\"T\":1001' /tmp/esp.log | sed -n '1p;$p'; grep '\"T\":1001' /tmp/esp.log | awk -F'\"odl\":' 'NF>1{split($2,a,\",\"); if (a[1]+0 > 50) ok=1} END{print ok ? \"RES\" \"ULT=OK\" : \"RES\" \"ULT=NO_MOTION\"}'\\r"}
+{"type":"log","t":7311574416,"node":1,"seq":485,"line":"grep -c '\"T\":1001' /tmp/esp.log; grep '\"T\":1001' /tmp/esp.log "}
+{"type":"log","t":7323667708,"node":1,"seq":486,"line":"| sed -n '1p;$p'; grep '\"T\":1001' /tmp/esp.log | awk -F'\"odl\":' 'NF>1{split($2,a"}
+{"type":"log","t":7331485750,"node":1,"seq":487,"line":",\",\"); if (a[1]+0 > 50) ok=1} END{print ok ? \"RES\" \"ULT=OK\" : \"RES\" \"ULT=NO_MOTI"}
+{"type":"log","t":7334400333,"node":1,"seq":488,"line":"ON\"}'"}
+{"type":"log","t":7365994791,"node":1,"seq":489,"line":"70"}
+{"type":"log","t":7374646333,"node":1,"seq":490,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":0,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":0,\"mz\":-267,\"odl\":0,\"odr\":0,\"v\":1180}"}
+{"type":"log","t":7379742750,"node":1,"seq":491,"line":"{\"T\":1001,\"L\":0,\"R\":0,\"ax\":-442,\"ay\":0,\"az\":8192,\"gx\":0,\"gy\":0,\"gz\":0,\"mx\":133,\"my\":-14,\"mz\":-267,\"odl\":55,\"od"}
+{"type":"log","t":7394115458,"node":1,"seq":492,"line":"RESULT=OK"}
+{"type":"log","t":7394150208,"node":1,"seq":493,"line":"jetson-orin-nano# \u001b[6n[jetson-orin-nano-4gb script] wait-serial RESULT="}
+{"type":"log","t":7394409458,"node":1,"seq":494,"line":"[jetson-orin-nano-4gb] pc=0xffff80000939a17c el=1 insns=1534603492 virtual=5.853s irqs=3783"}

@@ -1,0 +1,136 @@
+{
+  "protocol": "agent-sim/0.3",
+  "simulator": "roversim",
+  "version": "5d36bde-dirty",
+  "run_dir": "out/link-check",
+  "verdict": "pass",
+  "termination_reason": "completed",
+  "exit_code": 0,
+  "seed": null,
+  "deterministic": false,
+  "simulation_time_ns": 7394409458,
+  "wall_ms": 7403.4,
+  "nodes": 3,
+  "firmware": [
+    {
+      "path": "cache/factory-fw/flash.bin",
+      "node": 2,
+      "type": "esp32 flash image (Waveshare factory build)",
+      "sha256": "d21ebbbc871eef9f22869f0fc88607f0326ebcd0e694835faa49b98f800a236f"
+    },
+    {
+      "path": "../sbc-emu-orin-cuda/cache/jetson-r3644/Image",
+      "node": 1,
+      "type": "Jetson Orin Nano kernel (L4T r36.4.4)",
+      "sha256": "a1ffea8550d742734c2d4487675e60a24335722ac92a1c04579104c0e374c8cf"
+    },
+    {
+      "path": "../sbc-emu-orin-cuda/cache/jetson-orin-nano/initramfs.cpio.gz",
+      "node": 1,
+      "type": "Jetson Orin Nano initramfs",
+      "sha256": "5d76da16aa17a2c9483c85451dfa4518b0e70845575391b09d0ea78f441fc8c8"
+    }
+  ],
+  "conditions": [
+    {
+      "kind": "expect",
+      "condition": {
+        "log_contains": {
+          "node": 1,
+          "text": "TEGRA234_BOOT_OK"
+        }
+      },
+      "ok": true,
+      "t": 3018343625,
+      "seq": 330
+    },
+    {
+      "kind": "expect",
+      "condition": {
+        "log_contains": {
+          "node": 1,
+          "text": "LINK_ READY"
+        }
+      },
+      "ok": true,
+      "t": 3060308416,
+      "seq": 337
+    },
+    {
+      "kind": "expect",
+      "condition": {
+        "log_contains": {
+          "node": 1,
+          "text": "BASE_ UP"
+        }
+      },
+      "ok": true,
+      "t": 3268530625,
+      "seq": 349
+    },
+    {
+      "kind": "expect",
+      "condition": {
+        "log_contains": {
+          "node": 1,
+          "text": "DRIVE_ DONE"
+        }
+      },
+      "ok": true,
+      "t": 7303385083,
+      "seq": 482
+    },
+    {
+      "kind": "expect",
+      "condition": {
+        "log_contains": {
+          "node": 1,
+          "text": "RESULT="
+        }
+      },
+      "ok": true,
+      "t": 7394115458,
+      "seq": 492
+    }
+  ],
+  "metrics": {
+    "command_to_motion_latency": {
+      "unit": "ns",
+      "definition": "from the first drive command on the wire (a T:1 line with a non-zero wheel speed, node 1 or 4) to the first pose sample (node 3, 10 Hz) with |v| > 0.01 m/s; null if the rover never moved",
+      "value": 543034625
+    },
+    "command_to_feedback_latency": {
+      "unit": "ns",
+      "definition": "from the first drive command on the wire to the first base feedback (a T:1001 line from node 2) reporting a non-zero wheel speed; null if none",
+      "value": 719261250
+    },
+    "odometry_agreement": {
+      "unit": "m",
+      "definition": "the firmware's odometry against the physics' truth: firmware_path = the distance the base feedback's encoder odometry (odl, odr in cm, averaged) accumulated; truth_path = the pose samples' path length; final_error = the distance between the firmware's integrated position (ox, oy, as viewer/sim.py integrates its odometry) and the true position at the last sample; ratio = firmware_path / truth_path (1 = agreement; above 1 the encoders over-count, as skid-steer turns make them)",
+      "value": {
+        "firmware_path": 0.815,
+        "truth_path": 0.8215,
+        "ratio": 0.992,
+        "final_error": 0.04
+      }
+    },
+    "base_feedback": {
+      "unit": "count",
+      "definition": "the ESP32's base feedback lines (T:1001) seen on the wire: count, their mean period and the longest gap between two, in ns",
+      "value": {
+        "count": 104,
+        "mean_period": 49661022,
+        "max_gap": 52313542
+      }
+    }
+  },
+  "artifacts": {
+    "events": "events.ndjson",
+    "replay": "scenario.replay.yaml",
+    "config": "config.effective.yaml",
+    "capabilities": "capabilities.json",
+    "esp32_console": "esp32.log",
+    "orin_console": "orin.log",
+    "physics_console": "sim.log"
+  }
+}

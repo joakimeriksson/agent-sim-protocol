@@ -59,6 +59,27 @@ Little-endian; every record starts on an 8-byte boundary and is padded to a mult
 Every record maps to exactly one JSON message or event and back; that mapping, not the bytes, is
 what the logs record. A new field or kind is layout 2; layout 1 never changes once released.
 
+### The JSON a record stands for
+
+The kernel logs a node's `done` as the node's own JSON, so a record a node sends must stand for
+exactly one JSON text. A node uses a fixed record only when its JSON would be this canonical form,
+and kind 7 otherwise:
+
+- `done`: `{"type":"done","t":T,"wake":W,"out":[...]}` (W `null` for u64::MAX), the outputs in
+  record order.
+- CAN frame (kind 3, kind byte 0): `{"type":"frame","t":T,"port":P,"kind":"can","can_id":ID` then
+  `,"ext":true` `,"rtr":true` `,"fd":true` `,"brs":true` for each flag set, in that order, then
+  `,"data":"HEX"}` with lowercase hex.
+- Ethernet frame (kind 3, kind byte 1): `{"type":"frame","t":T,"port":P,"kind":"eth","data":"HEX"}`.
+- Everything else a node sends (signals out, serial, log, script, reset): kind 7.
+
+The kernel's records to a node (step inputs: frames, signals, serial) have no such constraint: the
+kernel logs its own JSON, and the node reads the same values either way (a signal's numbers as
+f64, as a JSON parser gives them).
+
+`session.ndjson` leaves out the `fast` members of the hello `done` and the first `step`, so a run
+logs the same bytes whichever path each node took.
+
 ## 3. The shared-memory transport
 
 One file per fast node in the run directory, created by the kernel, mapped by both sides:

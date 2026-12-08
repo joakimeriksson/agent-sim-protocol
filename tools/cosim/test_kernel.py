@@ -15,6 +15,9 @@ import yaml
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 KERNEL = HERE / "kernel.py"
+# COSIM_KERNEL=path/to/cosim-kernel runs these tests against another kernel with the same
+# command line (tools/cosim-rs); unset, they run kernel.py
+KERNEL_CMD = [os.environ["COSIM_KERNEL"]] if os.environ.get("COSIM_KERNEL") else [sys.executable, str(KERNEL)]
 CHECK = REPO / "conformance" / "check.py"
 TALKER = HERE / "examples" / "talker.py"
 ECHO = HERE / "examples" / "echo.py"
@@ -38,7 +41,7 @@ def topology(tmp: Path, **over) -> Path:
 
 
 def run(topo: Path, run_dir: Path, *extra) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(KERNEL), str(topo), "--run-dir", str(run_dir), "--overwrite", *extra],
+    return subprocess.run([*KERNEL_CMD, str(topo), "--run-dir", str(run_dir), "--overwrite", *extra],
                           capture_output=True, text=True, timeout=120)
 
 

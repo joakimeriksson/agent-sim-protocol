@@ -3,6 +3,7 @@
 //! and the node's process. A `Link` moves frames: today a frame is one line (NDJSON); the
 //! message codec on top of it is in `codec.rs`. Nothing here knows JSON.
 
+use crate::fast::Ring;
 use crate::kernel::KErr;
 use crate::value::{py_str, str_repr, Obj, Value};
 use std::fs::File;
@@ -16,6 +17,13 @@ use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::Once;
 use std::time::{Duration, Instant};
+
+pub enum FastIn<'a> {
+    /// a message of this many bytes is on the node -> kernel ring
+    Ring(usize),
+    /// a JSON line came over the connection instead
+    Line(&'a [u8]),
+}
 
 pub struct Link {
     pub name: String,
@@ -194,6 +202,105 @@ impl Link {
     fn timed_out(&mut self, expect: &str) -> KErr {
         let note = self.exit_note();
         KErr::Node(format!("node {}: no {} within {:.0} s of wall time{}", self.name, expect, self.reply_timeout_s.unwrap(), note))
+    }
+
+    /// Waits for a node's message on the fast path (FAST_PATH.md §3): the ring's head, spun on
+    /// for `spin`, then `sleeping[0] = 1`, the head once more, and a block on the connection for
+    /// a doorbell byte (0x00: look at the ring again) or a JSON line (a message too long for the
+    /// ring). A doorbell that is no longer needed is skipped.
+    pub fn recv_fast(&mut self, ring: &Ring, expect: &str, spin: Duration) -> Result<FastIn<'_>, KErr> {
+        let deadline = match self.reply_timeout_s {
+            Some(s) => {
+                start_watchdog();
+                now_ns().saturating_add((s * 1e9) as u64)
+            }
+            None => 0,
+        };
+        let head = ring.n2k_head();
+        loop {
+            while self.start < self.end && self.buf[self.start] == 0 {
+                self.start += 1;
+            }
+            if self.start == self.end {
+                self.start = 0;
+                self.end = 0;
+            }
+            let h = head.load(Ordering::SeqCst);
+            if h != 0 {
+                return Ok(FastIn::Ring(h as usize));
+            }
+            if self.start < self.end {
+                // a JSON line has begun on the connection
+                return self.recv(expect).map(FastIn::Line);
+            }
+            let t0 = Instant::now();
+            let mut h = 0;
+            while t0.elapsed() < spin {
+                h = head.load(Ordering::SeqCst);
+                if h != 0 {
+                    break;
+                }
+                std::hint::spin_loop();
+            }
+            if h != 0 {
+                return Ok(FastIn::Ring(h as usize));
+            }
+            ring.sleeping(0).store(1, Ordering::SeqCst);
+            let h = head.load(Ordering::SeqCst);
+            if h != 0 {
+                ring.sleeping(0).store(0, Ordering::SeqCst);
+                return Ok(FastIn::Ring(h as usize));
+            }
+            if deadline != 0 && now_ns() >= deadline {
+                ring.sleeping(0).store(0, Ordering::SeqCst);
+                return Err(self.timed_out(expect));
+            }
+            if self.end == self.buf.len() {
+                let n = self.buf.len();
+                self.buf.resize(n * 2, 0);
+            }
+            DEADLINE_NS.store(deadline, Ordering::SeqCst);
+            let r = self.r.read(&mut self.buf[self.end..]);
+            DEADLINE_NS.store(0, Ordering::SeqCst);
+            ring.sleeping(0).store(0, Ordering::SeqCst);
+            match r {
+                Ok(0) => {
+                    let h = head.load(Ordering::SeqCst);
+                    if h != 0 {
+                        return Ok(FastIn::Ring(h as usize));
+                    }
+                    let note = self.exit_note();
+                    return Err(KErr::Node(format!("node {}: closed the connection while a {} was awaited{}", self.name, expect, note)));
+                }
+                Ok(n) => self.end += n,
+                Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+                Err(_) => {
+                    let note = self.exit_note();
+                    return Err(KErr::Node(format!("node {}: closed the connection while a {} was awaited{}", self.name, expect, note)));
+                }
+            }
+        }
+    }
+
+    /// Publishes a message on the kernel -> node ring and rings the doorbell if the node sleeps.
+    /// False (nothing sent) when the node has not consumed the previous message within `wait`.
+    pub fn publish(&mut self, ring: &Ring, msg: &[u8], wait: Duration) -> Result<bool, KErr> {
+        let head = ring.k2n_head();
+        if head.load(Ordering::SeqCst) != 0 {
+            let t0 = Instant::now();
+            while head.load(Ordering::SeqCst) != 0 {
+                if t0.elapsed() > wait {
+                    return Ok(false);
+                }
+                std::thread::yield_now();
+            }
+        }
+        ring.write_k2n(msg);
+        head.store(msg.len() as u64, Ordering::SeqCst);
+        if ring.sleeping(1).swap(0, Ordering::SeqCst) == 1 {
+            self.send(&[0])?;
+        }
+        Ok(true)
     }
 
     /// "; it exited with N" if the node's process ends within 2 s (one that closed its end is

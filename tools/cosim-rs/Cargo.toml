@@ -6,6 +6,10 @@ description = "The lock-step co-simulation kernel of tools/cosim/kernel.py, in R
 license = "Apache-2.0"
 publish = false
 
+[lib]
+name = "cosim_kernel"
+path = "src/lib.rs"
+
 [[bin]]
 name = "cosim-kernel"
 path = "src/main.rs"
@@ -16,6 +20,7 @@ path = "src/bin/bench_node.rs"
 
 [dependencies]
 libc = "0.2"
+memmap2 = "0.9"
 ryu = "1"
 sha2 = "0.10"
 unsafe-libyaml = "0.2"

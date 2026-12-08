@@ -3,6 +3,8 @@
 //! protocol and the time model; comments here only mark where the port has to take care.
 
 use crate::codec::{Codec, JsonLines};
+use crate::fast::{self, Ring};
+use crate::transport::FastIn;
 use crate::json;
 use crate::transport::{open_link, Link};
 use crate::util;
@@ -213,6 +215,36 @@ pub struct Node {
     late_stamps: u64,
     undeclared: u64,
     exit_code: Option<i32>,
+    fast: Fast,
+    /// the declared port names in order: the fast path's port numbers
+    port_names: Vec<Str>,
+    /// messages over the ring / as JSON lines while on the fast path (both directions)
+    fast_msgs: (u64, u64),
+}
+
+/// Where a node stands on the fast path (FAST_PATH.md §1).
+enum Fast {
+    /// JSON only
+    Off,
+    /// it asked in its hello done; its ring exists; the first step will confirm it
+    Asked(Ring),
+    /// the confirming step went out; its done comes as JSON
+    Confirming(Ring),
+    /// step, done and stop travel as layout-1 records on the ring
+    On(Ring),
+}
+
+impl Fast {
+    fn ring(&self) -> Option<&Ring> {
+        match self {
+            Fast::Off => None,
+            Fast::Asked(r) | Fast::Confirming(r) | Fast::On(r) => Some(r),
+        }
+    }
+}
+
+fn without_fast(o: &Obj) -> Obj {
+    Obj(o.0.iter().filter(|(k, _)| k.as_bytes() != b"fast").cloned().collect())
 }
 
 fn sat64(x: i128) -> i64 {
@@ -292,6 +324,9 @@ pub struct Kernel {
     rbuf: Vec<u8>,
     inputs: Vec<Value>,
     due: Vec<usize>,
+    offer_fast: bool,
+    spin: std::time::Duration,
+    fbuf: Vec<u8>,
 }
 
 pub struct Options {
@@ -301,6 +336,8 @@ pub struct Options {
     pub connect_timeout_s: f64,
     pub reply_timeout_s: Option<f64>,
     pub record_session: bool,
+    /// never offer the fast path (--json-only)
+    pub json_only: bool,
 }
 
 impl Kernel {
@@ -335,6 +372,9 @@ impl Kernel {
                 late_stamps: 0,
                 undeclared: 0,
                 exit_code: None,
+                fast: Fast::Off,
+                port_names: Vec::new(),
+                fast_msgs: (0, 0),
             });
         }
         let idx = |nodes: &[Node], n: &str| nodes.iter().position(|x| x.name == n).unwrap();
@@ -439,6 +479,9 @@ impl Kernel {
             rbuf: Vec::new(),
             inputs: Vec::new(),
             due: Vec::new(),
+            offer_fast: !o.json_only,
+            spin: std::time::Duration::from_micros(std::env::var("COSIM_FAST_SPIN_US").ok().and_then(|v| v.parse().ok()).unwrap_or(10)),
+            fbuf: Vec::with_capacity(1 << 12),
         })
     }
 
@@ -549,11 +592,11 @@ impl Kernel {
     }
 
     /// The session line of the step just encoded in wbuf.
-    fn session_step(&mut self, ni: usize, t: i64) {
+    fn session_step(&mut self, ni: usize, t: i64, splice: bool) {
         if !self.session_wanted() {
             return;
         }
-        let range = self.nodes[ni].codec.json_range(&self.wbuf);
+        let range = if splice { self.nodes[ni].codec.json_range(&self.wbuf) } else { None };
         self.session_prefix("out", ni);
         match range {
             Some(r) if r.len() > 2 && self.wbuf[r.start] == b'{' => {
@@ -646,12 +689,23 @@ impl Kernel {
             msg.set_str("slice_ns", Value::Int(self.slice_ns));
             msg.set_str("t", Value::Int(0));
             msg.set_str("nodes", Value::Arr(roster.clone()));
+            if self.offer_fast {
+                let mut f = Obj::with_capacity(2);
+                f.set_str("layouts", Value::Arr(vec![Value::Int(1)]));
+                f.set_str("transports", Value::Arr(vec![Value::str("shm")]));
+                msg.set_str("fast", Value::Obj(f));
+            }
             self.send_obj(ni, &msg)?;
-            self.session_obj("out", ni, &msg);
+            // the logs are the same whichever path a node takes (and as kernel.py's)
+            self.session_obj("out", ni, &without_fast(&msg));
         }
         for ni in 0..self.nodes.len() {
             let mut done = self.recv(ni, "done")?;
-            self.session_obj("in", ni, &done);
+            if self.offer_fast && done.contains("fast") {
+                self.session_obj("in", ni, &without_fast(&done));
+            } else {
+                self.session_obj("in", ni, &done);
+            }
             let name = self.nodes[ni].name.clone();
             let bad_ports = |p: &Value| KErr::Node(format!("node {name}: ports must be [{{name, kind}}], got {}", py_repr(p)));
             let ports = done.get("ports").cloned();
@@ -695,6 +749,9 @@ impl Kernel {
             }
             self.nodes[ni].deterministic = done.get("deterministic").map(|v| v.truthy()).unwrap_or(true);
             self.nodes[ni].wake = self.wake_of(ni, &done)?;
+            if self.offer_fast {
+                self.agree_fast(ni, &done);
+            }
             let mut ma = Obj::with_capacity(3);
             ma.set_str("type", Value::str("mote_added"));
             ma.set_str("t", Value::Int(0));
@@ -935,14 +992,11 @@ impl Kernel {
             while node.pending.peek().is_some_and(|p| p.t <= big_t) {
                 self.inputs.push(node.pending.pop().unwrap().ev);
             }
-            self.wbuf.clear();
-            node.codec.encode_step(big_t, &self.inputs, &mut self.wbuf);
-            node.link.as_mut().unwrap().send(&self.wbuf)?;
-            self.session_step(ni, big_t);
+            self.send_step(ni, big_t)?;
             due.push(ni);
         }
         for &ni in &due {
-            let mut done = self.recv(ni, "done")?;
+            let mut done = self.recv_done(ni)?;
             self.session_obj("in", ni, &done);
             let t_prev = self.nodes[ni].t;
             let reached = match done.get("t").and_then(|v| v.int_like()) {
@@ -966,6 +1020,11 @@ impl Kernel {
             }
             self.nodes[ni].t = reached;
             self.nodes[ni].exchanges += 1;
+            if matches!(self.nodes[ni].fast, Fast::Confirming(_)) {
+                if let Fast::Confirming(r) = std::mem::replace(&mut self.nodes[ni].fast, Fast::Off) {
+                    self.nodes[ni].fast = Fast::On(r);
+                }
+            }
         }
         self.due = due;
         let dt = wall0.elapsed().as_nanos() as u64;
@@ -982,6 +1041,111 @@ impl Kernel {
         Ok(())
     }
 
+    /// A node's hello done asked for the fast path: make its ring (FAST_PATH.md §1.2, §3). A
+    /// ring that cannot be made leaves the node on JSON (the first step does not confirm).
+    fn agree_fast(&mut self, ni: usize, done: &Obj) {
+        let Some(Value::Obj(f)) = done.get("fast") else { return };
+        let ok = matches!(f.get("layout"), Some(Value::Int(1))) && f.get("transport").is_some_and(|t| t.is_str("shm"));
+        if !ok {
+            return;
+        }
+        let dir = std::fs::canonicalize(&self.run_dir).unwrap_or_else(|_| PathBuf::from(&self.run_dir));
+        let path = dir.join(format!("{}.ring", self.nodes[ni].name));
+        self.nodes[ni].port_names = self.nodes[ni].ports.iter().map(|(k, _)| k.clone()).collect();
+        // COSIM_FAST_RING_BYTES: a small ring for tests of the too-long-for-the-ring fallback
+        let ring_bytes = std::env::var("COSIM_FAST_RING_BYTES").ok().and_then(|v| v.parse().ok()).unwrap_or(fast::RING_BYTES);
+        match Ring::create(&path, ring_bytes) {
+            Ok(r) => self.nodes[ni].fast = Fast::Asked(r),
+            Err(e) => eprintln!("[kernel] node {}: no fast path ({}: {e}); JSON", self.nodes[ni].name, path.display()),
+        }
+    }
+
+    /// Sends node `ni` its step to `t` with self.inputs, by the path it is on, and logs it.
+    fn send_step(&mut self, ni: usize, t: i64) -> Result<(), KErr> {
+        let node = &mut self.nodes[ni];
+        match &node.fast {
+            Fast::On(_) => {
+                let Node { fast, link, port_names, signals_in, codec, fast_msgs, .. } = node;
+                let Fast::On(ring) = fast else { unreachable!() };
+                let link = link.as_mut().unwrap();
+                let fits = fast::encode_step(t, &self.inputs, port_names, signals_in, &mut self.fbuf) && self.fbuf.len() <= ring.ring_bytes;
+                if fits && link.publish(ring, &self.fbuf, std::time::Duration::from_secs(1))? {
+                    fast_msgs.0 += 1;
+                } else {
+                    fast_msgs.1 += 1;
+                    // too long for the ring (or the node never took the last one): one JSON line
+                    self.wbuf.clear();
+                    codec.encode_step(t, &self.inputs, &mut self.wbuf);
+                    link.send(&self.wbuf)?;
+                }
+                self.session_step(ni, t, false);
+            }
+            Fast::Asked(ring) => {
+                // the confirmation (FAST_PATH.md §1.3), in the first step, still JSON
+                let mut f = Obj::with_capacity(5);
+                f.set_str("layout", Value::Int(1));
+                f.set_str("shm", Value::str(&ring.path));
+                f.set_str("ports", Value::Arr(node.ports.iter().map(|(k, _)| Value::Str(k.clone())).collect()));
+                f.set_str("signals_in", Value::Arr(node.signals_in.iter().cloned().map(Value::Str).collect()));
+                f.set_str("signals_out", Value::Arr(node.signals_out.iter().cloned().map(Value::Str).collect()));
+                self.wbuf.clear();
+                node.codec.encode_step(t, &self.inputs, &mut self.wbuf);
+                let nl = self.wbuf.pop();
+                debug_assert_eq!(nl, Some(b'\n'));
+                self.wbuf.pop(); // the closing brace
+                self.wbuf.extend_from_slice(b",\"fast\":");
+                json::write_obj(&f, &mut self.wbuf);
+                self.wbuf.extend_from_slice(b"}\n");
+                node.link.as_mut().unwrap().send(&self.wbuf)?;
+                if let Fast::Asked(r) = std::mem::replace(&mut node.fast, Fast::Off) {
+                    node.fast = Fast::Confirming(r);
+                }
+                self.session_step(ni, t, false);
+            }
+            _ => {
+                self.wbuf.clear();
+                node.codec.encode_step(t, &self.inputs, &mut self.wbuf);
+                node.link.as_mut().unwrap().send(&self.wbuf)?;
+                self.session_step(ni, t, true);
+            }
+        }
+        Ok(())
+    }
+
+    /// Node `ni`'s done, by the path it is on.
+    fn recv_done(&mut self, ni: usize) -> Result<Obj, KErr> {
+        if !matches!(self.nodes[ni].fast, Fast::On(_)) {
+            return self.recv(ni, "done");
+        }
+        let spin = self.spin;
+        let Node { fast, link, port_names, codec, name, fast_msgs, .. } = &mut self.nodes[ni];
+        let Fast::On(ring) = fast else { unreachable!() };
+        let link = link.as_mut().unwrap();
+        let msg = match link.recv_fast(ring, "done", spin)? {
+            FastIn::Ring(len) => {
+                fast_msgs.0 += 1;
+                ring.read_n2k(len, &mut self.fbuf);
+                ring.n2k_head().store(0, std::sync::atomic::Ordering::SeqCst);
+                fast::decode_from_node(&self.fbuf, port_names).map_err(|e| KErr::Node(format!("node {name}: malformed record ({e})")))?
+            }
+            FastIn::Line(frame) => match codec.decode(frame).inspect(|_| fast_msgs.1 += 1) {
+                Ok(m) => m,
+                Err(e) => {
+                    let line = String::from_utf8_lossy(frame);
+                    return Err(KErr::Node(format!("node {name}: malformed line ({}): {}", e, str_repr(trunc_chars(&line, 120).as_bytes()))));
+                }
+            },
+        };
+        let node = &self.nodes[ni];
+        match msg {
+            Value::Obj(o) if o.get("type").is_some_and(|t| t.is_str("done")) => Ok(o),
+            other => {
+                let s = py_str(&other);
+                Err(KErr::Node(format!("node {}: expected done, got {}", node.name, trunc_chars(&s, 120))))
+            }
+        }
+    }
+
     pub fn stop(&mut self, reason: &str) {
         for ni in 0..self.nodes.len() {
             if self.nodes[ni].link.is_none() {
@@ -991,13 +1155,41 @@ impl Kernel {
             msg.set_str("type", Value::str("stop"));
             msg.set_str("t", Value::Int(self.t));
             msg.set_str("reason", Value::str(reason));
-            if self.send_obj(ni, &msg).is_ok() {
+            let mut sent = false;
+            if let Node { fast: Fast::On(ring), link: Some(link), .. } = &mut self.nodes[ni] {
+                fast::encode_stop(self.t, reason, &mut self.fbuf);
+                match link.publish(ring, &self.fbuf, std::time::Duration::from_millis(100)) {
+                    Ok(true) => {
+                        sent = true;
+                        self.session_obj("out", ni, &msg);
+                    }
+                    Ok(false) => {}
+                    Err(_) => continue,
+                }
+            }
+            if !sent && self.send_obj(ni, &msg).is_ok() {
                 self.session_obj("out", ni, &msg);
+            }
+        }
+        if std::env::var_os("COSIM_FAST_REPORT").is_some() {
+            for n in &self.nodes {
+                let path = match n.fast {
+                    Fast::Off => "json",
+                    Fast::Asked(_) | Fast::Confirming(_) => "fast (never confirmed)",
+                    Fast::On(_) => "fast",
+                };
+                eprintln!("[kernel] fast path: node {} {path}: {} messages on the ring, {} as JSON lines", n.name, n.fast_msgs.0, n.fast_msgs.1);
             }
         }
         for node in self.nodes.iter_mut() {
             if let Some(link) = node.link.take() {
                 node.exit_code = link.close(10.0);
+            }
+            // the ring file is the transport's, not a result: the run directory stays as a
+            // JSON run's
+            if let Some(path) = node.fast.ring().map(|r| r.path.clone()) {
+                node.fast = Fast::Off;
+                let _ = std::fs::remove_file(path);
             }
         }
     }

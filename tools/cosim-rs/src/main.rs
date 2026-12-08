@@ -2,22 +2,15 @@
 //! directory (events.ndjson and session.ndjson byte for byte), same exit codes; less time
 //! spent per round.
 
-mod codec;
-mod json;
-mod kernel;
-mod transport;
-mod util;
-mod value;
-mod yaml;
-
-use kernel::{load_topology, Kernel, Options};
-use value::py_float_str;
+use cosim_kernel::kernel::{load_topology, Kernel, Options};
+use cosim_kernel::value::{self, py_float_str};
+use cosim_kernel::util;
 
 const USAGE: &str = "usage: cosim-kernel [-h] --run-dir RUN_DIR [--overwrite] [--until-ms UNTIL_MS]
                     [--wall-timeout-s WALL_TIMEOUT_S]
                     [--connect-timeout-s CONNECT_TIMEOUT_S]
                     [--reply-timeout-s REPLY_TIMEOUT_S] [--compare COMPARE]
-                    [--no-session]
+                    [--no-session] [--json-only]
                     topology";
 
 const HELP: &str = "
@@ -41,6 +34,8 @@ options:
   --compare COMPARE     a session.ndjson from an earlier run; report the first divergence
   --no-session          do not write session.ndjson (every message both ways; it is larger than
                         events.ndjson); --compare still works without it
+  --json-only           never offer the fast path (tools/cosim/FAST_PATH.md): every node
+                        speaks JSON, as with kernel.py
 ";
 
 struct Args {
@@ -53,6 +48,7 @@ struct Args {
     reply_timeout_s: f64,
     compare: Option<String>,
     no_session: bool,
+    json_only: bool,
 }
 
 fn usage_error(msg: &str) -> ! {
@@ -64,7 +60,7 @@ fn usage_error(msg: &str) -> ! {
 /// may be a negative number, `--` ends the options.
 fn parse_args(argv: &[String]) -> Args {
     const VALUED: &[&str] = &["--run-dir", "--until-ms", "--wall-timeout-s", "--connect-timeout-s", "--reply-timeout-s", "--compare"];
-    const FLAGS: &[&str] = &["--overwrite", "--no-session", "--help"];
+    const FLAGS: &[&str] = &["--overwrite", "--no-session", "--json-only", "--help"];
     let mut a = Args {
         topology: String::new(),
         run_dir: String::new(),
@@ -75,6 +71,7 @@ fn parse_args(argv: &[String]) -> Args {
         reply_timeout_s: 60.0,
         compare: None,
         no_session: false,
+        json_only: false,
     };
     let mut positional: Vec<String> = Vec::new();
     let mut have_run_dir = false;
@@ -119,6 +116,7 @@ fn parse_args(argv: &[String]) -> Args {
             match opt.as_str() {
                 "--overwrite" => a.overwrite = true,
                 "--no-session" => a.no_session = true,
+                "--json-only" => a.json_only = true,
                 _ => {
                     println!("{USAGE}\n{HELP}");
                     std::process::exit(0);
@@ -220,6 +218,7 @@ fn main() {
         connect_timeout_s: a.connect_timeout_s,
         reply_timeout_s: if a.reply_timeout_s > 0.0 { Some(a.reply_timeout_s) } else { None },
         record_session: !a.no_session,
+        json_only: a.json_only,
     };
     let mut k = match Kernel::new(topo, &run_dir, opts) {
         Ok(k) => k,

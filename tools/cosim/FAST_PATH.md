@@ -101,5 +101,15 @@ once more (the writer may have published in between), and block on the node's ex
 one doorbell byte. A writer that publishes and then sees `sleeping[other] == 1` clears it and sends
 the doorbell byte. A Python node may skip spinning and always block.
 
+The doorbell byte is 0x00. A message too long for the ring goes over the socket instead as one
+JSON line (it starts with `{`, ends with `\n`), with the ring's head left at 0: a reader blocked on
+the socket reads one byte, and 0x00 means "look at the ring", `{` the start of such a line. A
+reader can see a doorbell byte it no longer needs (it found the message on its re-check while the
+writer was already ringing); it then finds the ring empty and waits again.
+
+Memory ordering: head and sleeping are accessed with sequentially consistent atomics (the writer
+stores head, then swaps the other's sleeping to 0 and rings if it was 1; the reader stores its
+sleeping 1, then loads head), so a publish is never missed.
+
 The socket stays open for the whole run: it carries the doorbells, and it is how the kernel sees a
 node die.

@@ -147,12 +147,44 @@ SCENARIOS: list[tuple] = [
     ("YAML anchors and merge keys", "name: anchors\nuntil_ms: 4\nbase: &b {cmd: [" + PY + ", " + str(WEIRD) + "], args: {period_us: 700}}\nnodes:\n  w1: {<<: *b}\n  w2:\n    <<: *b\n    args: {period_us: 900, extra: [1, 2]}\n"
      "wires:\n  - [w1.eth0, w2.eth0, {delay_us: 2}]\n", [], ""),
     ("run dir exists without --overwrite", base(), ["@no-overwrite"], ""),
+    ("mixed: talker/echo/ethnode, one eth node JSON",
+     {**base(until_ms=50, wires=[["talker.uart", "echo.rx", {"baud": 115200}], ["a.eth0", "b.eth0", {"rate_bps": 100e6, "overhead_bytes": 20, "delay_us": 5}]]),
+      "nodes": {"talker": {"cmd": [PY, str(TALKER), "--lockstep", "$LOCKSTEP"], "args": {"period_ms": 3}},
+                "echo": {"cmd": [PY, str(ECHO)]},
+                "a": {"cmd": [PY, str(ETH)], "args": {"send_at_ms": [3, 10, 20], "burst": 3, "len": 64}},
+                "b": {"cmd": [PY, str(ETH)], "args": {"send_at_ms": [7, 30], "burst": 2, "len": 1514}, "env": {"NOT_FAST": "1"}}}}, [], ""),
     # known deviations: kernel.py dies with a Python traceback (exit 1, often no result.json);
     # cosim-kernel reports the same fault with the exit code its kind has
     ("deviation: wire options not a mapping", base(wires=[["talker.uart", "echo.rx", [1]]]), [], "deviation:1:2"),
     ("deviation: a port on two wires", {**weird_world(), "wires": [["w1.eth0", "w2.eth0"], ["w1.eth0", "echo.rx"]]}, [], "deviation:1:2"),
     ("deviation: node entry not a mapping", with_nodes(base(), echo="python3 echo.py"), [], "deviation:1:2"),
     ("deviation: node command not found", with_nodes(base(), echo={"cmd": ["/no/such/node"]}), [], "deviation:1:4"),
+]
+
+
+# scenarios run again with the fast path asked for (fastify): logs byte-identical to kernel.py's
+FAST_VARIANTS = [
+    "test: run directory (talker tcp + echo pipe)",
+    "test: wake bounds the slice (5 ms slice, 7 ms talker)",
+    "test: whole rounds",
+    "test: eth frames at the link rate",
+    "test: a node that dies",
+    "talker/echo, whole rounds, 1 ms",
+    "talker/echo, --no-session",
+    "talker/echo, --until-ms 12.5",
+    "serial pace: false",
+    "listen: tcp:127.0.0.1:0 + echo on $LOCKSTEP",
+    "env, cwd, firmware entries",
+    "weird JSON, both modes of wire, fan-out, late stamps",
+    "weird JSON, whole rounds, 3 ms slice",
+    "weird JSON, --compare against itself (identical)",
+    "weird JSON, --compare against an edited session (diverges)",
+    "node fails: malformed line",
+    "node fails: exits mid-run (3)",
+    "node fails: closes its end",
+    "node fails: reply timeout",
+    "node exits 5 after stop",
+    "mixed: talker/echo/ethnode, one eth node JSON",
 ]
 
 
@@ -170,6 +202,39 @@ def can_bind_unix() -> bool:
         shutil.rmtree(d, ignore_errors=True)
 
 
+NODE_PY = ("talker.py", "echo.py", "ethnode.py")
+
+
+def fastify(topo):
+    """The same topology with every node that can take the fast path asking for it: node.py
+    nodes (COSIM_NODE_FAST=1) and cosim-bench-node (--fast). Hand-written nodes (weird.py,
+    `python -c`) stay JSON, so most of these runs are mixed."""
+    topo = json.loads(json.dumps(topo))
+    for spec in topo["nodes"].values():
+        cmd = [str(a) for a in spec.get("cmd") or []] if isinstance(spec, dict) else []
+        if isinstance(spec, dict) and (spec.get("env") or {}).get("NOT_FAST"):
+            continue  # this node stays JSON: a mixed run
+        if any(c.endswith(NODE_PY) for c in cmd):
+            spec["env"] = dict(spec.get("env") or {}, COSIM_NODE_FAST="1")
+        elif cmd and cmd[0].endswith("cosim-bench-node"):
+            spec["cmd"] = cmd[:1] + ["--fast"] + cmd[1:]
+    return topo
+
+
+def bench_world(node_bin: str, **over) -> dict:
+    """Two Rust bench nodes, one on a pipe and one on TCP, on an eth rate wire and a CAN wire,
+    sending each other signals; each logs the inputs it saw, so a node that decoded a record
+    differently from the JSON would change events.ndjson."""
+    common = ["--frames", "--log-inputs", "--out", "x", "--in", "y"]
+    topo = {"name": "bench-world", "slice_us": 100, "seed": 5, "until_ms": 20,
+            "nodes": {"a": {"cmd": [node_bin, *common, "--period-us", "100"]},
+                      "b": {"cmd": [node_bin, *common, "--period-us", "250", "--lockstep", "$LOCKSTEP"]}},
+            "wires": [["a.eth0", "b.eth0", {"rate_bps": 1e9, "overhead_bytes": 20}], ["a.can0", "b.can0", {"delay_us": 1}]],
+            "signals": [["a.x", "b.y"], ["b.x", "a.y"]]}
+    topo.update(over)
+    return topo
+
+
 def write_topology(d: Path, topo) -> Path:
     p = d / "topo.yaml"
     if topo is None:
@@ -178,18 +243,26 @@ def write_topology(d: Path, topo) -> Path:
     return p
 
 
-def run_one(kernel: list[str], d: Path, topo, extra: list[str], ref_session: Path | None) -> dict:
+def run_one(kernel: list[str], d: Path, topo, extra: list[str], ref_session: Path | None, rust: bool = False) -> dict:
     d.mkdir(parents=True, exist_ok=True)
     tp = write_topology(d, topo)
     args = [a for a in extra if not a.startswith("@")]
+    env = dict(os.environ)
+    if rust:
+        # which nodes took the fast path, on stderr (left out of the stderr comparison)
+        env["COSIM_FAST_REPORT"] = "1"
+        args += [a[4:] for a in extra if a.startswith("@rs:")]
+        env.update(a[7:].split("=", 1) for a in extra if a.startswith("@rsenv:"))
     overwrite = ["--overwrite"]
     if "@no-overwrite" in extra:
         (d / "run").mkdir(exist_ok=True)
         overwrite = []
     if ref_session is not None:
         args += ["--compare", str(ref_session)]
-    p = subprocess.run([*kernel, tp.name, "--run-dir", "run", *overwrite, *args], cwd=d, capture_output=True, text=True, timeout=120)
-    return {"code": p.returncode, "stderr": p.stderr.splitlines(), "dir": d / "run"}
+    p = subprocess.run([*kernel, tp.name, "--run-dir", "run", *overwrite, *args], cwd=d, capture_output=True, text=True, timeout=120, env=env)
+    lines = p.stderr.splitlines()
+    fastlines = [l for l in lines if l.startswith("[kernel] fast path:")]
+    return {"code": p.returncode, "stderr": [l for l in lines if l not in fastlines], "fast": fastlines, "dir": d / "run"}
 
 
 VOLATILE = {"version", "wall_ms"}
@@ -215,8 +288,25 @@ def same_json(a, b) -> bool:
     return json.dumps(a, sort_keys=False) == json.dumps(b, sort_keys=False)
 
 
+def fast_check(rs: dict, flags: str) -> list[str]:
+    """That the Rust run took the path the scenario is about."""
+    import re
+    nodes = [re.match(r"\[kernel\] fast path: node (\S+) (json|fast.*?): (\d+) messages on the ring, (\d+) as JSON lines", l) for l in rs["fast"]]
+    nodes = [m.groups() for m in nodes if m]
+    on_ring = sum(int(m[2]) for m in nodes if m[1] == "fast")
+    lines = sum(int(m[3]) for m in nodes if m[1] == "fast")
+    # (a run that fails early may end before the first step confirmed the fast path)
+    if flags in ("fast", "fast-small") and rs["code"] in (0, 1) and not on_ring:
+        return [f"no node took the fast path: {rs['fast']}"]
+    if flags == "fast-small" and not lines:
+        return [f"nothing went as a JSON line past the small ring: {rs['fast']}"]
+    if flags == "json-only" and any(m[1] != "json" for m in nodes):
+        return [f"--json-only, yet: {rs['fast']}"]
+    return []
+
+
 def compare_dirs(py: dict, rs: dict, flags: str) -> list[str]:
-    problems = []
+    problems = fast_check(rs, flags)
     if flags.startswith("deviation:"):
         _, want_py, want_rs = flags.split(":")
         if (py["code"], rs["code"]) != (int(want_py), int(want_rs)):
@@ -291,6 +381,20 @@ def main() -> int:
         print(f"no {a.kernel}: cargo build --release --offline in tools/cosim-rs", file=sys.stderr)
         return 2
     kernels = {"py": [PY, str(PYKERNEL)], "rs": [a.kernel]}
+    node_bin = str(Path(a.kernel).with_name("cosim-bench-node"))
+    by_name = {s[0]: s for s in SCENARIOS}
+    for name in FAST_VARIANTS:
+        _, topo, extra, flags = by_name[name]
+        SCENARIOS.append((f"[fast] {name}", fastify(topo), extra, "fast"))
+    SCENARIOS.extend([
+        ("[fast] Rust bench nodes, pipe + tcp, frames, inputs logged", fastify(bench_world(node_bin)), [], "fast"),
+        ("[fast] Rust bench nodes, whole rounds", fastify(bench_world(node_bin, rounds="whole", slice_us=300)), [], "fast"),
+        ("[json] Rust bench nodes (no --fast)", bench_world(node_bin), [], "json-only"),
+        ("[fast, 200-byte ring] Rust bench nodes: long messages as JSON lines both ways", fastify(bench_world(node_bin)), ["@rsenv:COSIM_FAST_RING_BYTES=200"], "fast-small"),
+        ("[fast, 160-byte ring] Python nodes: long messages as JSON lines both ways", fastify(by_name["mixed: talker/echo/ethnode, one eth node JSON"][1]), ["@rsenv:COSIM_FAST_RING_BYTES=160"], "fast-small"),
+        ("[--json-only] fast-capable nodes", fastify(by_name["mixed: talker/echo/ethnode, one eth node JSON"][1]), ["@rs:--json-only"], "json-only"),
+        ("[--json-only] Rust bench nodes", fastify(bench_world(node_bin)), ["@rs:--json-only"], "json-only"),
+    ])
     root = Path(tempfile.mkdtemp(prefix="cosim-compare-"))
     failed, skipped, yaml_bytes_differ = 0, 0, []
     unix_ok = can_bind_unix()
@@ -307,7 +411,7 @@ def main() -> int:
             ref = None
             if any(x.startswith("@compare") for x in extra):
                 # record a session with this kernel first, then (perhaps edited) compare to it
-                r0 = run_one(cmd, d / "ref", topo, [], None)
+                r0 = run_one(cmd, d / "ref", topo, [], None, rust=(which == "rs"))
                 ref = r0["dir"] / "session.ndjson"
                 lines = ref.read_text().splitlines()
                 if "@compare-edited" in extra:
@@ -322,7 +426,7 @@ def main() -> int:
                     ref = d / "self.ndjson"
                 # the same relative path in both kernels' stderr
                 ref = Path(os.path.relpath(ref, d))
-            res[which] = run_one(cmd, d, topo, extra, ref)
+            res[which] = run_one(cmd, d, topo, extra, ref, rust=(which == "rs"))
         problems = compare_dirs(res["py"], res["rs"], flags)
         ok = not problems
         failed += not ok

@@ -83,6 +83,40 @@ mostly syscalls: one `write` and one `read` per node per round. The reply timeou
 add a `poll` per message: a watchdog thread interrupts a blocked `read` only once a deadline
 has passed.
 
+## Fast path
+
+cosim-kernel implements `tools/cosim/FAST_PATH.md`. kernel.py stays JSON only. The kernel
+offers the fast path in every hello unless it runs with `--json-only`. A node that answers
+with `"fast":{"layout":1,"transport":"shm"}` gets a ring, `RUN_DIR/NODE.ring` (4 MiB per
+direction). The first step confirms it in JSON. From the next step on, step, done and stop
+travel as layout-1 records on the ring, with a 0x00 doorbell on the node's own connection
+when the other side sleeps. Records are decoded back to the JSON values the JSON path
+carries, so events.ndjson and session.ndjson are byte-identical whichever path a node takes
+(and identical to kernel.py's). The session leaves out the `fast` members. The ring file is
+deleted at the end of the run.
+
+- Nodes: `node.py` opts in with `fast = True` on the handler, `serve(h, lockstep,
+  fast=True)` or `COSIM_NODE_FAST=1`. `cosim-bench-node --fast` is a Rust node (it spins,
+  then blocks).
+- `COSIM_FAST_REPORT=1` prints per node which path it took and how many messages went on the
+  ring or as JSON lines.
+- `COSIM_FAST_SPIN_US` is the kernel's spin before it blocks (default 10).
+- `COSIM_FAST_RING_BYTES` shrinks the ring, to test the too-long-for-the-ring fallback.
+
+Kernel only (as above, 100,000 rounds, session on, µs per round):
+
+| kernel       | transport | path | CPU µs | wall µs |
+|--------------|-----------|------|-------:|--------:|
+| kernel.py    | tcp       | json |   47.1 |    58.9 |
+| cosim-kernel | tcp       | json |   14.1 |    33.5 |
+| cosim-kernel | tcp       | fast |    3.3 |     3.7 |
+| kernel.py    | pipe      | json |   29.3 |    32.1 |
+| cosim-kernel | pipe      | json |   10.0 |    17.9 |
+| cosim-kernel | pipe      | fast |    3.0 |     3.0 |
+
+The Python talker/echo pair gains nothing: 10.4 µs per round as JSON, 12.0 fast. A Python node
+does not spin, so it pays a doorbell for every wait, and its own work dominates.
+
 ## Layout
 
 - `src/value.rs`: the data model (what `json.loads`/`yaml.safe_load` give Python) and the
@@ -96,9 +130,10 @@ has passed.
   top of libyaml events. Also a `safe_dump`-style emitter.
 - `src/transport.rs`: links to nodes (pipe, spawned with `$LOCKSTEP`, `listen:` tcp/unix),
   their processes, and the reply-timeout watchdog. It moves frames and knows nothing of JSON.
-- `src/codec.rs`: the message codec on top of a link. Today that is `JsonLines`. **A binary
-  fast path is another implementation of the `Codec` trait.** The kernel, the session log
-  (always JSON) and the transports stay as they are.
+- `src/codec.rs`: the JSON-lines codec on top of a link.
+- `src/fast.rs`: the fast path, i.e. the ring file and the layout-1 records, encoded from and
+  decoded to JSON values. `Link::recv_fast`/`publish` in transport.rs do the waiting and the
+  doorbells.
 - `src/kernel.rs`: the topology, hello, rounds, routing, stop and run directory, i.e.
   kernel.py's `load_topology` and `Kernel`.
 

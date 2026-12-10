@@ -11,6 +11,7 @@ const USAGE: &str = "usage: cosim-kernel [-h] --run-dir RUN_DIR [--overwrite] [-
                     [--connect-timeout-s CONNECT_TIMEOUT_S]
                     [--reply-timeout-s REPLY_TIMEOUT_S] [--compare COMPARE]
                     [--no-session] [--json-only]
+                    [--snapshot-at MS] [--snapshot-dir DIR] [--restore DIR]
                     topology";
 
 const HELP: &str = "
@@ -36,6 +37,13 @@ options:
                         events.ndjson); --compare still works without it
   --json-only           never offer the fast path (tools/cosim/FAST_PATH.md): every node
                         speaks JSON, as with kernel.py
+  --snapshot-at MS      at the first round boundary at or after MS, every node saves itself
+                        (a `snapshot` message: it writes a file) and the kernel writes what is
+                        in flight between them to kernel.json; the run goes on
+  --snapshot-dir DIR    where (default RUN_DIR/snapshot)
+  --restore DIR         go on from a snapshot: each node is started with COSIM_RESTORE=its file
+                        in its environment and a hello at its time in the snapshot (the
+                        topology must be the one saved)
 ";
 
 struct Args {
@@ -49,6 +57,9 @@ struct Args {
     compare: Option<String>,
     no_session: bool,
     json_only: bool,
+    snapshot_at_ms: Option<f64>,
+    snapshot_dir: Option<String>,
+    restore: Option<String>,
 }
 
 fn usage_error(msg: &str) -> ! {
@@ -59,7 +70,7 @@ fn usage_error(msg: &str) -> ! {
 /// argparse's rules: `--opt VALUE` or `--opt=VALUE`, any unique prefix of an option, a value
 /// may be a negative number, `--` ends the options.
 fn parse_args(argv: &[String]) -> Args {
-    const VALUED: &[&str] = &["--run-dir", "--until-ms", "--wall-timeout-s", "--connect-timeout-s", "--reply-timeout-s", "--compare"];
+    const VALUED: &[&str] = &["--run-dir", "--until-ms", "--wall-timeout-s", "--connect-timeout-s", "--reply-timeout-s", "--compare", "--snapshot-at", "--snapshot-dir", "--restore"];
     const FLAGS: &[&str] = &["--overwrite", "--no-session", "--json-only", "--help"];
     let mut a = Args {
         topology: String::new(),
@@ -72,6 +83,9 @@ fn parse_args(argv: &[String]) -> Args {
         compare: None,
         no_session: false,
         json_only: false,
+        snapshot_at_ms: None,
+        snapshot_dir: None,
+        restore: None,
     };
     let mut positional: Vec<String> = Vec::new();
     let mut have_run_dir = false;
@@ -144,6 +158,9 @@ fn parse_args(argv: &[String]) -> Args {
             "--connect-timeout-s" => a.connect_timeout_s = float(&opt, &v),
             "--reply-timeout-s" => a.reply_timeout_s = float(&opt, &v),
             "--compare" => a.compare = Some(v),
+            "--snapshot-at" => a.snapshot_at_ms = Some(float(&opt, &v)),
+            "--snapshot-dir" => a.snapshot_dir = Some(v),
+            "--restore" => a.restore = Some(v),
             _ => unreachable!(),
         }
     }
@@ -219,6 +236,9 @@ fn main() {
         reply_timeout_s: if a.reply_timeout_s > 0.0 { Some(a.reply_timeout_s) } else { None },
         record_session: !a.no_session,
         json_only: a.json_only,
+        snapshot_at_ns: a.snapshot_at_ms.map(|m| (m * 1_000_000.0).round_ties_even() as i64),
+        snapshot_dir: a.snapshot_dir.as_ref().map(|d| util::py_path(d)),
+        restore: a.restore.as_ref().map(|d| util::py_path(d)),
     };
     let mut k = match Kernel::new(topo, &run_dir, opts) {
         Ok(k) => k,

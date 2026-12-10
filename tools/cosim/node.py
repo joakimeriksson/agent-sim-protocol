@@ -7,6 +7,12 @@ A node is a `Handler` subclass. The kernel speaks first:
     hello {type, proto:1, id, seed, args, slice_ns, t}   ->  done {t, wake, out:[], ports, signals}
     step  {type, t:T, in:[...]}                           ->  done {t:T, wake, out:[...]}
     stop  {type, t, reason}                               ->  (the node exits)
+    snapshot {type, t, path}                              ->  done {t, saved: path} | done {t, error}
+
+`snapshot` (cosim-kernel's --snapshot-at) comes between steps, at the end of the node's last
+step: the node writes all it needs to go on from there to `path` (`on_snapshot`). A kernel run
+with --restore starts the node with COSIM_RESTORE=that path in its environment and a hello at
+the snapshot's `t`; the node loads it before it answers (`on_hello`).
 
 `serve(handler)` runs that loop on stdin/stdout (the kernel spawned us on a pipe) or, with
 `--lockstep tcp:HOST:PORT` / `--lockstep unix:PATH` on the command line, connects to the kernel
@@ -53,6 +59,10 @@ class Handler:
 
     def on_stop(self, t: int, reason: str) -> None:
         pass
+
+    def on_snapshot(self, t: int, path: str) -> None:
+        """Write everything needed to go on from `t` to `path` (raise if the node cannot)."""
+        raise NotImplementedError("this node does not save snapshots")
 
 
 def _dumps(obj: Any) -> bytes:
@@ -329,6 +339,15 @@ def serve(handler: Handler, lockstep: Optional[str] = None, fast: Optional[bool]
         elif kind == "stop":
             handler.on_stop(int(msg.get("t", t)), str(msg.get("reason", "")))
             return
+        elif kind == "snapshot":
+            # a JSON line either way (a kernel on the fast path takes one where it waits for a record)
+            try:
+                if int(msg.get("t", -1)) != t:
+                    raise ValueError(f"a snapshot at t={msg.get('t')} ns, but the node stands at {t} ns")
+                handler.on_snapshot(t, str(msg["path"]))
+                pipe.send({"type": "done", "t": t, "saved": str(msg["path"])})
+            except Exception as e:  # noqa: BLE001 (any failure is the kernel's to report)
+                pipe.send({"type": "done", "t": t, "error": f"{type(e).__name__}: {e}"})
         else:
             raise SystemExit(f"node: unknown message type {kind!r}")
 

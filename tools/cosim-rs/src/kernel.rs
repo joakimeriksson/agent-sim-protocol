@@ -327,6 +327,11 @@ pub struct Kernel {
     offer_fast: bool,
     spin: std::time::Duration,
     fbuf: Vec<u8>,
+    /// --snapshot-at: the first round boundary at or after it saves the run to `snapshot_dir`
+    snapshot_at: Option<i64>,
+    snapshot_dir: String,
+    /// --restore: kernel.json of a snapshot, and its directory
+    restore: Option<(Obj, PathBuf)>,
 }
 
 pub struct Options {
@@ -338,7 +343,17 @@ pub struct Options {
     pub record_session: bool,
     /// never offer the fast path (--json-only)
     pub json_only: bool,
+    /// save the run at the first round boundary at or after this (--snapshot-at)
+    pub snapshot_at_ns: Option<i64>,
+    /// where (--snapshot-dir; default RUN_DIR/snapshot)
+    pub snapshot_dir: Option<String>,
+    /// go on from a snapshot directory (--restore)
+    pub restore: Option<String>,
 }
+
+/// The snapshot directory's kernel file and its format.
+pub const SNAPSHOT_FILE: &str = "kernel.json";
+const SNAPSHOT_FORMAT: &str = "cosim-snapshot-1";
 
 impl Kernel {
     pub fn new(topo: Obj, run_dir: &str, o: Options) -> Result<Kernel, KErr> {
@@ -441,6 +456,29 @@ impl Kernel {
             };
             sinks[entry].1.push((di, Str::new(&dname)));
         }
+        let restore = match &o.restore {
+            None => None,
+            Some(d) => {
+                let dir = PathBuf::from(d);
+                let path = dir.join(SNAPSHOT_FILE);
+                let text = std::fs::read(&path).map_err(|e| KErr::Config(format!("--restore: {}", os_error(&e, &path.display().to_string()))))?;
+                let v = json::parse(&text).map_err(|e| KErr::Config(format!("--restore: {}: {}", path.display(), e.describe(&text))))?;
+                let Value::Obj(st) = v else { return Err(KErr::Config(format!("--restore: {}: not an object", path.display()))) };
+                if !st.get("format").is_some_and(|f| f.is_str(SNAPSHOT_FORMAT)) {
+                    return Err(KErr::Config(format!("--restore: {}: not a {SNAPSHOT_FORMAT} snapshot", path.display())));
+                }
+                let saved: Vec<String> = st.get("nodes").and_then(|n| n.py_iter()).unwrap_or_default().iter().filter_map(|n| n.as_obj().and_then(|o| o.get("name")).map(py_str)).collect();
+                let ours: Vec<String> = nodes.iter().map(|n| n.name.clone()).collect();
+                if saved != ours {
+                    return Err(KErr::Config(format!("--restore: the snapshot has nodes {saved:?}, the topology {ours:?}")));
+                }
+                let slice = st.get("slice_ns").and_then(|v| v.int_like());
+                if slice != Some(slice_ns as i128) {
+                    return Err(KErr::Config(format!("--restore: the snapshot's slice is {slice:?} ns, the topology's {slice_ns}")));
+                }
+                Some((st, std::fs::canonicalize(&dir).unwrap_or(dir)))
+            }
+        };
         let compare = match &o.compare {
             Some(p) => Some(BufReader::with_capacity(1 << 16, File::open(p).map_err(|e| KErr::Config(format!("--compare: {}", os_error(&e, p))))?)),
             None => None,
@@ -482,6 +520,9 @@ impl Kernel {
             offer_fast: !o.json_only,
             spin: std::time::Duration::from_micros(std::env::var("COSIM_FAST_SPIN_US").ok().and_then(|v| v.parse().ok()).unwrap_or(10)),
             fbuf: Vec::with_capacity(1 << 12),
+            snapshot_at: o.snapshot_at_ns,
+            snapshot_dir: o.snapshot_dir.unwrap_or_else(|| format!("{run_dir}/snapshot")),
+            restore,
         })
     }
 
@@ -659,6 +700,22 @@ impl Kernel {
     }
 
     pub fn hello(&mut self) -> Result<(), KErr> {
+        // a restored run: each node starts at its own t in the snapshot, with its file in its
+        // environment (COSIM_RESTORE)
+        let mut start_t = vec![0i64; self.nodes.len()];
+        if let Some((st, dir)) = &self.restore {
+            for (ni, n) in st.get("nodes").and_then(|v| v.py_iter()).unwrap_or_default().iter().enumerate() {
+                let n = n.as_obj().unwrap();
+                start_t[ni] = n.get("t").and_then(|v| v.int_like()).map(sat64).unwrap_or(0);
+                let file = dir.join(n.get("file").map(py_str).unwrap_or_default());
+                let mut env = match self.nodes[ni].spec.get("env") {
+                    Some(Value::Obj(o)) => o.clone(),
+                    _ => Obj::new(),
+                };
+                env.set_str("COSIM_RESTORE", Value::str(&file.display().to_string()));
+                self.nodes[ni].spec.set_str("env", Value::Obj(env));
+            }
+        }
         for ni in 0..self.nodes.len() {
             let link = open_link(&self.nodes[ni].name, &self.nodes[ni].spec, &self.run_dir, self.connect_timeout_s, self.reply_timeout_s)?;
             self.nodes[ni].link = Some(link);
@@ -687,7 +744,7 @@ impl Kernel {
             msg.set_str("seed", self.topo.get("seed").unwrap().clone());
             msg.set_str("args", args);
             msg.set_str("slice_ns", Value::Int(self.slice_ns));
-            msg.set_str("t", Value::Int(0));
+            msg.set_str("t", Value::Int(start_t[ni]));
             msg.set_str("nodes", Value::Arr(roster.clone()));
             if self.offer_fast {
                 let mut f = Obj::with_capacity(2);
@@ -754,16 +811,17 @@ impl Kernel {
             }
             let mut ma = Obj::with_capacity(3);
             ma.set_str("type", Value::str("mote_added"));
-            ma.set_str("t", Value::Int(0));
+            ma.set_str("t", Value::Int(start_t[ni]));
             ma.set_str("name", Value::str(&name));
             self.event(ni, &ma);
             let out = take_key(&mut done, "out");
             let outs = into_iter_py(out).ok_or_else(|| KErr::Node(format!("node {name}: out must be a list")))?;
             for ev in outs {
-                self.accept(ni, ev, 0, 0)?;
+                self.accept(ni, ev, start_t[ni], start_t[ni])?;
             }
         }
-        self.validate()
+        self.validate()?;
+        self.restore_state()
     }
 
     fn validate(&mut self) -> Result<(), KErr> {
@@ -1194,6 +1252,136 @@ impl Kernel {
         }
     }
 
+    // ---- snapshots
+
+    /// --snapshot-at: every node saves itself where it stands (its last step's end) to a file in
+    /// the snapshot directory, and the kernel writes what is in flight between them (each
+    /// node's undelivered inputs, its wake, the wires' state) to kernel.json.
+    fn snapshot(&mut self) -> Result<(), KErr> {
+        let dir = PathBuf::from(&self.snapshot_dir);
+        std::fs::create_dir_all(&dir).map_err(|e| KErr::Config(format!("--snapshot-dir: {}", os_error(&e, &self.snapshot_dir))))?;
+        let dir = std::fs::canonicalize(&dir).unwrap_or(dir);
+        let files: Vec<String> = self.nodes.iter().map(|n| format!("{}.snap", n.name)).collect();
+        for ni in 0..self.nodes.len() {
+            let mut msg = Obj::with_capacity(3);
+            msg.set_str("type", Value::str("snapshot"));
+            msg.set_str("t", Value::Int(self.nodes[ni].t));
+            msg.set_str("path", Value::str(&dir.join(&files[ni]).display().to_string()));
+            // a JSON line on every path (a node on the fast path takes one where it waits for a record)
+            self.send_obj(ni, &msg)?;
+            self.session_obj("out", ni, &msg);
+        }
+        let mut errors = Vec::new();
+        for ni in 0..self.nodes.len() {
+            let done = self.recv_done(ni)?;
+            self.session_obj("in", ni, &done);
+            if let Some(e) = done.get("error") {
+                errors.push(format!("{}: {}", self.nodes[ni].name, py_str(e)));
+            } else if done.get("saved").is_none() {
+                errors.push(format!("{}: answered without saved", self.nodes[ni].name));
+            }
+        }
+        if !errors.is_empty() {
+            return Err(KErr::Node(format!("snapshot at t = {} ns: {}", self.t, errors.join("; "))));
+        }
+        let i = |x: i128| int_value(x);
+        let pairs = |v: &[(usize, i128)], nodes: &[Node]| Value::Arr(v.iter().map(|(n, x)| Value::Arr(vec![Value::str(&nodes[*n].name), i(*x)])).collect());
+        let mut nodes = Vec::new();
+        for (ni, n) in self.nodes.iter().enumerate() {
+            let mut pend: Vec<&Pending> = n.pending.iter().collect();
+            pend.sort_by_key(|p| (p.t, p.seq));
+            let mut o = Obj::new();
+            o.set_str("name", Value::str(&n.name));
+            o.set_str("file", Value::str(&files[ni]));
+            o.set_str("t", Value::Int(n.t));
+            o.set_str("wake", n.wake.map_or(Value::Null, Value::Int));
+            o.set_str("exchanges", i(n.exchanges as i128));
+            o.set_str("late_stamps", i(n.late_stamps as i128));
+            o.set_str("undeclared", i(n.undeclared as i128));
+            o.set_str("pending", Value::Arr(pend.iter().map(|p| Value::Arr(vec![Value::Int(p.t), i(p.seq as i128), p.ev.clone()])).collect()));
+            nodes.push(Value::Obj(o));
+        }
+        let wires: Vec<Value> = self.wires.iter().map(|w| {
+            let mut o = Obj::new();
+            o.set_str("line_free", pairs(&w.line_free, &self.nodes));
+            o.set_str("bytes", pairs(&w.bytes, &self.nodes));
+            o.set_str("frames", pairs(&w.frames, &self.nodes));
+            Value::Obj(o)
+        }).collect();
+        let mut st = Obj::new();
+        st.set_str("format", Value::str(SNAPSHOT_FORMAT));
+        st.set_str("name", self.topo.get("name").cloned().unwrap_or(Value::Null));
+        st.set_str("t", Value::Int(self.t));
+        st.set_str("slice_ns", Value::Int(self.slice_ns));
+        st.set_str("seq", i(self.seq as i128));
+        st.set_str("in_seq", i(self.in_seq as i128));
+        st.set_str("steps", i(self.steps as i128));
+        st.set_str("nodes", Value::Arr(nodes));
+        st.set_str("wires", Value::Arr(wires));
+        let mut b = Vec::new();
+        json::write_obj(&st, &mut b);
+        b.push(b'\n');
+        let path = dir.join(SNAPSHOT_FILE);
+        std::fs::write(&path, &b).map_err(|e| KErr::Config(format!("--snapshot-dir: {}", os_error(&e, &path.display().to_string()))))?;
+        eprintln!("[kernel] snapshot at {:.3} s -> {}", self.t as f64 / 1e9, dir.display());
+        Ok(())
+    }
+
+    /// --restore, after the hello: the kernel's side of the snapshot (time, counters, what was
+    /// in flight, each node's wake as it was: the hello's is a restarted node's guess).
+    fn restore_state(&mut self) -> Result<(), KErr> {
+        let Some((st, _)) = self.restore.take() else { return Ok(()) };
+        let bad = |what: &str| KErr::Config(format!("--restore: {SNAPSHOT_FILE}: bad {what}"));
+        let int = |o: &Obj, k: &str| o.get(k).and_then(|v| v.int_like()).ok_or_else(|| bad(k));
+        self.t = sat64(int(&st, "t")?);
+        // the hello's mote_added events are numbered after the snapshot's last
+        self.seq += int(&st, "seq")? as u64;
+        self.in_seq = int(&st, "in_seq")? as u64;
+        self.steps = int(&st, "steps")? as u64;
+        let names: Vec<String> = self.nodes.iter().map(|n| n.name.clone()).collect();
+        let node_of = |v: &Value| -> Result<usize, KErr> {
+            let n = py_str(v);
+            names.iter().position(|x| *x == n).ok_or_else(|| bad("node name"))
+        };
+        for (ni, n) in st.get("nodes").and_then(|v| v.py_iter()).unwrap_or_default().iter().enumerate() {
+            let o = n.as_obj().ok_or_else(|| bad("node"))?;
+            let node = &mut self.nodes[ni];
+            node.t = sat64(int(o, "t")?);
+            node.wake = o.get("wake").and_then(|v| v.int_like()).map(sat64);
+            node.exchanges = int(o, "exchanges")? as u64;
+            node.late_stamps = int(o, "late_stamps")? as u64;
+            node.undeclared = int(o, "undeclared")? as u64;
+            node.pending.clear();
+            for p in o.get("pending").and_then(|v| v.py_iter()).unwrap_or_default() {
+                let Value::Arr(p) = p else { return Err(bad("pending")) };
+                let [t, seq, ev] = <[Value; 3]>::try_from(p).map_err(|_| bad("pending"))?;
+                node.pending.push(Pending { t: t.int_like().map(sat64).ok_or_else(|| bad("pending"))?, seq: seq.int_like().ok_or_else(|| bad("pending"))? as u64, ev });
+            }
+        }
+        let wires = st.get("wires").and_then(|v| v.py_iter()).unwrap_or_default();
+        if wires.len() != self.wires.len() {
+            return Err(bad("wires (another topology?)"));
+        }
+        for (wi, w) in wires.iter().enumerate() {
+            let o = w.as_obj().ok_or_else(|| bad("wire"))?;
+            let mut lists: [Vec<(usize, i128)>; 3] = Default::default();
+            for (k, key) in ["line_free", "bytes", "frames"].into_iter().enumerate() {
+                for e in o.get(key).and_then(|v| v.py_iter()).unwrap_or_default() {
+                    let Value::Arr(e) = e else { return Err(bad(key)) };
+                    if e.len() != 2 {
+                        return Err(bad(key));
+                    }
+                    lists[k].push((node_of(&e[0])?, e[1].int_like().ok_or_else(|| bad(key))?));
+                }
+            }
+            let [line_free, bytes, frames] = lists;
+            let wire = &mut self.wires[wi];
+            (wire.line_free, wire.bytes, wire.frames) = (line_free, bytes, frames);
+        }
+        eprintln!("[kernel] restored the run at {:.3} s", self.t as f64 / 1e9);
+        Ok(())
+    }
+
     // ---- the run
 
     /// Returns (verdict, termination_reason, exit_code).
@@ -1210,6 +1398,10 @@ impl Kernel {
             self.hello()?;
             while self.until_ns.is_none_or(|u| self.t < u) {
                 self.step()?;
+                if self.snapshot_at.is_some_and(|at| self.t >= at) {
+                    self.snapshot_at = None;
+                    self.snapshot()?;
+                }
             }
             Ok(())
         })();

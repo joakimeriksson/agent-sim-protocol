@@ -23,6 +23,9 @@ class Echo(node.Handler):
                 out.append({"type": "log", "t": ev["t"], "line": f"signal {ev['name']}={ev['value']}"})
         return out, None
 
+    def on_snapshot(self, t, path):
+        open(path, "wb").close()  # nothing of its own to keep
+
 
 if __name__ == "__main__":
     node.serve(Echo(), node.lockstep_arg(sys.argv))

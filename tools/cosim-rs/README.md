@@ -117,6 +117,30 @@ Kernel only (as above, 100,000 rounds, session on, µs per round):
 The Python talker/echo pair gains nothing: 10.4 µs per round as JSON, 12.0 fast. A Python node
 does not spin, so it pays a doorbell for every wait, and its own work dominates.
 
+## Snapshots
+
+`--snapshot-at MS` saves a run at the first round boundary at or after MS and goes on;
+`--restore DIR` starts a run from it. Only cosim-kernel has them (kernel.py does not). In
+asimov-twin's two-board walk, a boot snapshot at 24.5 s saves every later run the boot.
+
+- **Saving.** Each node gets `{"type":"snapshot","t":T,"path":DIR/NAME.snap}` between steps,
+  where `T` is the end of its last step. It writes everything it needs to go on to `path`, then
+  answers `{"type":"done","t":T,"saved":path}` or `{"type":"done","t":T,"error":...}`. The answer
+  is a JSON line, on the fast path too. Any error fails the run (exit 4).
+- **The kernel's own state.** `DIR/kernel.json` holds what is in flight between the nodes: each
+  node's inputs not yet delivered, its wake and counters, and each wire's line state (serial
+  pacing, Ethernet rate). It also holds the kernel's time and sequence numbers.
+- **Restoring.** Each node is started with `COSIM_RESTORE=DIR/NAME.snap` in its environment.
+  Its hello comes at its own `T` (its clock goes on from there), and the kernel then puts its
+  state back. The topology must be the one that saved: the same node names and slice.
+  `events.ndjson` numbers on from the snapshot's last event. The restored nodes' `mote_added`
+  events come first.
+- **Node support.** `node.py` (`Handler.on_snapshot`, plus a loader for `COSIM_RESTORE` in the
+  node) and sbc-emu's lock-step node (`--restore "$COSIM_RESTORE"`) answer it.
+- **Test.** `test_kernel.py`'s `test_a_run_restored_from_a_snapshot_goes_on_as_the_one_that_saved`
+  (with `COSIM_KERNEL`) checks that a restored talker/echo run gives the saving run's events
+  after the snapshot, including a serial line that was in flight.
+
 ## Layout
 
 - `src/value.rs`: the data model (what `json.loads`/`yaml.safe_load` give Python) and the

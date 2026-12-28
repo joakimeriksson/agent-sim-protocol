@@ -228,17 +228,12 @@ fn main() {
             std::process::exit(2);
         }
     };
-    let (verdict, reason, mut code) = k.run();
+    let (verdict, reason, code) = k.run();
     let mut cmp_note = String::new();
     if let Some(c) = &compare {
         match &k.divergence {
             None => cmp_note = format!("; session identical to {c}"),
-            Some(d) => {
-                cmp_note = format!("; session DIVERGES: {d}");
-                if code == 0 {
-                    code = 1;
-                }
-            }
+            Some(d) => cmp_note = format!("; session DIVERGES: {d}"),
         }
     }
     eprintln!(

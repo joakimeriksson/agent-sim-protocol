@@ -12,6 +12,11 @@ cost more than half the wall time: JSON encoding and parsing on both sides, a so
 blocking read per message, a context switch per wake. The fast path takes all three out of the
 round: fixed-layout records read in place, a shared-memory ring per node, spin-then-block waiting.
 
+Measured afterwards (sbc-emu, 2026-12-08): most of those rounds were a few ns long, a node-side
+reading of `wake` that the kernel's rule never asked for (sbc-emu's fix gave 1.7x on its own); with
+that gone, the fast path took a 50 s Asimov walk from 224 s to 215 s. It is correct and
+byte-identical, and the lever it was built as is the emulation itself, not the round.
+
 ## 1. Agreeing on it (always in JSON)
 
 1. The kernel's `hello` offers what it can do:

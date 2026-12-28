@@ -118,6 +118,7 @@ SCENARIOS: list[tuple] = [
     ("node fails: negative wake", failing("negwake"), [], ""),
     ("node fails: float output t", failing("floatt"), [], ""),
     ("node fails: output not an object", failing("notobj"), [], ""),
+    ("node fails: data not hex", failing("badhex"), [], ""),
     ("node fails: exits mid-run (3)", failing("exit3"), [], ""),
     ("node fails: closes its end", failing("close"), [], ""),
     ("node fails: reply timeout", failing("sleep"), ["--reply-timeout-s", "1"], ""),
@@ -153,12 +154,11 @@ SCENARIOS: list[tuple] = [
                 "echo": {"cmd": [PY, str(ECHO)]},
                 "a": {"cmd": [PY, str(ETH)], "args": {"send_at_ms": [3, 10, 20], "burst": 3, "len": 64}},
                 "b": {"cmd": [PY, str(ETH)], "args": {"send_at_ms": [7, 30], "burst": 2, "len": 1514}, "env": {"NOT_FAST": "1"}}}}, [], ""),
-    # known deviations: kernel.py dies with a Python traceback (exit 1, often no result.json);
-    # cosim-kernel reports the same fault with the exit code its kind has
-    ("deviation: wire options not a mapping", base(wires=[["talker.uart", "echo.rx", [1]]]), [], "deviation:1:2"),
-    ("deviation: a port on two wires", {**weird_world(), "wires": [["w1.eth0", "w2.eth0"], ["w1.eth0", "echo.rx"]]}, [], "deviation:1:2"),
-    ("deviation: node entry not a mapping", with_nodes(base(), echo="python3 echo.py"), [], "deviation:1:2"),
-    ("deviation: node command not found", with_nodes(base(), echo={"cmd": ["/no/such/node"]}), [], "deviation:1:4"),
+    # faults in the topology that kernel.py's constructor finds: exit 2 in both
+    ("invalid config: wire options not a mapping", base(wires=[["talker.uart", "echo.rx", [1]]]), [], ""),
+    ("invalid config: a port on two wires", {**weird_world(), "wires": [["w1.eth0", "w2.eth0"], ["w1.eth0", "echo.rx"]]}, [], ""),
+    ("invalid config: node entry not a mapping", with_nodes(base(), echo="python3 echo.py"), [], ""),
+    ("node fails: command not found", with_nodes(base(), echo={"cmd": ["/no/such/node"]}), [], ""),
 ]
 
 

@@ -275,6 +275,40 @@ def test_whole_rounds_end_on_the_slice_grid(tmp_path):
     assert r2.returncode == 0 and (tmp_path / "run" / "events.ndjson").read_bytes() == (tmp_path / "run2" / "events.ndjson").read_bytes()
 
 
+LAZY = '''
+import json, sys
+def send(o):
+    sys.stdout.write(json.dumps(o) + "\\n"); sys.stdout.flush()
+json.loads(sys.stdin.readline())
+send({"type": "done", "t": 0, "wake": 1000000, "out": [], "ports": [{"name": "rx", "kind": "serial"}],
+      "signals": {"in": [{"name": "speed", "layout": ["v"], "units": ["m/s"]}], "out": []}})
+while True:
+    m = json.loads(sys.stdin.readline() or '{"type": "stop"}')
+    if m["type"] != "step":
+        break
+    # yields 1 us before the end of every step and asks to go on from there: due at once
+    send({"type": "done", "t": m["t"] - 1000, "wake": m["t"] - 1000, "out": []})
+'''
+
+
+def test_whole_rounds_keep_a_node_that_is_already_due_on_the_slice_grid(tmp_path):
+    # rounds: whole, slice 5 ms, until 20 ms. The talker's first line is at 50 ms, so no wake
+    # lies within the next slice; a node that is already due (its wake at or before t) must
+    # still get every slice, not one step to the talker's wake.
+    node = tmp_path / "lazy.py"
+    node.write_text(LAZY)
+    topo = topology(tmp_path, slice_us=5_000, until_ms=20, rounds="whole")
+    t = yaml.safe_load(topo.read_text())
+    t["nodes"]["talker"]["args"] = {"period_ms": 50}
+    t["nodes"]["echo"] = {"cmd": [sys.executable, str(node)]}
+    topo.write_text(yaml.safe_dump(t, sort_keys=False))
+    r = run(topo, tmp_path / "run")
+    assert r.returncode == 0, r.stderr
+    result = json.loads((tmp_path / "run" / "result.json").read_text())
+    assert result["metrics"]["steps"]["value"] == 4
+    assert result["metrics"]["exchanges"]["value"] == {"talker": 0, "echo": 4}
+
+
 def test_rounds_must_be_wake_or_whole(tmp_path):
     r = run(topology(tmp_path, rounds="sometimes"), tmp_path / "run")
     assert r.returncode == 2 and "rounds must be" in r.stderr

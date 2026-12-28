@@ -184,14 +184,21 @@ def open_link(name: str, spec: dict, run_dir: Path, connect_timeout_s: float, re
     if not connects:
         if cmd is None:
             raise ConfigError(f"node {name}: needs cmd (spawned on a pipe) or listen (it connects)")
-        proc = subprocess.Popen([str(a) for a in cmd], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                cwd=cwd, env=env, text=True, bufsize=1)
+        argv = [str(a) for a in cmd]
+        try:
+            proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=cwd, env=env, text=True, bufsize=1)
+        except OSError as e:
+            raise NodeError(f"node {name}: cannot start {argv[0]!r}: [Errno {e.errno}] {e.strerror}") from None
         return Link(proc.stdout, proc.stdin, proc, name, reply_timeout_s)
     srv, addr = _listener(listen if listen is not None else "tcp", run_dir, name)
     proc = None
     if cmd is not None:
         argv = [str(a).replace("$LOCKSTEP", addr) for a in cmd]
-        proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, cwd=cwd, env=env)
+        try:
+            proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, cwd=cwd, env=env)
+        except OSError as e:
+            srv.close()
+            raise NodeError(f"node {name}: cannot start {argv[0]!r}: [Errno {e.errno}] {e.strerror}") from None
     else:
         print(f"[kernel] node {name}: waiting for it to connect to {addr}", file=sys.stderr)
     srv.settimeout(connect_timeout_s)
@@ -481,8 +488,8 @@ class Kernel:
                 else:
                     self._deliver(dst, arrival, {"type": "serial", "port": dst_port, "data": data.hex()})
             else:
+                data = _hex_data(node, ev) if isinstance(ev.get("data"), str) else b""
                 wire.frames[node.name] = wire.frames.get(node.name, 0) + 1
-                data = _hex_data(node, ev)
                 wire.bytes[node.name] = wire.bytes.get(node.name, 0) + len(data)
                 fr = {k: v for k, v in ev.items() if k not in ("t", "node", "seq", "port")}
                 if wire.rate_bps:
@@ -516,7 +523,9 @@ class Kernel:
         wakes = [n.wake for n in self.nodes.values() if n.wake is not None and n.wake > self.t]
         T = self.t + self.slice_ns
         if self.whole:
-            nxt = min(wakes + [n.pending[0][0] for n in self.nodes.values() if n.pending], default=None)
+            # a node whose wake is at or before t is due now: it keeps the next slice
+            any_wake = [n.wake for n in self.nodes.values() if n.wake is not None]
+            nxt = min(any_wake + [n.pending[0][0] for n in self.nodes.values() if n.pending], default=None)
             if nxt is not None and nxt > T:
                 T = self.t + -(-(nxt - self.t) // self.slice_ns) * self.slice_ns
         elif wakes:

@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import json
 import mmap
+import select
 import os
 import re
 import socket
@@ -101,15 +102,16 @@ def _open(lockstep: Optional[str]) -> _Pipe:
 
 def _barrier():
     """A full memory barrier between our stores and loads on the ring (FAST_PATH.md §3 wants
-    sequentially consistent head/sleeping). macOS exports one; elsewhere the syscalls around
-    every wait and doorbell are what orders them."""
+    sequentially consistent head/sleeping), or None where the host exports none (only macOS
+    does); without one the wait polls the ring (`_Ring.recv`) so a publish that a reordered
+    load missed costs a poll interval, never a hang."""
     try:
         import ctypes
         f = ctypes.CDLL(None).OSMemoryBarrier
         f.restype, f.argtypes = None, []
         return f
     except (OSError, AttributeError):
-        return lambda: None
+        return None
 
 
 _HEX = re.compile(r"(?:[0-9a-f]{2})*")
@@ -138,7 +140,9 @@ class _Ring:
         layout, self.ring_bytes = struct.unpack_from("<II", self.mm, 8)
         self.pipe, self.ports, self.signals_in = pipe, ports, signals_in
         self.port_index = {p: i for i, p in enumerate(ports)}
-        self.barrier = _barrier()
+        barrier = _barrier()
+        self.barrier = barrier or (lambda: None)
+        self.poll_s = None if barrier else 0.05
 
     # -- the kernel's messages
     def recv(self) -> Optional[dict]:
@@ -153,6 +157,12 @@ class _Ring:
             if h:
                 struct.pack_into("<I", mm, 196, 0)
                 return self._take(h)
+            if self.poll_s is not None:
+                # no barrier on this host: the look above may have been reordered before our
+                # sleeping store, so never block for ever on it; look again every poll_s
+                if not select.select([r], [], [], self.poll_s)[0]:
+                    struct.pack_into("<I", mm, 196, 0)
+                    continue
             b = r.read(1)
             struct.pack_into("<I", mm, 196, 0)
             if b == b"\0":

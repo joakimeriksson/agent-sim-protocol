@@ -314,6 +314,7 @@ pub struct Kernel {
     compare_set: bool,
     compare_line: u64,
     pub divergence: Option<String>,
+    compare_path: Option<String>,
     started: Instant,
     observations: Vec<Value>,
     repo: PathBuf,
@@ -467,6 +468,7 @@ impl Kernel {
             events: None,
             session: None,
             compare_set: compare.is_some(),
+            compare_path: o.compare.clone(),
             compare,
             compare_line: 0,
             divergence: None,
@@ -846,7 +848,7 @@ impl Kernel {
                 None => return Err(KErr::Node(format!("node {}: output t must be an integer ns, got {}", self.nodes[ni].name, py_repr(v)))),
             },
         };
-        if tt > 0 && !(t_prev <= t && t <= tt) {
+        if !(t_prev <= t && t <= tt) {
             self.nodes[ni].late_stamps += 1;
             t = t.max(t_prev).min(tt);
             ev.set(Str::lit("t"), int_value(t));
@@ -868,14 +870,20 @@ impl Kernel {
             let (dst, dst_port) = if wire.a.0 == ni && wire.a.1.as_bytes() == &*port { wire.b.clone() } else { wire.a.clone() };
             let mut arrival = t.max(tt) + wire.delay_ns;
             let name = &self.nodes[ni].name;
-            let bad_hex = |e: String| KErr::Node(format!("node {name}: {} data: {e}", if is_serial { "serial" } else { "frame" }));
+            // kernel.py's _hex_data: absent means empty, anything but hex is a node error
+            let kind_name = if is_serial { "serial" } else { "frame" };
+            let not_str = |other: &Value| KErr::Node(format!("node {name}: {kind_name} data must be a hex string, got {}", py_repr(other)));
+            let not_hex = |s: &Str| {
+                let head: String = String::from_utf8_lossy(s.as_bytes()).chars().take(40).collect();
+                KErr::Node(format!("node {name}: {kind_name} data is not hex: {}", py_repr(&Value::Str(Str::new(&head)))))
+            };
             if is_serial {
                 let data = match ev.get("data") {
                     None => Str::lit(""),
                     Some(Value::Str(s)) => s.clone(),
-                    Some(other) => return Err(bad_hex(format!("fromhex() argument must be str, not {}", crate::value::py_type(other).trim_matches('\'')))),
+                    Some(other) => return Err(not_str(other)),
                 };
-                let (norm, n) = norm_hex(data.as_bytes()).map_err(bad_hex)?;
+                let (norm, n) = norm_hex(data.as_bytes()).map_err(|_| not_hex(&data))?;
                 let hex = match norm {
                     Some(b) => Str::O(b.into()),
                     None => data,
@@ -906,7 +914,7 @@ impl Kernel {
                 }
             } else {
                 let n = match ev.get("data") {
-                    Some(Value::Str(s)) => norm_hex(s.as_bytes()).map_err(bad_hex)?.1,
+                    Some(Value::Str(s)) => norm_hex(s.as_bytes()).map_err(|_| not_hex(s))?.1,
                     _ => 0,
                 };
                 let wire = &mut self.wires[wi];
@@ -962,8 +970,10 @@ impl Kernel {
         let mut big_t = t0.saturating_add(self.slice_ns);
         let min_wake = self.nodes.iter().filter_map(|n| n.wake).filter(|&w| w > t0).min();
         if self.whole {
+            // a node whose wake is at or before t is due now: it keeps the next slice
+            let any_wake = self.nodes.iter().filter_map(|n| n.wake).min();
             let min_pending = self.nodes.iter().filter_map(|n| n.pending.peek().map(|p| p.t)).min();
-            let nxt = match (min_wake, min_pending) {
+            let nxt = match (any_wake, min_pending) {
                 (Some(a), Some(b)) => Some(a.min(b)),
                 (a, b) => a.or(b),
             };
@@ -1222,6 +1232,11 @@ impl Kernel {
                     reason = "simulator_error".into();
                     code = 4;
                     error = Some(format!("nodes exited with {}", bad.join(", ")));
+                } else if let Some(d) = &self.divergence {
+                    verdict = "fail".into();
+                    reason = "assertion_failed".into();
+                    code = 1;
+                    error = Some(format!("session diverges from {}: {d}", self.compare_path.as_deref().unwrap_or("")));
                 }
             }
             Err(e) => {

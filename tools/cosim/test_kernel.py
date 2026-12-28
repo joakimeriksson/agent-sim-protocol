@@ -312,3 +312,33 @@ def test_whole_rounds_keep_a_node_that_is_already_due_on_the_slice_grid(tmp_path
 def test_rounds_must_be_wake_or_whole(tmp_path):
     r = run(topology(tmp_path, rounds="sometimes"), tmp_path / "run")
     assert r.returncode == 2 and "rounds must be" in r.stderr
+
+
+@pytest.mark.skipif(not os.environ.get("COSIM_KERNEL"), reason="snapshots are cosim-kernel's (--snapshot-at, --restore); kernel.py has none")
+def test_a_run_restored_from_a_snapshot_goes_on_as_the_one_that_saved(tmp_path):
+    """--snapshot-at 20 (the talker has just written a line): both nodes save, the kernel writes what is in flight (the talker's
+    paced serial bytes, the echo's replies) to kernel.json; --restore from it gives the events
+    the first run had after it, in the same order, apart from the restarted nodes' mote_added."""
+    topo = topology(tmp_path)
+    a, b = tmp_path / "a", tmp_path / "b"
+    r = run(topo, a, "--snapshot-at", "20")
+    assert r.returncode == 0, r.stderr
+    st = json.loads((a / "snapshot" / "kernel.json").read_text())
+    assert [n["name"] for n in st["nodes"]] == ["talker", "echo"] and st["t"] == 20_000_000
+    assert any(n["pending"] for n in st["nodes"]), "the line is in flight at 20 ms"
+    r = run(topo, b, "--restore", str(a / "snapshot"))
+    assert r.returncode == 0, r.stderr
+    strip = lambda evs: [{k: v for k, v in e.items() if k != "seq"} for e in evs]
+    after_a = [e for e in events(a) if e["seq"] > st["seq"]]
+    after_b = [e for e in events(b) if e["type"] != "mote_added"]
+    assert strip(after_b) == strip(after_a) and len(after_a) > 10
+    assert [e["t"] for e in events(b) if e["type"] == "mote_added"] == [n["t"] for n in st["nodes"]]
+    # numbered on from the snapshot's last event, the hello's mote_added included, no gap
+    seqs = [e["seq"] for e in events(b)]
+    assert seqs == list(range(st["seq"] + 1, st["seq"] + 1 + len(seqs)))
+    # the run directory names the snapshot as given and keeps the topology's env
+    cfg = yaml.safe_load((b / "config.effective.yaml").read_text())
+    assert cfg["restore"] == str(a / "snapshot") and "COSIM_RESTORE" not in str(cfg["nodes"])
+    # the other rounds mode is another run: refused
+    r = run(topology(tmp_path, rounds="whole"), tmp_path / "c", "--restore", str(a / "snapshot"))
+    assert r.returncode == 2 and "rounds" in r.stderr

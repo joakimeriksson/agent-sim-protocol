@@ -1,0 +1,29 @@
+# written by cooja-ng 0.5.0 at the end of the run: the effective configuration plus every action that was scheduled or fired
+protocol: agent-sim/0.3
+simulator: cooja-ng
+version: 0.5.0
+commit: b99ef3e
+seed: 42
+firmware:
+  - { path: "firmware/sky/hello-world.sky", sha256: d93d462e18c8e362864b5a279b101c9bb4900d275108bfee6e9c95200a28a8d7 }
+config:
+  version: 2
+  title: "hello-world on two Sky nodes, 5 s"
+  timeout_ms: 5000
+  seed: 42          # same seed => byte-identical run
+  startup_delay_ms: 500
+
+  medium:
+    type: udgm
+    tx_range: 55.0           # metres
+    interference_range: 110.0
+    success_ratio_tx: 1.0
+    success_ratio_rx: 1.0
+
+  mote_types:
+    - { name: sky-hello, kind: emulated-elf, cpu: msp430, soc: msp430f1611, board: sky, firmware: firmware/sky/hello-world.sky }
+
+  nodes:
+    - { type: sky-hello, id: 1, x: 0.0, y: 0.0 }
+    - { type: sky-hello, id: 2, x: 20.0, y: 0.0 }
+actions: []

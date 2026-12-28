@@ -1,0 +1,820 @@
+{
+  "protocol": "agent-sim/0.3",
+  "simulator": "cooja-ng",
+  "version": "0.5.0",
+  "commit": "b99ef3e",
+  "aggregate": true,
+  "run_dir": "out/m4-seeds-chain-sky-metrics",
+  "verdict": "pass",
+  "exit_code": 0,
+  "wall_ms": 1430.6259999871254,
+  "seeds": [
+    {
+      "seed": 1,
+      "run_dir": "seed-1",
+      "exit_code": 0,
+      "verdict": "pass",
+      "termination_reason": "completed",
+      "simulation_time_ns": 180211090799,
+      "wall_ms": 718.2
+    },
+    {
+      "seed": 2,
+      "run_dir": "seed-2",
+      "exit_code": 0,
+      "verdict": "pass",
+      "termination_reason": "completed",
+      "simulation_time_ns": 180211090799,
+      "wall_ms": 704.6
+    }
+  ],
+  "metrics": {
+    "radio_time_in_state": {
+      "unit": "ns",
+      "definition": "per node, nanoseconds in each radio state, summed from this run's radio events (events.ndjson type radio: off/on/tx/rx); the open state at the end is closed at simulation_time_ns; interfered is the receiver's time in frames it could not decode",
+      "value": {
+        "1": {
+          "off": {
+            "mean": 942766968,
+            "min": 820275772,
+            "max": 1065258164,
+            "per_seed": [
+              820275772,
+              1065258164
+            ]
+          },
+          "on": {
+            "mean": 178894378015,
+            "min": 178772619955,
+            "max": 179016136075,
+            "per_seed": [
+              179016136075,
+              178772619955
+            ]
+          },
+          "tx": {
+            "mean": 161257848,
+            "min": 161245744,
+            "max": 161269952,
+            "per_seed": [
+              161269952,
+              161245744
+            ]
+          },
+          "rx": {
+            "mean": 212687968,
+            "min": 211966936,
+            "max": 213409000,
+            "per_seed": [
+              213409000,
+              211966936
+            ]
+          },
+          "interfered": {
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "per_seed": [
+              0,
+              0
+            ]
+          }
+        },
+        "2": {
+          "off": {
+            "mean": 438857357,
+            "min": 423332423,
+            "max": 454382291,
+            "per_seed": [
+              454382291,
+              423332423
+            ]
+          },
+          "on": {
+            "mean": 179226946373.5,
+            "min": 179211305091,
+            "max": 179242587656,
+            "per_seed": [
+              179211305091,
+              179242587656
+            ]
+          },
+          "tx": {
+            "mean": 279684208.5,
+            "min": 279677417,
+            "max": 279691000,
+            "per_seed": [
+              279677417,
+              279691000
+            ]
+          },
+          "rx": {
+            "mean": 265602860,
+            "min": 265479720,
+            "max": 265726000,
+            "per_seed": [
+              265726000,
+              265479720
+            ]
+          },
+          "interfered": {
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "per_seed": [
+              0,
+              0
+            ]
+          }
+        },
+        "3": {
+          "off": {
+            "mean": 298429068,
+            "min": 276925151,
+            "max": 319932985,
+            "per_seed": [
+              319932985,
+              276925151
+            ]
+          },
+          "on": {
+            "mean": 179448695792.5,
+            "min": 179427128273,
+            "max": 179470263312,
+            "per_seed": [
+              179427128273,
+              179470263312
+            ]
+          },
+          "tx": {
+            "mean": 186867078.5,
+            "min": 186863616,
+            "max": 186870541,
+            "per_seed": [
+              186870541,
+              186863616
+            ]
+          },
+          "rx": {
+            "mean": 277098860,
+            "min": 277038720,
+            "max": 277159000,
+            "per_seed": [
+              277159000,
+              277038720
+            ]
+          },
+          "interfered": {
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "per_seed": [
+              0,
+              0
+            ]
+          }
+        },
+        "4": {
+          "off": {
+            "mean": 584005395,
+            "min": 512502975,
+            "max": 655507815,
+            "per_seed": [
+              655507815,
+              512502975
+            ]
+          },
+          "on": {
+            "mean": 179401779034.5,
+            "min": 179330272255,
+            "max": 179473285814,
+            "per_seed": [
+              179330272255,
+              179473285814
+            ]
+          },
+          "tx": {
+            "mean": 78641369.5,
+            "min": 78640010,
+            "max": 78642729,
+            "per_seed": [
+              78642729,
+              78640010
+            ]
+          },
+          "rx": {
+            "mean": 146665000,
+            "min": 146662000,
+            "max": 146668000,
+            "per_seed": [
+              146668000,
+              146662000
+            ]
+          },
+          "interfered": {
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "per_seed": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "aggregation": "every numeric leaf of value across the seeds: mean, min, max and per_seed in seed order"
+    },
+    "radio_duty_cycle": {
+      "unit": "ratio",
+      "definition": "per node, (on+tx+rx+interfered)/(off+on+tx+rx+interfered) from radio_time_in_state",
+      "value": {
+        "1": {
+          "mean": 0.9947685,
+          "min": 0.994089,
+          "max": 0.995448,
+          "per_seed": [
+            0.995448,
+            0.994089
+          ]
+        },
+        "2": {
+          "mean": 0.997565,
+          "min": 0.997479,
+          "max": 0.997651,
+          "per_seed": [
+            0.997479,
+            0.997651
+          ]
+        },
+        "3": {
+          "mean": 0.998344,
+          "min": 0.998225,
+          "max": 0.998463,
+          "per_seed": [
+            0.998225,
+            0.998463
+          ]
+        },
+        "4": {
+          "mean": 0.9967595,
+          "min": 0.996363,
+          "max": 0.997156,
+          "per_seed": [
+            0.996363,
+            0.997156
+          ]
+        }
+      },
+      "aggregation": "every numeric leaf of value across the seeds: mean, min, max and per_seed in seed order"
+    },
+    "cpu_time_in_state": {
+      "unit": "ns",
+      "definition": "per node, nanoseconds in each CPU power mode, summed from this run's cpu transitions (written to events.ndjson as type cpu with --cpu-events); active = executing, lpm0..lpm4 = MSP430 low-power modes, sleep = Cortex-M WFI/WFE, pm1..pm3 = CC2538 deep sleep; the open mode at the end is closed at simulation_time_ns",
+      "value": {
+        "1": {
+          "active": {
+            "mean": 3580975663,
+            "min": 3459297918,
+            "max": 3702653408,
+            "per_seed": [
+              3459297918,
+              3702653408
+            ]
+          },
+          "lpm0": {
+            "mean": 176630115136,
+            "min": 176508437391,
+            "max": 176751792881,
+            "per_seed": [
+              176751792881,
+              176508437391
+            ]
+          }
+        },
+        "2": {
+          "active": {
+            "mean": 4148012447.5,
+            "min": 4130521912,
+            "max": 4165502983,
+            "per_seed": [
+              4165502983,
+              4130521912
+            ]
+          },
+          "lpm0": {
+            "mean": 176063078351.5,
+            "min": 176045587816,
+            "max": 176080568887,
+            "per_seed": [
+              176045587816,
+              176080568887
+            ]
+          }
+        },
+        "3": {
+          "active": {
+            "mean": 3332829283,
+            "min": 3311787290,
+            "max": 3353871276,
+            "per_seed": [
+              3353871276,
+              3311787290
+            ]
+          },
+          "lpm0": {
+            "mean": 176878261516,
+            "min": 176857219523,
+            "max": 176899303509,
+            "per_seed": [
+              176857219523,
+              176899303509
+            ]
+          }
+        },
+        "4": {
+          "active": {
+            "mean": 2802629578.5,
+            "min": 2731514980,
+            "max": 2873744177,
+            "per_seed": [
+              2873744177,
+              2731514980
+            ]
+          },
+          "lpm0": {
+            "mean": 177408461220.5,
+            "min": 177337346622,
+            "max": 177479575819,
+            "per_seed": [
+              177337346622,
+              177479575819
+            ]
+          }
+        }
+      },
+      "aggregation": "every numeric leaf of value across the seeds: mean, min, max and per_seed in seed order"
+    },
+    "app_delivery": {
+      "unit": "count",
+      "definition": "per receiving node and source: received = lines matching the pattern; the capture is a sequence number; a number above the last seen plus one adds the gap to lost and sets last_gap_seq, a number at or below the last seen counts as reordered; pdr = received/(received+lost), so losses after the last delivery are invisible, as in the upstream Cooja scripts; a source is the second capture, keyed by the node it resolves to",
+      "value": {
+        "1": {
+          "2": {
+            "received": {
+              "mean": 17,
+              "min": 17,
+              "max": 17,
+              "per_seed": [
+                17,
+                17
+              ]
+            },
+            "lost": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "per_seed": [
+                0,
+                0
+              ]
+            },
+            "reordered": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "per_seed": [
+                0,
+                0
+              ]
+            },
+            "first_seq": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "per_seed": [
+                0,
+                0
+              ]
+            },
+            "max_seq": {
+              "mean": 16,
+              "min": 16,
+              "max": 16,
+              "per_seed": [
+                16,
+                16
+              ]
+            },
+            "last_gap_seq": {
+              "mean": -1,
+              "min": -1,
+              "max": -1,
+              "per_seed": [
+                -1,
+                -1
+              ]
+            },
+            "pdr": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "per_seed": [
+                1,
+                1
+              ]
+            }
+          },
+          "3": {
+            "received": {
+              "mean": 15,
+              "min": 15,
+              "max": 15,
+              "per_seed": [
+                15,
+                15
+              ]
+            },
+            "lost": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "per_seed": [
+                0,
+                0
+              ]
+            },
+            "reordered": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "per_seed": [
+                0,
+                0
+              ]
+            },
+            "first_seq": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "per_seed": [
+                0,
+                0
+              ]
+            },
+            "max_seq": {
+              "mean": 14,
+              "min": 14,
+              "max": 14,
+              "per_seed": [
+                14,
+                14
+              ]
+            },
+            "last_gap_seq": {
+              "mean": -1,
+              "min": -1,
+              "max": -1,
+              "per_seed": [
+                -1,
+                -1
+              ]
+            },
+            "pdr": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "per_seed": [
+                1,
+                1
+              ]
+            }
+          },
+          "4": {
+            "received": {
+              "mean": 14,
+              "min": 14,
+              "max": 14,
+              "per_seed": [
+                14,
+                14
+              ]
+            },
+            "lost": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "per_seed": [
+                0,
+                0
+              ]
+            },
+            "reordered": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "per_seed": [
+                0,
+                0
+              ]
+            },
+            "first_seq": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "per_seed": [
+                0,
+                0
+              ]
+            },
+            "max_seq": {
+              "mean": 13,
+              "min": 13,
+              "max": 13,
+              "per_seed": [
+                13,
+                13
+              ]
+            },
+            "last_gap_seq": {
+              "mean": -1,
+              "min": -1,
+              "max": -1,
+              "per_seed": [
+                -1,
+                -1
+              ]
+            },
+            "pdr": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "per_seed": [
+                1,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "aggregation": "every numeric leaf of value across the seeds: mean, min, max and per_seed in seed order"
+    },
+    "app_latency": {
+      "unit": "ns",
+      "definition": "per receiving node and sending node: a receive line's sequence number is paired with the sender's most recent unmatched send line with the same number, the sender being the node the receive line's second capture resolves to (or the only node with such a send pending); latency = receive line time minus send line time, both console line completion times; sent = send lines seen from that sender, pdr = matched/sent; unmatched_receives had no pending send, ambiguous_receives more than one candidate sender",
+      "value": {
+        "1": {
+          "2": {
+            "matched": {
+              "mean": 17,
+              "min": 17,
+              "max": 17,
+              "per_seed": [
+                17,
+                17
+              ]
+            },
+            "sent": {
+              "mean": 17,
+              "min": 17,
+              "max": 17,
+              "per_seed": [
+                17,
+                17
+              ]
+            },
+            "pdr": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "per_seed": [
+                1,
+                1
+              ]
+            },
+            "min": {
+              "mean": 15187000,
+              "min": 15185000,
+              "max": 15189000,
+              "per_seed": [
+                15185000,
+                15189000
+              ]
+            },
+            "p50": {
+              "mean": 33219000,
+              "min": 29423000,
+              "max": 37015000,
+              "per_seed": [
+                29423000,
+                37015000
+              ]
+            },
+            "p95": {
+              "mean": 60551500,
+              "min": 60450000,
+              "max": 60653000,
+              "per_seed": [
+                60450000,
+                60653000
+              ]
+            },
+            "max": {
+              "mean": 60663000,
+              "min": 60653000,
+              "max": 60673000,
+              "per_seed": [
+                60673000,
+                60653000
+              ]
+            },
+            "mean": {
+              "mean": 35499205.5,
+              "min": 34726529,
+              "max": 36271882,
+              "per_seed": [
+                36271882,
+                34726529
+              ]
+            },
+            "samples": {
+              "mean": 17,
+              "min": 17,
+              "max": 17,
+              "per_seed": [
+                17,
+                17
+              ]
+            }
+          },
+          "3": {
+            "matched": {
+              "mean": 15,
+              "min": 15,
+              "max": 15,
+              "per_seed": [
+                15,
+                15
+              ]
+            },
+            "sent": {
+              "mean": 15,
+              "min": 15,
+              "max": 15,
+              "per_seed": [
+                15,
+                15
+              ]
+            },
+            "pdr": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "per_seed": [
+                1,
+                1
+              ]
+            },
+            "min": {
+              "mean": 38094000,
+              "min": 32375000,
+              "max": 43813000,
+              "per_seed": [
+                43813000,
+                32375000
+              ]
+            },
+            "p50": {
+              "mean": 61035500,
+              "min": 59426000,
+              "max": 62645000,
+              "per_seed": [
+                59426000,
+                62645000
+              ]
+            },
+            "p95": {
+              "mean": 104292000,
+              "min": 102479000,
+              "max": 106105000,
+              "per_seed": [
+                106105000,
+                102479000
+              ]
+            },
+            "max": {
+              "mean": 104516000,
+              "min": 102688000,
+              "max": 106344000,
+              "per_seed": [
+                106344000,
+                102688000
+              ]
+            },
+            "mean": {
+              "mean": 66343233,
+              "min": 64618666,
+              "max": 68067800,
+              "per_seed": [
+                68067800,
+                64618666
+              ]
+            },
+            "samples": {
+              "mean": 15,
+              "min": 15,
+              "max": 15,
+              "per_seed": [
+                15,
+                15
+              ]
+            }
+          },
+          "4": {
+            "matched": {
+              "mean": 14,
+              "min": 14,
+              "max": 14,
+              "per_seed": [
+                14,
+                14
+              ]
+            },
+            "sent": {
+              "mean": 14,
+              "min": 14,
+              "max": 14,
+              "per_seed": [
+                14,
+                14
+              ]
+            },
+            "pdr": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "per_seed": [
+                1,
+                1
+              ]
+            },
+            "min": {
+              "mean": 78812000,
+              "min": 76208000,
+              "max": 81416000,
+              "per_seed": [
+                81416000,
+                76208000
+              ]
+            },
+            "p50": {
+              "mean": 94638500,
+              "min": 92045000,
+              "max": 97232000,
+              "per_seed": [
+                97232000,
+                92045000
+              ]
+            },
+            "p95": {
+              "mean": 129824500,
+              "min": 120686000,
+              "max": 138963000,
+              "per_seed": [
+                120686000,
+                138963000
+              ]
+            },
+            "max": {
+              "mean": 141553000,
+              "min": 136338000,
+              "max": 146768000,
+              "per_seed": [
+                136338000,
+                146768000
+              ]
+            },
+            "mean": {
+              "mean": 100160071,
+              "min": 99927571,
+              "max": 100392571,
+              "per_seed": [
+                100392571,
+                99927571
+              ]
+            },
+            "samples": {
+              "mean": 14,
+              "min": 14,
+              "max": 14,
+              "per_seed": [
+                14,
+                14
+              ]
+            }
+          }
+        }
+      },
+      "aggregation": "every numeric leaf of value across the seeds: mean, min, max and per_seed in seed order"
+    }
+  }
+}

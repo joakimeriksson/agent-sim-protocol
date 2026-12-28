@@ -1,0 +1,7 @@
+[sim] waiting for the Orin on 127.0.0.1:5510
+[sim] waiting for the board on 127.0.0.1:5610
+[sim] ESP32 UART0 at 127.0.0.1:5511
+[sim] open http://127.0.0.1:8010/
+[sim] board connected
+[sim] Orin connected
+[sim] Orin disconnected

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joakimeriksson.github.io/agent-sim-protocol/schema/aggregate.json",
+  "title": "aggregate.json: one scenario run over several seeds",
+  "description": "Written next to the per-seed run directories by a multi-seed run. The per-seed result.json files remain the evidence; this file lists them, gives the verdict that is pass only when every seed passed, the exit code of the first failing seed, and every metric all seeds reported with each numeric leaf of its value aggregated across the seeds. A failed seed is never averaged away.",
+  "type": "object",
+  "required": ["protocol", "simulator", "aggregate", "verdict", "exit_code", "seeds", "metrics"],
+  "properties": {
+    "protocol": { "type": "string", "pattern": "^agent-sim/[0-9]+\\.[0-9]+$" },
+    "simulator": { "type": "string" },
+    "version": { "type": "string" },
+    "commit": { "type": "string" },
+    "aggregate": { "const": true },
+    "run_dir": { "type": "string" },
+    "verdict": { "enum": ["pass", "fail", "inconclusive"] },
+    "exit_code": { "type": "integer", "minimum": 0 },
+    "wall_ms": { "type": "number" },
+    "seeds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["seed", "run_dir", "verdict", "exit_code"],
+        "properties": {
+          "seed": { "type": "integer" },
+          "run_dir": { "$ref": "envelope.json#/$defs/relative_path", "description": "the seed's run directory, relative to this file's directory" },
+          "verdict": { "enum": ["pass", "fail", "inconclusive"] },
+          "termination_reason": { "type": "string" },
+          "exit_code": { "type": "integer", "minimum": 0 },
+          "simulation_time_ns": { "type": "integer", "minimum": 0 },
+          "wall_ms": { "type": "number" },
+          "error": { "type": "string" }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "name -> metric as in result.json, with value aggregated: every numeric leaf becomes {mean, min, max, per_seed}; null when not every seed reported it",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["definition", "aggregation"],
+        "properties": {
+          "unit": { "type": "string" },
+          "definition": { "type": "string" },
+          "aggregation": { "type": "string" },
+          "value": { "type": ["object", "null"] }
+        }
+      }
+    }
+  }
+}

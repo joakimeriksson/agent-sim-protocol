@@ -1,0 +1,66 @@
+protocol: agent-sim/0.3
+simulator: cosim
+version: 35f55e9
+name: asimov-both
+slice_us: 1000
+seed: 0
+until_ms: 4000
+nodes:
+  mcb:
+    node: 1
+    firmware:
+    - sbc-emu/cache/radxa-cm5/Image
+    - out/both-vector/initramfs.cpio.gz
+    - out/both-vector/controller.cpio.gz
+    - out/both-vector/mcb.txt
+    cmd:
+    - sh
+    - -c
+    - exec "$SBC_EMU/target/release/sbc-emu" run --board asimov-mcb --kernel "$SBC_EMU/cache/radxa-cm5/Image"
+      --initrd "$OUT/initramfs.cpio.gz" --net lockstep --script "$OUT/mcb.txt" --lockstep
+      "$0" --lockstep-record "$OUT/mcb-session.ndjson" < /dev/null > "$OUT/console.log"
+      2>&1
+    - $LOCKSTEP
+  head:
+    node: 2
+    firmware:
+    - sbc-emu/cache/pi5/Image
+    - sbc-emu/cache/pi5/initramfs.cpio.gz
+    - out/both-vector/head.txt
+    cmd:
+    - sh
+    - -c
+    - exec "$SBC_EMU/target/release/sbc-emu" run --board asimov-head --kernel "$SBC_EMU/cache/pi5/Image"
+      --initrd "$SBC_EMU/cache/pi5/initramfs.cpio.gz" --net lockstep --script "$OUT/head.txt"
+      --lockstep "$0" --lockstep-record "$OUT/head-session.ndjson" < /dev/null > "$OUT/head-console.log"
+      2>&1
+    - $LOCKSTEP
+  world:
+    node: 3
+    cmd:
+    - sh
+    - -c
+    - cd "$ASIMOV_TWIN" && exec uv run --project bridge python -m bridge.v1node --lockstep
+      "$0" --out "$OUT" --trace-every 10 --end-after-silence-ms 100 $PUSH 2> "$OUT/bridge.log"
+    - $LOCKSTEP
+wires:
+- - mcb.can_waist_neck
+  - world.can_waist_neck
+- - mcb.can_left_leg
+  - world.can_left_leg
+- - mcb.can_bms
+  - world.can_bms
+- - mcb.can_right_leg
+  - world.can_right_leg
+- - mcb.can_left_arm
+  - world.can_left_arm
+- - mcb.can_right_arm
+  - world.can_right_arm
+- - mcb.eth0
+  - head.eth0
+  - rate_bps: 1e9
+    overhead_bytes: 20
+    delay_us: 0
+signals:
+- - world.imu
+  - mcb.imu

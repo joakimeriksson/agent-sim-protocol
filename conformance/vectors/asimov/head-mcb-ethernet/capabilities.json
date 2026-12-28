@@ -1,0 +1,118 @@
+{
+  "protocol": "agent-sim/0.3",
+  "simulator": "cosim",
+  "version": "35f55e9",
+  "targets": [
+    "asimov-both"
+  ],
+  "operations": [
+    "capabilities"
+  ],
+  "actions": {},
+  "observations": [
+    "frame",
+    "log",
+    "mote_added",
+    "script",
+    "serial",
+    "signal"
+  ],
+  "conditions": [],
+  "metrics": {
+    "steps": {
+      "unit": "count",
+      "definition": "lock-step rounds: every due node stepped to the same T per round"
+    },
+    "exchanges": {
+      "unit": "count",
+      "definition": "step/done exchanges per node; a node with wake null and no input is not stepped"
+    },
+    "wall_per_step": {
+      "unit": "ns",
+      "definition": "wall time from the first step message sent to the last done received, per round"
+    },
+    "late_stamps": {
+      "unit": "count",
+      "definition": "outputs stamped outside the slice that produced them, clamped into it"
+    },
+    "undeclared": {
+      "unit": "count",
+      "definition": "serial, frame or signal outputs on a port or name the node did not declare in hello; recorded, not routed"
+    },
+    "wires": {
+      "unit": "count",
+      "definition": "per wire, bytes and frames (can, eth) carried per source node"
+    }
+  },
+  "determinism": {
+    "deterministic": true,
+    "seedable": true,
+    "breaks_with": [],
+    "derivation": "the kernel owns the clock; every node runs to the kernel's T and nothing else moves it; seed from the topology is handed to every node in hello"
+  },
+  "limitations": {
+    "stubs": [],
+    "unmodelled": [
+      "wires are point to point and lossless: bytes at 10 bits per byte at the wire's baud, frames whole, in order, serialised at rate_bps when given, after delay_us; no errors, no arbitration, no collisions"
+    ],
+    "notes": [
+      "node 1 is 'mcb'",
+      "node 2 is 'head'",
+      "node 3 is 'world'",
+      "an output known at the end of slice k is delivered in slice k+1 at max(arrival, T_k): every wire carries up to one slice of delay"
+    ]
+  },
+  "nodes": {
+    "1": {
+      "name": "mcb",
+      "ports": {
+        "can_waist_neck": "can",
+        "can_left_leg": "can",
+        "can_bms": "can",
+        "can_right_leg": "can",
+        "can_left_arm": "can",
+        "can_right_arm": "can",
+        "eth0": "eth",
+        "console": "serial"
+      },
+      "signals": {
+        "in": [
+          "imu"
+        ],
+        "out": []
+      },
+      "deterministic": true
+    },
+    "2": {
+      "name": "head",
+      "ports": {
+        "eth0": "eth",
+        "console": "serial"
+      },
+      "signals": {
+        "in": [],
+        "out": []
+      },
+      "deterministic": true
+    },
+    "3": {
+      "name": "world",
+      "ports": {
+        "can_waist_neck": "can",
+        "can_left_leg": "can",
+        "can_bms": "can",
+        "can_right_leg": "can",
+        "can_left_arm": "can",
+        "can_right_arm": "can"
+      },
+      "signals": {
+        "in": [],
+        "out": [
+          "imu",
+          "pose"
+        ]
+      },
+      "deterministic": true
+    }
+  }
+}

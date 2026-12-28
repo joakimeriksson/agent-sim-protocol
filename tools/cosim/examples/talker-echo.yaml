@@ -1,0 +1,15 @@
+# Two test nodes on one serial wire: the talker writes a line every 10 ms, the echo node sends
+# every byte back one slice later and logs when it arrived; the talker's speed signal feeds the
+# echo node's speed input. The talker is spawned and told where to connect; the echo node is
+# spawned on a pipe.
+name: talker-echo
+slice_us: 1000
+seed: 7
+until_ms: 50
+nodes:
+  talker: {cmd: [python3, tools/cosim/examples/talker.py, --lockstep, $LOCKSTEP], args: {period_ms: 10}}
+  echo:   {cmd: [python3, tools/cosim/examples/echo.py]}
+wires:
+  - [talker.uart, echo.rx, {baud: 115200}]
+signals:
+  - [talker.speed, echo.speed]

@@ -1,0 +1,55 @@
+{
+  "protocol": "agent-sim/0.3",
+  "simulator": "roversim",
+  "version": "5d36bde-dirty",
+  "targets": [
+    "waveshare-ugv-rover"
+  ],
+  "operations": [
+    "capabilities"
+  ],
+  "actions": {},
+  "observations": [
+    "log",
+    "pose",
+    "mote_added"
+  ],
+  "conditions": [
+    "log_contains"
+  ],
+  "metrics": {
+    "command_to_motion_latency": {
+      "unit": "ns",
+      "definition": "from the first drive command on the wire (a T:1 line with a non-zero wheel speed, node 1 or 4) to the first pose sample (node 3, 10 Hz) with |v| > 0.01 m/s; null if the rover never moved"
+    },
+    "command_to_feedback_latency": {
+      "unit": "ns",
+      "definition": "from the first drive command on the wire to the first base feedback (a T:1001 line from node 2) reporting a non-zero wheel speed; null if none"
+    },
+    "odometry_agreement": {
+      "unit": "m",
+      "definition": "the firmware's odometry against the physics' truth: firmware_path = the distance the base feedback's encoder odometry (odl, odr in cm, averaged) accumulated; truth_path = the pose samples' path length; final_error = the distance between the firmware's integrated position (ox, oy, as viewer/sim.py integrates its odometry) and the true position at the last sample; ratio = firmware_path / truth_path (1 = agreement; above 1 the encoders over-count, as skid-steer turns make them)"
+    },
+    "base_feedback": {
+      "unit": "count",
+      "definition": "the ESP32's base feedback lines (T:1001) seen on the wire: count, their mean period and the longest gap between two, in ns"
+    }
+  },
+  "determinism": {
+    "deterministic": false,
+    "seedable": false,
+    "breaks_with": [],
+    "derivation": "none: esp32sim, sbc-emu and the physics run free on TCP sockets; t is wall-clock nanoseconds since launch from one clock (time.monotonic) in every process"
+  },
+  "limitations": {
+    "stubs": [],
+    "unmodelled": [
+      "the motors: Waveshare publishes no motor data, so the response is a model (stall below the firmware's minimum PWM, a 50 ms time constant) and the physics is skid-steer with tyre scrub and slip as assumptions"
+    ],
+    "notes": [
+      "node 1 is the Orin (its console and the commands it puts on the UART), node 2 the ESP32 (its console and its UART lines), node 3 the physics (pose, a roversim event type), node 4 the 3D page when it drives",
+      "the Orin's console lines are stamped when the host read them, the UART lines when the physics bridge saw them; both are the same clock as the pose",
+      "a run is not reproducible: two runs of one scenario differ in every stamp"
+    ]
+  }
+}

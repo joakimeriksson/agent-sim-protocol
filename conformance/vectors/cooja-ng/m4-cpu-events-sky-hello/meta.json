@@ -1,0 +1,9 @@
+{
+  "source": "recorded",
+  "spec": "agent-sim/0.3",
+  "simulator": "cooja-ng",
+  "commit": "b99ef3e (branch feat/agent-m4-state-timing: 74a165c M1, b73ddfa, b99ef3e; on cooja-ng main 41b96ac)",
+  "recorded": "2026-11-13",
+  "host": "macOS/arm64",
+  "note": "`test_runner test hello-2node-sky.yaml --run-dir ... --cpu-events`: two Sky hello-world nodes for 5 s (config in config.effective.yaml, no validators); the smallest run showing `cpu` events (2405 lines) and cpu_time_in_state; the Sky firmware only ever reaches LPM1 (CPUOFF alone, `lpm0` here)"
+}

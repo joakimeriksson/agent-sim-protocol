@@ -1,0 +1,97 @@
+{
+  "protocol": "agent-sim/0.3",
+  "simulator": "cooja-ng",
+  "version": "0.5.0",
+  "commit": "b99ef3e",
+  "run_dir": "out/m4-chain-4node-sky-metrics",
+  "verdict": "pass",
+  "termination_reason": "completed",
+  "exit_code": 0,
+  "seed": 42,
+  "deterministic": true,
+  "simulation_time_ns": 180211090799,
+  "wall_ms": 707.6,
+  "nodes": 4,
+  "firmware": [
+    { "path": "firmware/sky/udp-server.sky", "sha256": "f81825f24fd7ba33f20340af6dfaee474c96e733ef94748de0c020feb6832bea", "type": "sky-server", "node": 1 },
+    { "path": "firmware/sky/udp-client.sky", "sha256": "4c26f95d575899a13f50c84e950c9088de80b13cb52227923dba749804de8a08", "type": "sky-client", "node": 2 }
+  ],
+  "conditions": [
+    { "kind": "expect", "condition": {"log_contains": {"node": 1, "text": "Received request", "count": 1}}, "ok": true, "t": 19019314588, "seq": 170 },
+    { "kind": "expect", "condition": {"log_contains": {"node": 4, "text": "Received response", "count": 1}}, "ok": true, "t": 45093642588, "seq": 715 }
+  ],
+  "metrics": {
+    "radio_time_in_state": {
+      "unit": "ns",
+      "definition": "per node, nanoseconds in each radio state, summed from this run's radio events (events.ndjson type radio: off/on/tx/rx); the open state at the end is closed at simulation_time_ns; interfered is the receiver's time in frames it could not decode",
+      "value": {
+        "1": { "off": 905231332, "on": 178931206515, "tx": 161242952, "rx": 213410000, "interfered": 0 },
+        "2": { "off": 1143356863, "on": 178522372238, "tx": 279639698, "rx": 265722000, "interfered": 0 },
+        "3": { "off": 636920239, "on": 179110308206, "tx": 186851634, "rx": 277010720, "interfered": 0 },
+        "4": { "off": 680599487, "on": 179305272207, "tx": 78654105, "rx": 146565000, "interfered": 0 }
+      }
+    },
+    "radio_duty_cycle": {
+      "unit": "ratio",
+      "definition": "per node, (on+tx+rx+interfered)/(off+on+tx+rx+interfered) from radio_time_in_state",
+      "value": {
+        "1": 0.994977,
+        "2": 0.993655,
+        "3": 0.996466,
+        "4": 0.996223
+      }
+    },
+    "cpu_time_in_state": {
+      "unit": "ns",
+      "definition": "per node, nanoseconds in each CPU power mode, summed from this run's cpu transitions (written to events.ndjson as type cpu with --cpu-events); active = executing, lpm0..lpm4 = MSP430 low-power modes, sleep = Cortex-M WFI/WFE, pm1..pm3 = CC2538 deep sleep; the open mode at the end is closed at simulation_time_ns",
+      "value": {
+        "1": { "active": 3543462085, "lpm0": 176667628714 },
+        "2": { "active": 4840870874, "lpm0": 175370219925 },
+        "3": { "active": 3664133805, "lpm0": 176546956994 },
+        "4": { "active": 2898586427, "lpm0": 177312504372 }
+      },
+      "inputs": {
+        "core_totals": {
+          "1": { "active": 3537174502, "low_power": 176671134086 },
+          "2": { "active": 4835757240, "low_power": 175375333348 },
+          "3": { "active": 3658993442, "low_power": 176552097146 },
+          "4": { "active": 2893415162, "low_power": 177315282426 }
+        },
+        "core_totals_definition": "the core's own cumulative active and low-power nanoseconds at the end of the run (lpm_ns accrued at each fast-forward), the cross-check for the sums above; they differ by the startup delay before the node booted and, on ARM cores, by the slice overshoot a wind-back at the horizon credits to low power (issue #76), 0.1% on nRF52840 RPL"
+      }
+    },
+    "app_delivery": {
+      "unit": "count",
+      "definition": "per receiving node and source: received = lines matching the pattern; the capture is a sequence number; a number above the last seen plus one adds the gap to lost and sets last_gap_seq, a number at or below the last seen counts as reordered; pdr = received/(received+lost), so losses after the last delivery are invisible, as in the upstream Cooja scripts; a source is the second capture, keyed by the node it resolves to",
+      "pattern": "Received request 'hello ([0-9]+)' from ([^ ]+)",
+      "value": {
+        "1": {
+          "2": { "received": 17, "lost": 0, "reordered": 0, "first_seq": 0, "max_seq": 16, "last_gap_seq": -1, "pdr": 1.000000 },
+          "3": { "received": 15, "lost": 0, "reordered": 0, "first_seq": 0, "max_seq": 14, "last_gap_seq": -1, "pdr": 1.000000 },
+          "4": { "received": 14, "lost": 0, "reordered": 0, "first_seq": 0, "max_seq": 13, "last_gap_seq": -1, "pdr": 1.000000 }
+        }
+      }
+    },
+    "app_latency": {
+      "unit": "ns",
+      "definition": "per receiving node and sending node: a receive line's sequence number is paired with the sender's most recent unmatched send line with the same number, the sender being the node the receive line's second capture resolves to (or the only node with such a send pending); latency = receive line time minus send line time, both console line completion times; sent = send lines seen from that sender, pdr = matched/sent; unmatched_receives had no pending send, ambiguous_receives more than one candidate sender",
+      "pattern": "Received request 'hello ([0-9]+)' from ([^ ]+)",
+      "send_pattern": "Sending request ([0-9]+) to",
+      "unmatched_receives": 0,
+      "ambiguous_receives": 0,
+      "value": {
+        "1": {
+          "2": { "matched": 17, "sent": 17, "pdr": 1.000000, "min": 15129000, "p50": 52640000, "p95": 60653000, "max": 138510000, "mean": 48910882, "samples": 17 },
+          "3": { "matched": 15, "sent": 15, "pdr": 1.000000, "min": 25236000, "p50": 62639000, "p95": 103105000, "max": 103313000, "mean": 66207933, "samples": 15 },
+          "4": { "matched": 14, "sent": 14, "pdr": 1.000000, "min": 73520000, "p50": 89371000, "p95": 136272000, "max": 144081000, "mean": 97195428, "samples": 14 }
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "events": "events.ndjson",
+    "replay": "scenario.replay.yaml",
+    "config": "config.effective.yaml",
+    "capabilities": "capabilities.json"
+  }
+}

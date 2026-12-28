@@ -296,6 +296,9 @@ rate as metrics — and the checker passes on it (`conformance/vectors/roversim/
 is the first composite producer and the first with `deterministic: false`. Next there: the
 ESP32's own events and capabilities (esp32sim M1), then lock-step with the physics as the clock
 master, sbc-emu last.
+2026-12-03: `ROVERSIM_FINDINGS.md` collects what the rover's scenarios and its trace view ask
+of the spec (G1–G13, all (ext)); `tools/events2tef.py` draws a composite run (producer event
+types as counters, `script`/`reset`/`action` as marks).
 
 2026-12-06, lock-step: `COSIM_PLAN.md` (untracked here while it settles) is the plan for one
 kernel stepping heterogeneous simulators over csim's external-node protocol v1; `tools/cosim/`

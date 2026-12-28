@@ -10,13 +10,34 @@ Layout (what speedscope's Chrome importer understands):
     track 4 leds    B/E per LED pattern interval
     track 5 cpu     B/E per CPU power mode (active/lpm0..lpm4/sleep; needs a
                     run recorded with cpu events)
+    track 6 marks   B/E of 1 us per `script` step (name = the step), `reset`
+                    and `action` (name = the action's `name`)
   thread_name metadata names each track "N<node> <track>".  A track with no
   events is not declared.
+
+Any other event type (a producer's own, such as roversim's `pose`) becomes
+counters ("ph": "C"), one per numeric field: "N<node> <type>.<field>", a
+boolean as 0/1, a numeric array as <field>[i].  Perfetto and the Zephelin
+viewer draw counters as graphs under the node's tracks; speedscope ignores
+them.  String fields of such events are not shown.
 `ts` is microseconds (fractional), from the spec's integer ns.
 """
 import json, sys
 
-TRACKS = {1: "radio", 2: "frames", 3: "log", 4: "leds", 5: "cpu"}
+TRACKS = {1: "radio", 2: "frames", 3: "log", 4: "leds", 5: "cpu", 6: "marks"}
+# event types this converter draws as tracks, or that carry nothing to draw
+KNOWN = {"radio", "tx", "log", "led", "cpu", "script", "reset", "action", "mote_added"}
+# fields every event has: not counters
+ENVELOPE = {"type", "t", "node", "seq", "start"}
+
+def counter_values(e):
+    """The numeric fields of an event, flattened: (name, value)."""
+    for k, v in e.items():
+        if k in ENVELOPE: continue
+        if isinstance(v, bool): yield k, int(v)
+        elif isinstance(v, (int, float)): yield k, v
+        elif isinstance(v, list) and v and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in v):
+            for i, x in enumerate(v): yield f"{k}[{i}]", x
 
 def us(t_ns): return t_ns / 1000.0
 
@@ -38,6 +59,7 @@ def main(src, dst):
     led_open = {}     # node -> (leds, t)
     cpu_open = {}     # node -> (mode, t)
     used = set()      # (node, track) with at least one interval
+    counters = set()  # counter names
     last_t = {}
     def tid(node, track): return node * 10 + track
     def be(name, node, track, t0, t1, args=None):
@@ -71,6 +93,17 @@ def main(src, dst):
                 mode, t0 = cpu_open[n]
                 if t > t0: be(mode, n, 5, t0, t)
             cpu_open[n] = (e["state"], t)
+        elif k == "script":
+            be(e.get("step", "script"), n, 6, t, t + 1000, {"seq": e["seq"]})
+        elif k == "reset":
+            be("reset", n, 6, t, t + 1000, {"seq": e["seq"]})
+        elif k == "action":
+            be(e.get("name", "action"), n, 6, t, t + 1000, {"seq": e["seq"]})
+        elif k not in KNOWN:
+            for name, v in counter_values(e):
+                ev.append({"name": f"N{n} {k}.{name}", "cat": k, "ph": "C", "ts": us(t), "pid": 0,
+                           "args": {name: v}})
+                counters.add(f"N{n} {k}.{name}")
     end = max(last_t.values())
     for n, (st, t0) in radio_open.items():
         if end > t0: be(st, n, 1, t0, end)
@@ -86,7 +119,7 @@ def main(src, dst):
                          "ts": 0, "args": {"name": f"N{n} {name}"}})
     ev.sort(key=lambda a: (a["ts"], 0 if a["ph"] == "E" else 1))
     json.dump(meta + ev, open(dst, "w"))
-    print(f"{len(ev)} events, {len(meta)} tracks, span {end/1e9:.3f} s -> {dst}")
+    print(f"{len(ev)} events, {len(meta)} tracks, {len(counters)} counters, span {end/1e9:.3f} s -> {dst}")
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])

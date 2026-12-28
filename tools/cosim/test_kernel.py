@@ -333,3 +333,12 @@ def test_a_run_restored_from_a_snapshot_goes_on_as_the_one_that_saved(tmp_path):
     after_b = [e for e in events(b) if e["type"] != "mote_added"]
     assert strip(after_b) == strip(after_a) and len(after_a) > 10
     assert [e["t"] for e in events(b) if e["type"] == "mote_added"] == [n["t"] for n in st["nodes"]]
+    # numbered on from the snapshot's last event, the hello's mote_added included, no gap
+    seqs = [e["seq"] for e in events(b)]
+    assert seqs == list(range(st["seq"] + 1, st["seq"] + 1 + len(seqs)))
+    # the run directory names the snapshot as given and keeps the topology's env
+    cfg = yaml.safe_load((b / "config.effective.yaml").read_text())
+    assert cfg["restore"] == str(a / "snapshot") and "COSIM_RESTORE" not in str(cfg["nodes"])
+    # the other rounds mode is another run: refused
+    r = run(topology(tmp_path, rounds="whole"), tmp_path / "c", "--restore", str(a / "snapshot"))
+    assert r.returncode == 2 and "rounds" in r.stderr

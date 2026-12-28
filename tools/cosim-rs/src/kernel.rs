@@ -333,6 +333,8 @@ pub struct Kernel {
     snapshot_dir: String,
     /// --restore: kernel.json of a snapshot, and its directory
     restore: Option<(Obj, PathBuf)>,
+    /// --restore as the command line gave it (config.effective.yaml records that)
+    restore_arg: Option<String>,
 }
 
 pub struct Options {
@@ -477,6 +479,11 @@ impl Kernel {
                 if slice != Some(slice_ns as i128) {
                     return Err(KErr::Config(format!("--restore: the snapshot's slice is {slice:?} ns, the topology's {slice_ns}")));
                 }
+                let saved_rounds = st.get("rounds").map(py_str).unwrap_or_else(|| "wake".to_string());
+                let our_rounds = if whole { "whole" } else { "wake" };
+                if saved_rounds != our_rounds {
+                    return Err(KErr::Config(format!("--restore: the snapshot's rounds are {saved_rounds}, the topology's {our_rounds}")));
+                }
                 Some((st, std::fs::canonicalize(&dir).unwrap_or(dir)))
             }
         };
@@ -497,7 +504,7 @@ impl Kernel {
             nodes,
             wires,
             t: 0,
-            seq: 0,
+            seq: restore.as_ref().and_then(|(st, _)| st.get("seq").and_then(|v| v.int_like())).unwrap_or(0) as u64,
             in_seq: 0,
             steps: 0,
             step_wall_sum: 0,
@@ -524,6 +531,7 @@ impl Kernel {
             fbuf: Vec::with_capacity(1 << 12),
             snapshot_at: o.snapshot_at_ns,
             snapshot_dir: o.snapshot_dir.unwrap_or_else(|| format!("{run_dir}/snapshot")),
+            restore_arg: o.restore.clone(),
             restore,
         })
     }
@@ -705,6 +713,7 @@ impl Kernel {
         // a restored run: each node starts at its own t in the snapshot, with its file in its
         // environment (COSIM_RESTORE)
         let mut start_t = vec![0i64; self.nodes.len()];
+        let mut spawn_spec: Vec<Option<Obj>> = (0..self.nodes.len()).map(|_| None).collect();
         if let Some((st, dir)) = &self.restore {
             for (ni, n) in st.get("nodes").and_then(|v| v.py_iter()).unwrap_or_default().iter().enumerate() {
                 let n = n.as_obj().unwrap();
@@ -715,11 +724,16 @@ impl Kernel {
                     _ => Obj::new(),
                 };
                 env.set_str("COSIM_RESTORE", Value::str(&file.display().to_string()));
-                self.nodes[ni].spec.set_str("env", Value::Obj(env));
+                // for the spawn only: config.effective.yaml keeps the topology's env and
+                // records `restore` as the command line gave it
+                let mut spec = self.nodes[ni].spec.clone();
+                spec.set_str("env", Value::Obj(env));
+                spawn_spec[ni] = Some(spec);
             }
         }
         for ni in 0..self.nodes.len() {
-            let link = open_link(&self.nodes[ni].name, &self.nodes[ni].spec, &self.run_dir, self.connect_timeout_s, self.reply_timeout_s)?;
+            let spec = spawn_spec[ni].take().unwrap_or_else(|| self.nodes[ni].spec.clone());
+            let link = open_link(&self.nodes[ni].name, &spec, &self.run_dir, self.connect_timeout_s, self.reply_timeout_s)?;
             self.nodes[ni].link = Some(link);
         }
         let roster: Vec<Value> = self
@@ -1323,6 +1337,7 @@ impl Kernel {
         st.set_str("name", self.topo.get("name").cloned().unwrap_or(Value::Null));
         st.set_str("t", Value::Int(self.t));
         st.set_str("slice_ns", Value::Int(self.slice_ns));
+        st.set_str("rounds", Value::str(if self.whole { "whole" } else { "wake" }));
         st.set_str("seq", i(self.seq as i128));
         st.set_str("in_seq", i(self.in_seq as i128));
         st.set_str("steps", i(self.steps as i128));
@@ -1344,8 +1359,8 @@ impl Kernel {
         let bad = |what: &str| KErr::Config(format!("--restore: {SNAPSHOT_FILE}: bad {what}"));
         let int = |o: &Obj, k: &str| o.get(k).and_then(|v| v.int_like()).ok_or_else(|| bad(k));
         self.t = sat64(int(&st, "t")?);
-        // the hello's mote_added events are numbered after the snapshot's last
-        self.seq += int(&st, "seq")? as u64;
+        // seq went on from the snapshot's last in new(), so the hello's mote_added events and
+        // everything after are numbered without a gap
         self.in_seq = int(&st, "in_seq")? as u64;
         self.steps = int(&st, "steps")? as u64;
         let names: Vec<String> = self.nodes.iter().map(|n| n.name.clone()).collect();
@@ -1640,6 +1655,9 @@ impl Kernel {
         }
         eff.0.push((Str::lit("seed"), seed.clone()));
         eff.0.push((Str::lit("until_ms"), self.until_ns.map(|u| int_value(floor_div(u as i128, 1_000_000))).unwrap_or(Value::Null)));
+        if let Some(r) = &self.restore_arg {
+            eff.0.push((Str::lit("restore"), s(r)));
+        }
         let mut enodes = Obj::new();
         for n in &self.nodes {
             let mut o = Obj::with_capacity(n.spec.len() + 1);

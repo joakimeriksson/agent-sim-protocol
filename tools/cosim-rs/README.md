@@ -130,11 +130,18 @@ asimov-twin's two-board walk, a boot snapshot at 24.5 s saves every later run th
 - **The kernel's own state.** `DIR/kernel.json` holds what is in flight between the nodes: each
   node's inputs not yet delivered, its wake and counters, and each wire's line state (serial
   pacing, Ethernet rate). It also holds the kernel's time and sequence numbers.
-- **Restoring.** Each node is started with `COSIM_RESTORE=DIR/NAME.snap` in its environment.
-  Its hello comes at its own `T` (its clock goes on from there), and the kernel then puts its
-  state back. The topology must be the one that saved: the same node names and slice.
-  `events.ndjson` numbers on from the snapshot's last event. The restored nodes' `mote_added`
-  events come first.
+- **Restoring.** Each node is started with `COSIM_RESTORE=DIR/NAME.snap` in its environment
+  (for the spawn only: `config.effective.yaml` keeps the topology's env and records `restore`
+  as the command line gave it). Its hello comes at its own `T` (its clock goes on from there),
+  and the kernel then puts its state back. The topology must be the one that saved: the same
+  node names, slice and `rounds`. `events.ndjson` numbers on from the snapshot's last event,
+  without a gap; the restored nodes' `mote_added` events come first.
+- **Exactness.** A restored run repeats the saving run's events exactly when every node
+  restores exactly. `node.py`'s talker and echo and asimov-twin's MuJoCo world do. An sbc-emu
+  node restores to the same machine state, but its JIT starts cold, so its stamps differ from
+  the saving run's by a few ns (sbc-emu's `docs/lockstep.md`); two restores from one snapshot
+  are byte-identical. A snapshot is a repeatable starting point, not a proof of equality with
+  the run that saved it, unless every node is exact.
 - **Node support.** `node.py` (`Handler.on_snapshot`, plus a loader for `COSIM_RESTORE` in the
   node) and sbc-emu's lock-step node (`--restore "$COSIM_RESTORE"`) answer it.
 - **Test.** `test_kernel.py`'s `test_a_run_restored_from_a_snapshot_goes_on_as_the_one_that_saved`

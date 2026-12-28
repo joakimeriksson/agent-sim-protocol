@@ -14,6 +14,7 @@ Topology:
 
     name: rover
     slice_us: 1000
+    rounds: wake                 # or whole (see Time)
     seed: 1
     until_ms: 2000
     nodes:
@@ -32,6 +33,11 @@ that is due (its wake, or an input for it, at or before T) steps to the same T; 
 wake null and nothing to deliver is not stepped, as csim does not step such a peer. An output
 known at the end of slice k is delivered in slice k+1 at max(its arrival time, T_k), inside that
 step; inputs never make a step boundary of their own.
+With `rounds: whole` every slice is a whole slice_us: a wake only says whether a node is due in
+it, never where it ends (a node stepped past its wake runs that moment itself, inside the step),
+so the nodes that are due run side by side for a whole slice. When no node is due in the next
+slice, the kernel skips to the first whole slice that holds a wake or an input. Faster, and
+every wire carries up to one slice of delay, as at the slice's end today; the slice is the knob.
 A node stamps its outputs in [T_prev, T] (at or after the previous done.t, as csim's v1 has it);
 a stamp outside is clamped into it and counted as `late_stamps`.
 Serial bytes arrive at the line rate (10 bits per byte at the wire's baud, one line per
@@ -178,14 +184,21 @@ def open_link(name: str, spec: dict, run_dir: Path, connect_timeout_s: float, re
     if not connects:
         if cmd is None:
             raise ConfigError(f"node {name}: needs cmd (spawned on a pipe) or listen (it connects)")
-        proc = subprocess.Popen([str(a) for a in cmd], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                cwd=cwd, env=env, text=True, bufsize=1)
+        argv = [str(a) for a in cmd]
+        try:
+            proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=cwd, env=env, text=True, bufsize=1)
+        except OSError as e:
+            raise NodeError(f"node {name}: cannot start {argv[0]!r}: [Errno {e.errno}] {e.strerror}") from None
         return Link(proc.stdout, proc.stdin, proc, name, reply_timeout_s)
     srv, addr = _listener(listen if listen is not None else "tcp", run_dir, name)
     proc = None
     if cmd is not None:
         argv = [str(a).replace("$LOCKSTEP", addr) for a in cmd]
-        proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, cwd=cwd, env=env)
+        try:
+            proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, cwd=cwd, env=env)
+        except OSError as e:
+            srv.close()
+            raise NodeError(f"node {name}: cannot start {argv[0]!r}: [Errno {e.errno}] {e.strerror}") from None
     else:
         print(f"[kernel] node {name}: waiting for it to connect to {addr}", file=sys.stderr)
     srv.settimeout(connect_timeout_s)
@@ -261,6 +274,9 @@ def load_topology(path: Path) -> dict:
     topo.setdefault("seed", 0)
     if not isinstance(topo["slice_us"], int) or topo["slice_us"] <= 0:
         raise ConfigError("slice_us must be a positive integer")
+    topo.setdefault("rounds", "wake")
+    if topo["rounds"] not in ("wake", "whole"):
+        raise ConfigError(f"rounds must be wake (a slice ends at the earliest wake) or whole, not {topo['rounds']!r}")
     for w in topo.get("wires") or []:
         if not isinstance(w, list) or len(w) not in (2, 3):
             raise ConfigError(f"wires: each entry is [A.port, B.port] or [A.port, B.port, {{options}}], got {w!r}")
@@ -309,6 +325,7 @@ class Kernel:
         self.reply_timeout_s = reply_timeout_s
         self.run_dir = run_dir
         self.slice_ns = int(topo["slice_us"]) * 1000
+        self.whole = topo["rounds"] == "whole"
         self.until_ns = until_ns
         self.wall_timeout_s = wall_timeout_s
         self.connect_timeout_s = connect_timeout_s
@@ -471,8 +488,8 @@ class Kernel:
                 else:
                     self._deliver(dst, arrival, {"type": "serial", "port": dst_port, "data": data.hex()})
             else:
+                data = _hex_data(node, ev) if isinstance(ev.get("data"), str) else b""
                 wire.frames[node.name] = wire.frames.get(node.name, 0) + 1
-                data = _hex_data(node, ev)
                 wire.bytes[node.name] = wire.bytes.get(node.name, 0) + len(data)
                 fr = {k: v for k, v in ev.items() if k not in ("t", "node", "seq", "port")}
                 if wire.rate_bps:
@@ -495,7 +512,9 @@ class Kernel:
     def step(self) -> None:
         """One round: every node that is due is stepped to the same T.
 
-        T is the earlier of t + slice and the earliest wake any node asked for. A node is due
+        T is the earlier of t + slice and the earliest wake any node asked for (`rounds: whole`:
+        t + slice, or the first whole slice holding a wake or an input when none is due by
+        then). A node is due
         when its wake is at or before T or an input for it is; a node with wake null and nothing
         to deliver is left where it stands (v1: never stepped again until input arrives), so an
         idle node costs no exchange. A node may stop early (done.t < T, v1's yield at a
@@ -503,7 +522,13 @@ class Kernel:
         node that yields early keeps the inputs it has not reached yet."""
         wakes = [n.wake for n in self.nodes.values() if n.wake is not None and n.wake > self.t]
         T = self.t + self.slice_ns
-        if wakes:
+        if self.whole:
+            # a node whose wake is at or before t is due now: it keeps the next slice
+            any_wake = [n.wake for n in self.nodes.values() if n.wake is not None]
+            nxt = min(any_wake + [n.pending[0][0] for n in self.nodes.values() if n.pending], default=None)
+            if nxt is not None and nxt > T:
+                T = self.t + -(-(nxt - self.t) // self.slice_ns) * self.slice_ns
+        elif wakes:
             T = min(T, min(wakes))
         if self.until_ns is not None:
             T = min(T, self.until_ns)
@@ -667,7 +692,9 @@ class Kernel:
         (self.run_dir / "capabilities.json").write_text(json.dumps(caps, indent=2) + "\n")
 
         effective = {"protocol": PROTOCOL, "simulator": SIMULATOR, "version": version,
-                     "name": self.topo["name"], "slice_us": self.topo["slice_us"], "seed": self.topo["seed"],
+                     "name": self.topo["name"], "slice_us": self.topo["slice_us"],
+                     # only when not the default, so an earlier run's config stays as it was
+                     **({"rounds": "whole"} if self.whole else {}), "seed": self.topo["seed"],
                      "until_ms": None if self.until_ns is None else self.until_ns // 1_000_000,
                      "nodes": {n.name: {"node": n.index, **{k: v for k, v in n.spec.items()}} for n in self.nodes.values()},
                      "wires": self.topo.get("wires") or [], "signals": self.topo.get("signals") or []}

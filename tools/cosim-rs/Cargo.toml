@@ -1,0 +1,33 @@
+[package]
+name = "cosim-kernel"
+version = "0.1.0"
+edition = "2021"
+description = "The lock-step co-simulation kernel of tools/cosim/kernel.py, in Rust: same protocol, same run directory"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "cosim_kernel"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cosim-kernel"
+path = "src/main.rs"
+
+[[bin]]
+name = "cosim-bench-node"
+path = "src/bin/bench_node.rs"
+
+[dependencies]
+libc = "0.2"
+memmap2 = "0.9"
+ryu = "1"
+sha2 = "0.10"
+unsafe-libyaml = "0.2"
+serde_yaml = "0.9"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = false

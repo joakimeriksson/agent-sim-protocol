@@ -121,7 +121,53 @@ def test_two_runs_are_identical_and_compare_finds_a_divergence(tmp_path):
     bad.write_text("\n".join(lines) + "\n")
     r = run(topo, tmp_path / "c", "--compare", str(bad))
     assert r.returncode == 1 and "DIVERGES: line 8" in r.stderr
-    assert json.loads((tmp_path / "c" / "result.json").read_text())["session_compare"]["identical"] is False
+    result = json.loads((tmp_path / "c" / "result.json").read_text())
+    assert result["session_compare"]["identical"] is False
+    # the run directory says what the exit code says
+    assert (result["verdict"], result["termination_reason"], result["exit_code"]) == ("fail", "assertion_failed", 1)
+    assert "diverges" in result["error"]
+    r = run(topo, tmp_path / "d", "--compare", str(tmp_path / "missing.ndjson"))
+    assert r.returncode == 2 and "--compare" in r.stderr
+
+
+def test_a_bad_node_spec_is_a_config_error_not_a_traceback(tmp_path):
+    topo = topology(tmp_path)
+    t = yaml.safe_load(topo.read_text())
+    t["nodes"]["echo"] = {"listen": "udp:1"}
+    topo.write_text(yaml.safe_dump(t, sort_keys=False))
+    r = run(topo, tmp_path / "run")
+    assert r.returncode == 2 and "listen must be" in r.stderr and "Traceback" not in r.stderr
+
+
+MISBEHAVING = '''
+import json, sys
+def send(o):
+    sys.stdout.write(json.dumps(o) + "\\n"); sys.stdout.flush()
+json.loads(sys.stdin.readline())  # hello: a log stamped 5 ms into the future, in the hello's out
+send({"type": "done", "t": 0, "wake": 1000000, "out": [{"type": "log", "t": 5000000, "line": "early"}],
+      "ports": [{"name": "rx", "kind": "serial"}], "signals": {"in": [{"name": "speed", "layout": ["v"], "units": ["m/s"]}], "out": []}})
+while True:
+    m = json.loads(sys.stdin.readline() or '{"type": "stop"}')
+    if m["type"] != "step":
+        break
+    send({"type": "done", "t": m["t"], "wake": None, "out": [{"type": "serial", "t": m["t"], "port": "rx", "data": "zz"}]})
+'''
+
+
+def test_a_hello_output_is_clamped_to_zero_and_bad_hex_is_a_node_error(tmp_path):
+    node = tmp_path / "misbehaving.py"
+    node.write_text(MISBEHAVING)
+    topo = topology(tmp_path)
+    t = yaml.safe_load(topo.read_text())
+    t["nodes"]["echo"] = {"cmd": [sys.executable, str(node)]}
+    topo.write_text(yaml.safe_dump(t, sort_keys=False))
+    r = run(topo, tmp_path / "run")
+    assert r.returncode == 4 and "not hex" in r.stderr and "Traceback" not in r.stderr, r.stderr
+    result = json.loads((tmp_path / "run" / "result.json").read_text())
+    assert result["termination_reason"] == "simulator_error"
+    assert result["metrics"]["late_stamps"]["value"] == 1
+    early = [e for e in events(tmp_path / "run") if e["type"] == "log" and e.get("line") == "early"]
+    assert [e["t"] for e in early] == [0]
 
 
 def test_a_wire_to_an_undeclared_port_is_a_config_error(tmp_path):

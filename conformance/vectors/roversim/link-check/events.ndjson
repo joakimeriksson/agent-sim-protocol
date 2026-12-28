@@ -2,7 +2,7 @@
 {"type":"mote_added","t":0,"node":2,"seq":1}
 {"type":"mote_added","t":0,"node":3,"seq":2}
 {"type":"log","t":4119125,"node":2,"seq":3,"line":"[emu] ros-driver: waiting for the simulation at 127.0.0.1:5610"}
-{"type":"log","t":5662333,"node":2,"seq":4,"line":"[emu] ROM loaded from /Users/joakimeriksson/.espressif/tools/esp-rom-elfs/20241011/esp32_rev300_rom.elf"}
+{"type":"log","t":5662333,"node":2,"seq":4,"line":"[emu] ROM loaded from ~/.espressif/tools/esp-rom-elfs/20241011/esp32_rev300_rom.elf"}
 {"type":"log","t":5975083,"node":2,"seq":5,"line":"[emu] ROM boot from reset vector 0x40000400"}
 {"type":"log","t":6009166,"node":2,"seq":6,"line":"[emu] UART0 on tcp 127.0.0.1:5511: connect with socket://127.0.0.1:5511"}
 {"type":"log","t":39600083,"node":2,"seq":7,"line":"[uart0-tcp] client 127.0.0.1:61976 connected"}

@@ -35,14 +35,15 @@ step; inputs never make a step boundary of their own.
 A node stamps its outputs in [T_prev, T] (at or after the previous done.t, as csim's v1 has it);
 a stamp outside is clamped into it and counted as `late_stamps`.
 Serial bytes arrive at the line rate (10 bits per byte at the wire's baud, one line per
-direction), coalesced per step into one `serial` input with `t` (first byte complete) and
-`t_end` (last). Frames and signals arrive at max(stamp, T_k) plus the wire's `delay_us`; a frame
+direction): each `serial` output becomes one `serial` input with `t` (its first byte complete)
+and `t_end` (its last). Frames and signals arrive at max(stamp, T_k) plus the wire's `delay_us`; a frame
 wire with `rate_bps` serialises frames one at a time per direction, in order, each complete at
 the receiver after (len + overhead_bytes) × 8 bits at that rate. A wire is point to point and
-loses nothing; a shared medium with loss and range is `tools/cosim/medium.py` (N2), not a wire.
+loses nothing; a shared medium with loss and range (N2 of the plan) is not a wire and not built.
 
-Exit codes follow SPEC.md: 0 pass, 2 the topology or a node's declaration is invalid, 4 a node
-failed (closed the connection, exited, sent something malformed), 6 the wall timeout.
+Exit codes follow SPEC.md: 0 pass, 1 the session differs from the `--compare` reference, 2 the
+topology or a node's declaration is invalid, 4 a node failed (closed the connection, exited, sent
+something malformed), 6 the wall timeout.
 """
 from __future__ import annotations
 
@@ -285,6 +286,18 @@ def sha256_of(path: Path) -> str:
     return h.hexdigest()
 
 
+def _hex_data(node: "Node", ev: dict) -> bytes:
+    """The `data` of a serial or frame output as bytes; absent means empty, anything but hex
+    is a malformed message from the node (exit 4)."""
+    data = ev.get("data", "")
+    if not isinstance(data, str):
+        raise NodeError(f"node {node.name}: {ev['type']} data must be a hex string, got {data!r}")
+    try:
+        return bytes.fromhex(data)
+    except ValueError:
+        raise NodeError(f"node {node.name}: {ev['type']} data is not hex: {data[:40]!r}") from None
+
+
 # ----------------------------------------------------------------------------- kernel
 
 class Kernel:
@@ -330,6 +343,7 @@ class Kernel:
         self.step_wall_ns: list[int] = []
         self.events_f = None
         self.session_f = None
+        self.compare_path = compare
         self.compare_f = open(compare) if compare else None
         self.compare_line = 0
         self.divergence: Optional[str] = None
@@ -427,7 +441,7 @@ class Kernel:
         t = ev.get("t", T)
         if not isinstance(t, int):
             raise NodeError(f"node {node.name}: output t must be an integer ns, got {t!r}")
-        if T > 0 and not (t_prev <= t <= T):
+        if not (t_prev <= t <= T):
             node.late_stamps += 1
             t = min(max(t, t_prev), T)
         ev = dict(ev, t=t)
@@ -445,7 +459,7 @@ class Kernel:
             dst = self.nodes[dst_name]
             arrival = max(t, T) + wire.delay_ns
             if kind == "serial":
-                data = bytes.fromhex(ev.get("data", ""))
+                data = _hex_data(node, ev)
                 wire.bytes[node.name] = wire.bytes.get(node.name, 0) + len(data)
                 if wire.pace and data:
                     byte_ns = 10 * 1_000_000_000 // int(wire.baud)
@@ -458,7 +472,7 @@ class Kernel:
                     self._deliver(dst, arrival, {"type": "serial", "port": dst_port, "data": data.hex()})
             else:
                 wire.frames[node.name] = wire.frames.get(node.name, 0) + 1
-                data = bytes.fromhex(ev.get("data", "")) if isinstance(ev.get("data"), str) else b""
+                data = _hex_data(node, ev)
                 wire.bytes[node.name] = wire.bytes.get(node.name, 0) + len(data)
                 fr = {k: v for k, v in ev.items() if k not in ("t", "node", "seq", "port")}
                 if wire.rate_bps:
@@ -557,6 +571,9 @@ class Kernel:
             if bad:
                 verdict, reason, code = "fail", "simulator_error", 4
                 error = "nodes exited with " + ", ".join(f"{k}: {v}" for k, v in bad.items())
+            elif self.divergence is not None:
+                verdict, reason, code = "fail", "assertion_failed", 1
+                error = f"session diverges from {self.compare_path}: {self.divergence}"
         except (ConfigError, NodeError, WallTimeout) as e:
             error = str(e)
             code = e.exit_code
@@ -696,14 +713,19 @@ def main(argv: Optional[list[str]] = None) -> int:
             print(f"[kernel] {a.run_dir} exists; use --overwrite", file=sys.stderr)
             return 2
         shutil.rmtree(a.run_dir)
-    k = Kernel(topo, a.run_dir, until_ns, a.wall_timeout_s, a.compare, a.connect_timeout_s,
-               a.reply_timeout_s if a.reply_timeout_s > 0 else None, record_session=not a.no_session)
+    try:
+        k = Kernel(topo, a.run_dir, until_ns, a.wall_timeout_s, a.compare, a.connect_timeout_s,
+                   a.reply_timeout_s if a.reply_timeout_s > 0 else None, record_session=not a.no_session)
+    except ConfigError as e:
+        print(f"[kernel] invalid_config: {e}", file=sys.stderr)
+        return 2
+    except OSError as e:
+        print(f"[kernel] invalid_config: --compare {a.compare}: {e.strerror}", file=sys.stderr)
+        return 2
     verdict, reason, code = k.run()
     cmp_note = ""
     if a.compare is not None:
         cmp_note = "; session identical to " + str(a.compare) if k.divergence is None else f"; session DIVERGES: {k.divergence}"
-        if k.divergence is not None and code == 0:
-            code = 1
     print(f"[kernel] {verdict} ({reason}, exit {code}): {k.steps} steps to {k.t / 1e9:.3f} s, {k.seq} events, "
           f"{len(k.nodes)} nodes, run dir {a.run_dir}{cmp_note}", file=sys.stderr)
     return code

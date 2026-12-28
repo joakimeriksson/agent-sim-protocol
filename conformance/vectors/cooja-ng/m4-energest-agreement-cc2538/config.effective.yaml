@@ -21,8 +21,8 @@ energest:
   trace: energest-trace.csv
 
 mote_types:
-  - { name: server, kind: emulated-elf, cpu: arm, soc: cc2538, board: cc2538dk, firmware: /Users/joakimeriksson/work/csim-agent-m4/firmware/cc2538dk/udp-server-energest.cc2538dk }
-  - { name: client, kind: emulated-elf, cpu: arm, soc: cc2538, board: cc2538dk, firmware: /Users/joakimeriksson/work/csim-agent-m4/firmware/cc2538dk/udp-client-energest.cc2538dk }
+  - { name: server, kind: emulated-elf, cpu: arm, soc: cc2538, board: cc2538dk, firmware: firmware/cc2538dk/udp-server-energest.cc2538dk }
+  - { name: client, kind: emulated-elf, cpu: arm, soc: cc2538, board: cc2538dk, firmware: firmware/cc2538dk/udp-client-energest.cc2538dk }
 
 nodes:
   - { type: server, id: 1, x: 0.0, y: 0.0 }
